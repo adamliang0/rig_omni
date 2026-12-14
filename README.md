@@ -26,7 +26,11 @@ ESP32-S3 · Voice AI · Robot Motion · EAF Animation · TARS Console · MCP Too
 
 ## Overview
 
-RIG-Omni is open-source ESP32-S3 firmware for four robot forms: **Puppy**, a five-servo robot dog; **Hover**, a two-wheel balancing robot; **ARM**, a robotic arm; and **TARS**, an *Interstellar*-inspired walking robot with a landscape console display.
+RIG-Omni is open-source ESP32-S3 firmware for four robot forms: 
+- **Puppy**, a five-servo robot dog; 
+- **Hover**, a two-wheel balancing robot; 
+- **ARM**, a robotic arm;
+- **TARS**, an *Interstellar*-inspired walking robot with a landscape console display.
 
 The robots share voice interaction, networking, sensor drivers, and MCP tools, while each board provides its own motion control and interface. Puppy, Hover, and ARM use a 240×240 round display; TARS uses a 320×240 landscape display for logs and telemetry. Wake-word detection runs locally; conversational recognition and speech generation use network services.
 
@@ -66,7 +70,7 @@ The robots share voice interaction, networking, sensor drivers, and MCP tools, w
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 | Layer | Components | Technology |
 | --- | --- | --- |
