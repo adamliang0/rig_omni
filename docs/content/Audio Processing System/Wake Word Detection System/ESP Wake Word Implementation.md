@@ -1,23 +1,6 @@
 # ESP Wake Word Implementation
 
-<cite>
-**Referenced Files in This Document**
-- [esp_wake_word.h](file://main/audio/wake_words/esp_wake_word.h)
-- [esp_wake_word.cc](file://main/audio/wake_words/esp_wake_word.cc)
-- [custom_wake_word.h](file://main/audio/wake_words/custom_wake_word.h)
-- [custom_wake_word.cc](file://main/audio/wake_words/custom_wake_word.cc)
-- [afe_wake_word.h](file://main/audio/wake_words/afe_wake_word.h)
-- [afe_wake_word.cc](file://main/audio/wake_words/afe_wake_word.cc)
-- [wake_word.h](file://main/audio/wake_word.h)
-- [audio_codec.h](file://main/audio/audio_codec.h)
-- [audio_service.h](file://main/audio/audio_service.h)
-- [assets.h](file://main/assets.h)
-- [assets.cc](file://main/assets.cc)
-- [application.h](file://main/application.h)
-- [build_default_assets.py](file://scripts/build_default_assets.py)
-- [model_path.h](file://managed_components/espressif__esp-sr/src/include/model_path.h)
-- [4m_esp-hi.csv](file://partitions/v1/4m_esp-hi.csv)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -80,22 +63,7 @@ CustomWW --> Assets
 AfeWW --> Assets
 ```
 
-**Diagram sources**
-- [wake_word.h:11-24](file://main/audio/wake_word.h#L11-L24)
-- [esp_wake_word.h:17-43](file://main/audio/wake_words/esp_wake_word.h#L17-L43)
-- [custom_wake_word.h:20-69](file://main/audio/wake_words/custom_wake_word.h#L20-L69)
-- [afe_wake_word.h:23-65](file://main/audio/wake_words/afe_wake_word.h#L23-L65)
-- [audio_codec.h:17-59](file://main/audio/audio_codec.h#L17-L59)
-- [audio_service.h:106-202](file://main/audio/audio_service.h#L106-L202)
-- [assets.h:23-41](file://main/assets.h#L23-L41)
-- [model_path.h](file://managed_components/espressif__esp-sr/src/include/model_path.h)
-
-**Section sources**
-- [wake_word.h:1-27](file://main/audio/wake_word.h#L1-L27)
-- [audio_codec.h:1-62](file://main/audio/audio_codec.h#L1-L62)
-- [audio_service.h:1-204](file://main/audio/audio_service.h#L1-L204)
-- [assets.h:1-41](file://main/assets.h#L1-L41)
-
+*Source: [wake_word.h](../../../../main/audio/wake_word.h), [esp_wake_word.h](../../../../main/audio/wake_words/esp_wake_word.h), [custom_wake_word.h](../../../../main/audio/wake_words/custom_wake_word.h), [afe_wake_word.h](../../../../main/audio/wake_words/afe_wake_word.h), [audio_codec.h](../../../../main/audio/audio_codec.h), [audio_service.h](../../../../main/audio/audio_service.h), [assets.h](../../../../main/assets.h), [UNRESOLVED: managed_components/espressif__esp-sr/src/include/model_path.h — review]*
 ## Core Components
 - WakeWord interface defines the contract for all wake word backends, including initialization, feeding audio chunks, starting/stopping detection, and retrieving encoded wake word data.
 - EspWakeWord implements software-based wake word detection using ESP-SR wake net models. It loads a model list from SPIFFS, creates a wake net instance, and performs detection in chunks.
@@ -104,15 +72,6 @@ AfeWW --> Assets
 - AudioCodec abstracts I2S input/output and exposes sample rate, channels, and gain controls used by all backends.
 - AudioService coordinates wake word detection, audio capture, and encoding, and exposes callbacks for wake word detection events.
 - Assets manages SPIFFS partition mapping and provides model/resource access used by the wake word backends.
-
-**Section sources**
-- [wake_word.h:11-24](file://main/audio/wake_word.h#L11-L24)
-- [esp_wake_word.h:17-43](file://main/audio/wake_words/esp_wake_word.h#L17-L43)
-- [custom_wake_word.h:20-69](file://main/audio/wake_words/custom_wake_word.h#L20-L69)
-- [afe_wake_word.h:23-65](file://main/audio/wake_words/afe_wake_word.h#L23-L65)
-- [audio_codec.h:17-59](file://main/audio/audio_codec.h#L17-L59)
-- [audio_service.h:106-202](file://main/audio/audio_service.h#L106-L202)
-- [assets.h:23-41](file://main/assets.h#L23-L41)
 
 ## Architecture Overview
 The wake word detection pipeline is initialized by AudioService, which selects a backend (EspWakeWord, CustomWakeWord, or AfeWakeWord) based on configuration. The selected backend initializes ESP-SR models from the SPIFFS “model” partition via the Assets manager and model_path.h. Detection proceeds in fixed-size audio chunks supplied by AudioCodec. Upon detection, the backend invokes a callback registered with AudioService, which propagates the event to Application.
@@ -142,13 +101,7 @@ end
 end
 ```
 
-**Diagram sources**
-- [audio_service.h:111-136](file://main/audio/audio_service.h#L111-L136)
-- [esp_wake_word.cc:17-45](file://main/audio/wake_words/esp_wake_word.cc#L17-L45)
-- [custom_wake_word.cc:85-129](file://main/audio/wake_words/custom_wake_word.cc#L85-L129)
-- [afe_wake_word.cc:42-101](file://main/audio/wake_words/afe_wake_word.cc#L42-L101)
-- [assets.cc:130-260](file://main/assets.cc#L130-L260)
-
+*Source: [audio_service.h](../../../../main/audio/audio_service.h), [esp_wake_word.cc](../../../../main/audio/wake_words/esp_wake_word.cc), [custom_wake_word.cc](../../../../main/audio/wake_words/custom_wake_word.cc), [afe_wake_word.cc](../../../../main/audio/wake_words/afe_wake_word.cc), [assets.cc](../../../../main/assets.cc)*
 ## Detailed Component Analysis
 
 ### EspWakeWord: Software-Based Wake Word Detection
@@ -195,15 +148,7 @@ class EspWakeWord {
 WakeWord <|.. EspWakeWord
 ```
 
-**Diagram sources**
-- [wake_word.h:11-24](file://main/audio/wake_word.h#L11-L24)
-- [esp_wake_word.h:17-43](file://main/audio/wake_words/esp_wake_word.h#L17-L43)
-
-**Section sources**
-- [esp_wake_word.h:17-43](file://main/audio/wake_words/esp_wake_word.h#L17-L43)
-- [esp_wake_word.cc:17-45](file://main/audio/wake_words/esp_wake_word.cc#L17-L45)
-- [esp_wake_word.cc:62-96](file://main/audio/wake_words/esp_wake_word.cc#L62-L96)
-
+*Source: [wake_word.h](../../../../main/audio/wake_word.h), [esp_wake_word.h](../../../../main/audio/wake_words/esp_wake_word.h)*
 ### CustomWakeWord: Multinet-Based Custom Commands
 CustomWakeWord implements multinet-based detection with configurable commands and thresholds. It parses an index.json from SPIFFS to configure language, duration, threshold, and command definitions. It stores recent PCM chunks for later encoding and provides asynchronous Opus encoding via a dedicated task.
 
@@ -238,19 +183,7 @@ AS->>CW : GetWakeWordOpus(opus)
 CW-->>AS : Next packet
 ```
 
-**Diagram sources**
-- [custom_wake_word.cc:85-129](file://main/audio/wake_words/custom_wake_word.cc#L85-L129)
-- [custom_wake_word.cc:146-200](file://main/audio/wake_words/custom_wake_word.cc#L146-L200)
-- [custom_wake_word.cc:218-293](file://main/audio/wake_words/custom_wake_word.cc#L218-L293)
-- [assets.cc:130-260](file://main/assets.cc#L130-L260)
-
-**Section sources**
-- [custom_wake_word.h:20-69](file://main/audio/wake_words/custom_wake_word.h#L20-L69)
-- [custom_wake_word.cc:37-82](file://main/audio/wake_words/custom_wake_word.cc#L37-L82)
-- [custom_wake_word.cc:85-129](file://main/audio/wake_words/custom_wake_word.cc#L85-L129)
-- [custom_wake_word.cc:146-200](file://main/audio/wake_words/custom_wake_word.cc#L146-L200)
-- [custom_wake_word.cc:218-293](file://main/audio/wake_words/custom_wake_word.cc#L218-L293)
-
+*Source: [custom_wake_word.cc](../../../../main/audio/wake_words/custom_wake_word.cc), [custom_wake_word.cc](../../../../main/audio/wake_words/custom_wake_word.cc), [custom_wake_word.cc](../../../../main/audio/wake_words/custom_wake_word.cc), [assets.cc](../../../../main/assets.cc)*
 ### AfeWakeWord: Hardware-Accelerated Detection
 AfeWakeWord integrates with the AFE SR pipeline for hardware-accelerated wake word detection. It configures AFE with preferred core/priority and allocates PSRAM-backed task stacks. A dedicated detection task continuously fetches results from the AFE and triggers the wake word callback upon detection.
 
@@ -274,15 +207,7 @@ Stop --> Callback["Invoke wake word callback"]
 Check --> |No| Loop
 ```
 
-**Diagram sources**
-- [afe_wake_word.cc:42-101](file://main/audio/wake_words/afe_wake_word.cc#L42-L101)
-- [afe_wake_word.cc:146-172](file://main/audio/wake_words/afe_wake_word.cc#L146-L172)
-
-**Section sources**
-- [afe_wake_word.h:23-65](file://main/audio/wake_words/afe_wake_word.h#L23-L65)
-- [afe_wake_word.cc:42-101](file://main/audio/wake_words/afe_wake_word.cc#L42-L101)
-- [afe_wake_word.cc:146-172](file://main/audio/wake_words/afe_wake_word.cc#L146-L172)
-
+*Source: [afe_wake_word.cc](../../../../main/audio/wake_words/afe_wake_word.cc), [afe_wake_word.cc](../../../../main/audio/wake_words/afe_wake_word.cc)*
 ### Model Loading from SPIFFS and Configuration
 Model loading is performed via the Assets manager, which maps the SPIFFS partition and reads model metadata and resources. The model_path.h header provides the model namespace used by ESP-SR APIs. The build script reads sdkconfig to determine which wake word backend to enable and extracts custom wake word configuration.
 
@@ -306,16 +231,7 @@ SPIFFS-->>AS : JSON bytes
 AS-->>WW : Parsed model list and assets
 ```
 
-**Diagram sources**
-- [assets.cc:130-260](file://main/assets.cc#L130-L260)
-- [build_default_assets.py:531-621](file://scripts/build_default_assets.py#L531-L621)
-
-**Section sources**
-- [assets.h:23-41](file://main/assets.h#L23-L41)
-- [assets.cc:130-260](file://main/assets.cc#L130-L260)
-- [build_default_assets.py:531-621](file://scripts/build_default_assets.py#L531-L621)
-- [model_path.h](file://managed_components/espressif__esp-sr/src/include/model_path.h)
-
+*Source: [assets.cc](../../../../main/assets.cc), [build_default_assets.py](../../../../tools/build_default_assets.py)*
 ## Dependency Analysis
 The wake word backends depend on ESP-SR interfaces and the AudioCodec for audio acquisition. They share the WakeWord interface, enabling runtime selection. AudioService composes the backends and provides callbacks to Application. Assets supplies model lists and resources from SPIFFS.
 
@@ -334,19 +250,7 @@ Service["AudioService"] --> WW_Iface
 App["Application"] --> Service
 ```
 
-**Diagram sources**
-- [wake_word.h:11-24](file://main/audio/wake_word.h#L11-L24)
-- [esp_wake_word.h:17-43](file://main/audio/wake_words/esp_wake_word.h#L17-L43)
-- [custom_wake_word.h:20-69](file://main/audio/wake_words/custom_wake_word.h#L20-L69)
-- [afe_wake_word.h:23-65](file://main/audio/wake_words/afe_wake_word.h#L23-L65)
-- [audio_codec.h:17-59](file://main/audio/audio_codec.h#L17-L59)
-- [audio_service.h:106-202](file://main/audio/audio_service.h#L106-L202)
-- [assets.h:23-41](file://main/assets.h#L23-L41)
-
-**Section sources**
-- [audio_service.h:106-202](file://main/audio/audio_service.h#L106-L202)
-- [application.h:142-143](file://main/application.h#L142-L143)
-
+*Source: [wake_word.h](../../../../main/audio/wake_word.h), [esp_wake_word.h](../../../../main/audio/wake_words/esp_wake_word.h), [custom_wake_word.h](../../../../main/audio/wake_words/custom_wake_word.h), [afe_wake_word.h](../../../../main/audio/wake_words/afe_wake_word.h), [audio_codec.h](../../../../main/audio/audio_codec.h), [audio_service.h](../../../../main/audio/audio_service.h), [assets.h](../../../../main/assets.h)*
 ## Performance Considerations
 - Chunk sizing: Backends rely on model-provided chunk sizes to balance latency and accuracy. EspWakeWord and CustomWakeWord compute chunk sizes from the model interface; AfeWakeWord uses AFE-provided feed/fetch sizes.
 - Memory allocation: AfeWakeWord and CustomWakeWord allocate static task stacks in PSRAM to reduce DRAM pressure and improve real-time performance.
@@ -354,7 +258,6 @@ App["Application"] --> Service
 - CPU utilization: AFE-based detection offloads work to hardware accelerators. Software-based detection should be tuned to the detection threshold and chunk size to minimize false positives and missed detections.
 - Power and idle: AudioService tracks power-related timers and can gate audio tasks to save power when idle.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 Common issues and resolutions:
@@ -371,13 +274,6 @@ Common issues and resolutions:
   - Confirm PSRAM is enabled and sufficient capacity exists for static task stacks.
   - Review partition layout and ensure the “model” partition size accommodates models.
 
-**Section sources**
-- [esp_wake_word.cc:26-35](file://main/audio/wake_words/esp_wake_word.cc#L26-L35)
-- [custom_wake_word.cc:101-116](file://main/audio/wake_words/custom_wake_word.cc#L101-L116)
-- [afe_wake_word.cc:87-98](file://main/audio/wake_words/afe_wake_word.cc#L87-L98)
-- [audio_codec.h:14-15](file://main/audio/audio_codec.h#L14-L15)
-- [4m_esp-hi.csv:6](file://partitions/v1/4m_esp-hi.csv#L6)
-
 ## Conclusion
 The ESP wake word implementation provides three complementary detection strategies: software-based EspWakeWord, multinet-based CustomWakeWord, and hardware-accelerated AfeWakeWord. All backends integrate with ESP-SR models loaded from SPIFFS via Assets and model_path.h, and they expose a unified WakeWord interface for seamless selection and operation. Proper configuration of detection parameters, memory allocation, and threading ensures robust performance across non-ESP32-S3 platforms.
 
@@ -393,6 +289,19 @@ The ESP wake word implementation provides three complementary detection strategi
 - SPIFFS partition layout:
   - Ensure the “model” partition exists and is large enough to hold the selected models and assets.
 
-**Section sources**
-- [build_default_assets.py:531-621](file://scripts/build_default_assets.py#L531-L621)
-- [4m_esp-hi.csv:6](file://partitions/v1/4m_esp-hi.csv#L6)
+## References
+- [esp_wake_word.h](../../../../main/audio/wake_words/esp_wake_word.h)
+- [esp_wake_word.cc](../../../../main/audio/wake_words/esp_wake_word.cc)
+- [custom_wake_word.h](../../../../main/audio/wake_words/custom_wake_word.h)
+- [custom_wake_word.cc](../../../../main/audio/wake_words/custom_wake_word.cc)
+- [afe_wake_word.h](../../../../main/audio/wake_words/afe_wake_word.h)
+- [afe_wake_word.cc](../../../../main/audio/wake_words/afe_wake_word.cc)
+- [wake_word.h](../../../../main/audio/wake_word.h)
+- [audio_codec.h](../../../../main/audio/audio_codec.h)
+- [audio_service.h](../../../../main/audio/audio_service.h)
+- [assets.h](../../../../main/assets.h)
+- [assets.cc](../../../../main/assets.cc)
+- [application.h](../../../../main/application.h)
+- [build_default_assets.py](../../../../tools/build_default_assets.py)
+- [UNRESOLVED: managed_components/espressif__esp-sr/src/include/model_path.h — review]
+- [UNRESOLVED: partitions/v1/4m_esp-hi.csv — review]

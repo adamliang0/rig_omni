@@ -1,23 +1,6 @@
 # Audio Processing System
 
-<cite>
-**Referenced Files in This Document**
-- [audio_service.h](file://main/audio/audio_service.h)
-- [audio_service.cc](file://main/audio/audio_service.cc)
-- [audio_codec.h](file://main/audio/audio_codec.h)
-- [audio_codec.cc](file://main/audio/audio_codec.cc)
-- [audio_processor.h](file://main/audio/audio_processor.h)
-- [afe_audio_processor.h](file://main/audio/processors/afe_audio_processor.h)
-- [audio_debugger.h](file://main/audio/processors/audio_debugger.h)
-- [wake_word.h](file://main/audio/wake_word.h)
-- [afe_wake_word.h](file://main/audio/wake_words/afe_wake_word.h)
-- [custom_wake_word.h](file://main/audio/wake_words/custom_wake_word.h)
-- [esp_wake_word.h](file://main/audio/wake_words/esp_wake_word.h)
-- [ogg_demuxer.h](file://main/audio/demuxer/ogg_demuxer.h)
-- [box_audio_codec.h](file://main/audio/codecs/box_audio_codec.h)
-- [es8311_audio_codec.h](file://main/audio/codecs/es8311_audio_codec.h)
-- [dummy_audio_codec.h](file://main/audio/codecs/dummy_audio_codec.h)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -82,26 +65,7 @@ WW --> ESP_WW
 AS --> OD
 ```
 
-**Diagram sources**
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [audio_codec.h:17-59](file://main/audio/audio_codec.h#L17-L59)
-- [box_audio_codec.h:11-38](file://main/audio/codecs/box_audio_codec.h#L11-L38)
-- [es8311_audio_codec.h:13-40](file://main/audio/codecs/es8311_audio_codec.h#L13-L40)
-- [dummy_audio_codec.h:6-14](file://main/audio/codecs/dummy_audio_codec.h#L6-L14)
-- [audio_processor.h:11-24](file://main/audio/audio_processor.h#L11-L24)
-- [afe_audio_processor.h:18-51](file://main/audio/processors/afe_audio_processor.h#L18-L51)
-- [audio_debugger.h:10-21](file://main/audio/processors/audio_debugger.h#L10-L21)
-- [wake_word.h:11-24](file://main/audio/wake_word.h#L11-L24)
-- [afe_wake_word.h:23-65](file://main/audio/wake_words/afe_wake_word.h#L23-L65)
-- [custom_wake_word.h:20-69](file://main/audio/wake_words/custom_wake_word.h#L20-L69)
-- [esp_wake_word.h:17-43](file://main/audio/wake_words/esp_wake_word.h#L17-L43)
-- [ogg_demuxer.h:9-61](file://main/audio/demuxer/ogg_demuxer.h#L9-L61)
-
-**Section sources**
-- [audio_service.h:29-38](file://main/audio/audio_service.h#L29-L38)
-- [audio_service.cc:125-200](file://main/audio/audio_service.cc#L125-L200)
-
+*Source: [audio_service.h](../../../main/audio/audio_service.h), [audio_service.cc](../../../main/audio/audio_service.cc), [audio_codec.h](../../../main/audio/audio_codec.h), [box_audio_codec.h](../../../main/audio/codecs/box_audio_codec.h), [es8311_audio_codec.h](../../../main/audio/codecs/es8311_audio_codec.h), [dummy_audio_codec.h](../../../main/audio/codecs/dummy_audio_codec.h), [audio_processor.h](../../../main/audio/audio_processor.h), [afe_audio_processor.h](../../../main/audio/processors/afe_audio_processor.h), [audio_debugger.h](../../../main/audio/processors/audio_debugger.h), [wake_word.h](../../../main/audio/wake_word.h), [afe_wake_word.h](../../../main/audio/wake_words/afe_wake_word.h), [custom_wake_word.h](../../../main/audio/wake_words/custom_wake_word.h), [esp_wake_word.h](../../../main/audio/wake_words/esp_wake_word.h), [ogg_demuxer.h](../../../main/audio/demuxer/ogg_demuxer.h)*
 ## Core Components
 - AudioService: Central coordinator managing input/output tasks, Opus encode/decode tasks, queues, and lifecycle. Provides callbacks for wake word detection, VAD state, and send queue availability. Integrates rate conversion and optional device AEC.
 - AudioCodec family: Base interface for I2S/codec devices; concrete implementations for specific hardware (e.g., ES8311, BOX variant).
@@ -113,19 +77,6 @@ AS --> OD
   - EspWakeWord: Legacy ESP-WN wake word engine
 - OggDemuxer: Streaming demuxer for OGG/Opus content to extract PCM for playback.
 - AudioDebugger: Optional UDP sink for live audio debugging.
-
-**Section sources**
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [audio_codec.h:17-59](file://main/audio/audio_codec.h#L17-L59)
-- [audio_processor.h:11-24](file://main/audio/audio_processor.h#L11-L24)
-- [afe_audio_processor.h:18-51](file://main/audio/processors/afe_audio_processor.h#L18-L51)
-- [wake_word.h:11-24](file://main/audio/wake_word.h#L11-L24)
-- [afe_wake_word.h:23-65](file://main/audio/wake_words/afe_wake_word.h#L23-L65)
-- [custom_wake_word.h:20-69](file://main/audio/wake_words/custom_wake_word.h#L20-L69)
-- [esp_wake_word.h:17-43](file://main/audio/wake_words/esp_wake_word.h#L17-L43)
-- [ogg_demuxer.h:9-61](file://main/audio/demuxer/ogg_demuxer.h#L9-L61)
-- [audio_debugger.h:10-21](file://main/audio/processors/audio_debugger.h#L10-L21)
 
 ## Architecture Overview
 The system operates with two primary data flows:
@@ -160,11 +111,7 @@ Dec-->>AS : "PCM frames"
 AS->>Spk : "Output PCM"
 ```
 
-**Diagram sources**
-- [audio_service.cc:263-321](file://main/audio/audio_service.cc#L263-L321)
-- [audio_service.cc:360-479](file://main/audio/audio_service.cc#L360-L479)
-- [audio_service.cc:323-358](file://main/audio/audio_service.cc#L323-L358)
-
+*Source: [audio_service.cc](../../../main/audio/audio_service.cc), [audio_service.cc](../../../main/audio/audio_service.cc), [audio_service.cc](../../../main/audio/audio_service.cc)*
 ## Detailed Component Analysis
 
 ### AudioService Orchestration
@@ -242,25 +189,7 @@ WakeWord <|-- EspWakeWord
 AudioService --> OggDemuxer : "uses for playback"
 ```
 
-**Diagram sources**
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [audio_codec.h:17-59](file://main/audio/audio_codec.h#L17-L59)
-- [audio_processor.h:11-24](file://main/audio/audio_processor.h#L11-L24)
-- [afe_audio_processor.h:18-51](file://main/audio/processors/afe_audio_processor.h#L18-L51)
-- [wake_word.h:11-24](file://main/audio/wake_word.h#L11-L24)
-- [afe_wake_word.h:23-65](file://main/audio/wake_words/afe_wake_word.h#L23-L65)
-- [custom_wake_word.h:20-69](file://main/audio/wake_words/custom_wake_word.h#L20-L69)
-- [esp_wake_word.h:17-43](file://main/audio/wake_words/esp_wake_word.h#L17-L43)
-- [ogg_demuxer.h:9-61](file://main/audio/demuxer/ogg_demuxer.h#L9-L61)
-
-**Section sources**
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [audio_service.cc:125-200](file://main/audio/audio_service.cc#L125-L200)
-- [audio_service.cc:263-321](file://main/audio/audio_service.cc#L263-L321)
-- [audio_service.cc:323-358](file://main/audio/audio_service.cc#L323-L358)
-- [audio_service.cc:360-479](file://main/audio/audio_service.cc#L360-L479)
-- [audio_service.cc:686-687](file://main/audio/audio_service.cc#L686-L687)
-
+*Source: [audio_service.h](../../../main/audio/audio_service.h), [audio_codec.h](../../../main/audio/audio_codec.h), [audio_processor.h](../../../main/audio/audio_processor.h), [afe_audio_processor.h](../../../main/audio/processors/afe_audio_processor.h), [wake_word.h](../../../main/audio/wake_word.h), [afe_wake_word.h](../../../main/audio/wake_words/afe_wake_word.h), [custom_wake_word.h](../../../main/audio/wake_words/custom_wake_word.h), [esp_wake_word.h](../../../main/audio/wake_words/esp_wake_word.h), [ogg_demuxer.h](../../../main/audio/demuxer/ogg_demuxer.h)*
 ### Audio Frontend Processing (VAD, AGC, Beamforming, AEC)
 - AfeAudioProcessor integrates ESP-AFE SR interfaces to provide:
   - Voice Activity Detection (VAD) state transitions
@@ -285,14 +214,7 @@ AP-->>AS : "OnOutput(processed PCM)"
 end
 ```
 
-**Diagram sources**
-- [audio_service.cc:612-637](file://main/audio/audio_service.cc#L612-L637)
-- [afe_audio_processor.h:18-51](file://main/audio/processors/afe_audio_processor.h#L18-L51)
-
-**Section sources**
-- [audio_service.cc:101-110](file://main/audio/audio_service.cc#L101-L110)
-- [afe_audio_processor.h:18-51](file://main/audio/processors/afe_audio_processor.h#L18-L51)
-
+*Source: [audio_service.cc](../../../main/audio/audio_service.cc), [afe_audio_processor.h](../../../main/audio/processors/afe_audio_processor.h)*
 ### Wake Word Detection
 - Model selection is automatic based on the provided model list:
   - ESP-SR AFE-based wake word (AFE_WN)
@@ -316,19 +238,7 @@ Detect --> |Yes| Callback["Invoke on_wake_word_detected"]
 Detect --> |No| Continue["Continue feeding"]
 ```
 
-**Diagram sources**
-- [audio_service.cc:730-756](file://main/audio/audio_service.cc#L730-L756)
-- [afe_wake_word.h:23-65](file://main/audio/wake_words/afe_wake_word.h#L23-L65)
-- [custom_wake_word.h:20-69](file://main/audio/wake_words/custom_wake_word.h#L20-L69)
-- [esp_wake_word.h:17-43](file://main/audio/wake_words/esp_wake_word.h#L17-L43)
-
-**Section sources**
-- [audio_service.cc:582-610](file://main/audio/audio_service.cc#L582-L610)
-- [audio_service.cc:730-756](file://main/audio/audio_service.cc#L730-L756)
-- [afe_wake_word.h:23-65](file://main/audio/wake_words/afe_wake_word.h#L23-L65)
-- [custom_wake_word.h:20-69](file://main/audio/wake_words/custom_wake_word.h#L20-L69)
-- [esp_wake_word.h:17-43](file://main/audio/wake_words/esp_wake_word.h#L17-L43)
-
+*Source: [audio_service.cc](../../../main/audio/audio_service.cc), [afe_wake_word.h](../../../main/audio/wake_words/afe_wake_word.h), [custom_wake_word.h](../../../main/audio/wake_words/custom_wake_word.h), [esp_wake_word.h](../../../main/audio/wake_words/esp_wake_word.h)*
 ### Opus Encoding/Decoding and Rate Conversion
 - Encoder configuration targets 16 kHz, mono, Opus audio application mode, adaptive bitrate, DTX enabled, VBR enabled, and configurable frame durations mapped to ESP_OPUS constants.
 - Decoder supports dynamic sample rate/frame duration updates; a dedicated resampler is created when decoder output differs from codec output sample rate.
@@ -348,16 +258,7 @@ Encode --> SendQ["Push to send queue"]
 EQ --> |No| Wait["Wait on condition variable"]
 ```
 
-**Diagram sources**
-- [audio_service.cc:360-479](file://main/audio/audio_service.cc#L360-L479)
-- [audio_service.h:66-77](file://main/audio/audio_service.h#L66-L77)
-- [audio_service.h:16-23](file://main/audio/audio_service.h#L16-L23)
-
-**Section sources**
-- [audio_service.h:66-77](file://main/audio/audio_service.h#L66-L77)
-- [audio_service.cc:481-515](file://main/audio/audio_service.cc#L481-L515)
-- [audio_service.cc:360-479](file://main/audio/audio_service.cc#L360-L479)
-
+*Source: [audio_service.cc](../../../main/audio/audio_service.cc), [audio_service.h](../../../main/audio/audio_service.h), [audio_service.h](../../../main/audio/audio_service.h)*
 ### OGG Demuxer for Playback
 - Streaming demuxer parses OGG pages, tracks Opus headers/tags, and forwards extracted PCM to AudioService for decoding and playback.
 - Provides a callback invoked when demuxing completes, enabling immediate playback scheduling.
@@ -377,14 +278,7 @@ Dec-->>AS : "PCM frames"
 AS->>Out : "Push to decode queue"
 ```
 
-**Diagram sources**
-- [audio_service.cc:666-687](file://main/audio/audio_service.cc#L666-L687)
-- [ogg_demuxer.h:9-61](file://main/audio/demuxer/ogg_demuxer.h#L9-L61)
-
-**Section sources**
-- [audio_service.cc:666-687](file://main/audio/audio_service.cc#L666-L687)
-- [ogg_demuxer.h:9-61](file://main/audio/demuxer/ogg_demuxer.h#L9-L61)
-
+*Source: [audio_service.cc](../../../main/audio/audio_service.cc), [ogg_demuxer.h](../../../main/audio/demuxer/ogg_demuxer.h)*
 ### Audio Codec Abstractions
 - AudioCodec defines the base interface for input/output, enabling volume/gain control and enabling/disabling input/output.
 - Concrete implementations:
@@ -411,24 +305,9 @@ AudioCodec <|-- Es8311AudioCodec
 AudioCodec <|-- DummyAudioCodec
 ```
 
-**Diagram sources**
-- [audio_codec.h:17-59](file://main/audio/audio_codec.h#L17-L59)
-- [box_audio_codec.h:11-38](file://main/audio/codecs/box_audio_codec.h#L11-L38)
-- [es8311_audio_codec.h:13-40](file://main/audio/codecs/es8311_audio_codec.h#L13-L40)
-- [dummy_audio_codec.h:6-14](file://main/audio/codecs/dummy_audio_codec.h#L6-L14)
-
-**Section sources**
-- [audio_codec.h:17-59](file://main/audio/audio_codec.h#L17-L59)
-- [audio_codec.cc:29-67](file://main/audio/audio_codec.cc#L29-L67)
-- [box_audio_codec.h:11-38](file://main/audio/codecs/box_audio_codec.h#L11-L38)
-- [es8311_audio_codec.h:13-40](file://main/audio/codecs/es8311_audio_codec.h#L13-L40)
-- [dummy_audio_codec.h:6-14](file://main/audio/codecs/dummy_audio_codec.h#L6-L14)
-
+*Source: [audio_codec.h](../../../main/audio/audio_codec.h), [box_audio_codec.h](../../../main/audio/codecs/box_audio_codec.h), [es8311_audio_codec.h](../../../main/audio/codecs/es8311_audio_codec.h), [dummy_audio_codec.h](../../../main/audio/codecs/dummy_audio_codec.h)*
 ### Audio Debugger
 - Optional UDP sink for live audio monitoring during development and diagnostics.
-
-**Section sources**
-- [audio_debugger.h:10-21](file://main/audio/processors/audio_debugger.h#L10-L21)
 
 ## Dependency Analysis
 High-level dependencies:
@@ -450,19 +329,7 @@ WW --> SR["ESP-SR/ESP-MN/ESP-WN"]
 AS --> OD["OggDemuxer"]
 ```
 
-**Diagram sources**
-- [audio_service.h:140-149](file://main/audio/audio_service.h#L140-L149)
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [afe_audio_processor.h:18-51](file://main/audio/processors/afe_audio_processor.h#L18-L51)
-- [afe_wake_word.h:23-65](file://main/audio/wake_words/afe_wake_word.h#L23-L65)
-- [custom_wake_word.h:20-69](file://main/audio/wake_words/custom_wake_word.h#L20-L69)
-- [esp_wake_word.h:17-43](file://main/audio/wake_words/esp_wake_word.h#L17-L43)
-- [ogg_demuxer.h:9-61](file://main/audio/demuxer/ogg_demuxer.h#L9-L61)
-
-**Section sources**
-- [audio_service.h:140-149](file://main/audio/audio_service.h#L140-L149)
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-
+*Source: [audio_service.h](../../../main/audio/audio_service.h), [audio_service.cc](../../../main/audio/audio_service.cc), [afe_audio_processor.h](../../../main/audio/processors/afe_audio_processor.h), [afe_wake_word.h](../../../main/audio/wake_words/afe_wake_word.h), [custom_wake_word.h](../../../main/audio/wake_words/custom_wake_word.h), [esp_wake_word.h](../../../main/audio/wake_words/esp_wake_word.h), [ogg_demuxer.h](../../../main/audio/demuxer/ogg_demuxer.h)*
 ## Performance Considerations
 - Task stack allocation in PSRAM: AudioService allocates static stacks in PSRAM for input/output and codec tasks to reduce heap fragmentation and improve deterministic latency.
 - Queue sizing and backpressure:
@@ -482,13 +349,6 @@ Practical tuning tips:
 - Increase queue sizes only if memory permits and network conditions require burst tolerance
 - Prefer device AEC when available to reduce CPU load on server-side AEC
 - Calibrate input gain and output volume via codec setters to maximize SNR without clipping
-
-**Section sources**
-- [audio_service.h:40-46](file://main/audio/audio_service.h#L40-L46)
-- [audio_service.h:164-175](file://main/audio/audio_service.h#L164-L175)
-- [audio_service.cc:131-185](file://main/audio/audio_service.cc#L131-L185)
-- [audio_service.cc:360-479](file://main/audio/audio_service.cc#L360-L479)
-- [audio_service.cc:715-728](file://main/audio/audio_service.cc#L715-L728)
 
 ## Troubleshooting Guide
 Common issues and remedies:
@@ -514,14 +374,6 @@ Operational hooks:
 - AudioDebugger UDP sink for live inspection
 - ResetDecoder to clear stale state and queues
 
-**Section sources**
-- [audio_service.cc:217-261](file://main/audio/audio_service.cc#L217-L261)
-- [audio_service.cc:323-358](file://main/audio/audio_service.cc#L323-L358)
-- [audio_service.cc:582-610](file://main/audio/audio_service.cc#L582-L610)
-- [audio_service.cc:666-687](file://main/audio/audio_service.cc#L666-L687)
-- [audio_service.cc:701-713](file://main/audio/audio_service.cc#L701-L713)
-- [audio_debugger.h:10-21](file://main/audio/processors/audio_debugger.h#L10-L21)
-
 ## Conclusion
 The audio processing system provides a robust, modular foundation for real-time voice interaction. It cleanly separates concerns among codec abstraction, audio front-end processing, wake word detection, streaming, and playback. With configurable latency, queue management, and power-aware operation, it is suitable for battery-powered devices and diverse acoustic environments. The design supports both device-side AEC and server-side AEC, enabling flexible deployment strategies.
 
@@ -537,8 +389,19 @@ The audio processing system provides a robust, modular foundation for real-time 
 - Queue sizing:
   - Modify queue capacity macros to accommodate bursty networks or long wake word captures
 
-**Section sources**
-- [audio_service.cc:652-660](file://main/audio/audio_service.cc#L652-L660)
-- [audio_codec.cc:40-67](file://main/audio/audio_codec.cc#L40-L67)
-- [audio_service.h:40-46](file://main/audio/audio_service.h#L40-L46)
-- [audio_service.h:66-77](file://main/audio/audio_service.h#L66-L77)
+## References
+- [audio_service.h](../../../main/audio/audio_service.h)
+- [audio_service.cc](../../../main/audio/audio_service.cc)
+- [audio_codec.h](../../../main/audio/audio_codec.h)
+- [audio_codec.cc](../../../main/audio/audio_codec.cc)
+- [audio_processor.h](../../../main/audio/audio_processor.h)
+- [afe_audio_processor.h](../../../main/audio/processors/afe_audio_processor.h)
+- [audio_debugger.h](../../../main/audio/processors/audio_debugger.h)
+- [wake_word.h](../../../main/audio/wake_word.h)
+- [afe_wake_word.h](../../../main/audio/wake_words/afe_wake_word.h)
+- [custom_wake_word.h](../../../main/audio/wake_words/custom_wake_word.h)
+- [esp_wake_word.h](../../../main/audio/wake_words/esp_wake_word.h)
+- [ogg_demuxer.h](../../../main/audio/demuxer/ogg_demuxer.h)
+- [box_audio_codec.h](../../../main/audio/codecs/box_audio_codec.h)
+- [es8311_audio_codec.h](../../../main/audio/codecs/es8311_audio_codec.h)
+- [dummy_audio_codec.h](../../../main/audio/codecs/dummy_audio_codec.h)

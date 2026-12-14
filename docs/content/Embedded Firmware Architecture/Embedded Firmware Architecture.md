@@ -1,19 +1,6 @@
 # Embedded Firmware Architecture
 
-<cite>
-**Referenced Files in This Document**
-- [main.cc](file://main/main.cc)
-- [application.h](file://main/application.h)
-- [application.cc](file://main/application.cc)
-- [device_state.h](file://main/device_state.h)
-- [device_state_machine.h](file://main/device_state_machine.h)
-- [device_state_machine.cc](file://main/device_state_machine.cc)
-- [audio_service.h](file://main/audio/audio_service.h)
-- [protocol.h](file://main/protocols/protocol.h)
-- [ota.h](file://main/ota.h)
-- [mcp_server.h](file://main/mcp_server.h)
-- [system_info.h](file://main/system_info.h)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -54,22 +41,7 @@ App --> Disp["Display (abstract)"]
 App --> Board["Board Abstraction"]
 ```
 
-**Diagram sources**
-- [main.cc:14-29](file://main/main.cc#L14-L29)
-- [application.h:42-177](file://main/application.h#L42-L177)
-- [application.cc:62-178](file://main/application.cc#L62-L178)
-- [device_state_machine.h:17-81](file://main/device_state_machine.h#L17-L81)
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-- [ota.h:10-59](file://main/ota.h#L10-L59)
-- [mcp_server.h:314-342](file://main/mcp_server.h#L314-L342)
-- [system_info.h:9-22](file://main/system_info.h#L9-L22)
-
-**Section sources**
-- [main.cc:14-29](file://main/main.cc#L14-L29)
-- [application.h:42-177](file://main/application.h#L42-L177)
-- [application.cc:62-178](file://main/application.cc#L62-L178)
-
+*Source: [main.cc](../../../main/main.cc), [application.h](../../../main/application.h), [application.cc](../../../main/application.cc), [device_state_machine.h](../../../main/device_state_machine.h), [audio_service.h](../../../main/audio/audio_service.h), [protocol.h](../../../main/protocols/protocol.h), [ota.h](../../../main/ota.h), [mcp_server.h](../../../main/mcp_server.h), [system_info.h](../../../main/system_info.h)*
 ## Core Components
 - Application: Central orchestrator with event group-driven loop, state transitions, audio/protocol coordination, and UI alerts.
 - DeviceStateMachine: Enforces valid state transitions and notifies listeners.
@@ -78,17 +50,6 @@ App --> Board["Board Abstraction"]
 - Ota: Version checking, activation, and firmware upgrade lifecycle.
 - McpServer: Tool registry and capability exchange for device-side actions.
 - SystemInfo: Runtime diagnostics and power/performance insights.
-
-**Section sources**
-- [application.h:42-177](file://main/application.h#L42-L177)
-- [application.cc:180-276](file://main/application.cc#L180-L276)
-- [device_state_machine.h:17-81](file://main/device_state_machine.h#L17-L81)
-- [device_state_machine.cc:108-131](file://main/device_state_machine.cc#L108-L131)
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-- [ota.h:10-59](file://main/ota.h#L10-L59)
-- [mcp_server.h:314-342](file://main/mcp_server.h#L314-L342)
-- [system_info.h:9-22](file://main/system_info.h#L9-L22)
 
 ## Architecture Overview
 The Application singleton owns the main FreeRTOS task and event group. It initializes subsystems, registers callbacks, and drives state changes. The Device State Machine validates transitions and notifies observers. AudioService runs dedicated tasks for capture/encode/decode/playback and communicates with Protocol via queues. Protocol implementations (MQTT/WebSocket) handle transport-specific details. Ota coordinates activation and upgrades. McpServer enables tool-based interactions. SystemInfo supports runtime monitoring.
@@ -127,15 +88,7 @@ end
 end
 ```
 
-**Diagram sources**
-- [main.cc:14-29](file://main/main.cc#L14-L29)
-- [application.cc:62-178](file://main/application.cc#L62-L178)
-- [application.cc:180-276](file://main/application.cc#L180-L276)
-- [application.cc:278-356](file://main/application.cc#L278-L356)
-- [device_state_machine.cc:108-131](file://main/device_state_machine.cc#L108-L131)
-- [audio_service.h:131-133](file://main/audio/audio_service.h#L131-L133)
-- [protocol.h:66-75](file://main/protocols/protocol.h#L66-L75)
-
+*Source: [main.cc](../../../main/main.cc), [application.cc](../../../main/application.cc), [application.cc](../../../main/application.cc), [application.cc](../../../main/application.cc), [device_state_machine.cc](../../../main/device_state_machine.cc), [audio_service.h](../../../main/audio/audio_service.h), [protocol.h](../../../main/protocols/protocol.h)*
 ## Detailed Component Analysis
 
 ### Application Orchestrator Pattern
@@ -167,20 +120,7 @@ HandleClock --> |Yes| StatusBar["UpdateStatusBar()"]
 HandleClock --> |No| WaitBits
 ```
 
-**Diagram sources**
-- [main.cc:14-29](file://main/main.cc#L14-L29)
-- [application.cc:180-276](file://main/application.cc#L180-L276)
-- [application.cc:278-314](file://main/application.cc#L278-L314)
-- [application.cc:235-241](file://main/application.cc#L235-L241)
-- [application.cc:219-221](file://main/application.cc#L219-L221)
-- [application.cc:265-274](file://main/application.cc#L265-L274)
-
-**Section sources**
-- [main.cc:14-29](file://main/main.cc#L14-L29)
-- [application.h:42-177](file://main/application.h#L42-L177)
-- [application.cc:180-276](file://main/application.cc#L180-L276)
-- [application.cc:18-48](file://main/application.cc#L18-L48)
-
+*Source: [main.cc](../../../main/main.cc), [application.cc](../../../main/application.cc), [application.cc](../../../main/application.cc), [application.cc](../../../main/application.cc), [application.cc](../../../main/application.cc), [application.cc](../../../main/application.cc)*
 ### Device State Machine
 - Purpose: enforce strict state transitions and notify observers.
 - Validation: IsValidTransition defines allowed transitions per source state.
@@ -204,16 +144,7 @@ class DeviceStateMachine {
 }
 ```
 
-**Diagram sources**
-- [device_state_machine.h:17-81](file://main/device_state_machine.h#L17-L81)
-- [device_state_machine.cc:108-131](file://main/device_state_machine.cc#L108-L131)
-
-**Section sources**
-- [device_state_machine.h:17-81](file://main/device_state_machine.h#L17-L81)
-- [device_state_machine.cc:34-102](file://main/device_state_machine.cc#L34-L102)
-- [device_state_machine.cc:108-131](file://main/device_state_machine.cc#L108-L131)
-- [device_state.h:4-16](file://main/device_state.h#L4-L16)
-
+*Source: [device_state_machine.h](../../../main/device_state_machine.h), [device_state_machine.cc](../../../main/device_state_machine.cc)*
 ### Audio Service
 - Pipelines:
   - Capture/Process → Encode Queue → Opus Encoder → Send Queue → Network
@@ -238,13 +169,7 @@ OpusDec --> PlayQ["Playback Queue"]
 PlayQ --> Spk["Speaker"]
 ```
 
-**Diagram sources**
-- [audio_service.h:29-38](file://main/audio/audio_service.h#L29-L38)
-- [audio_service.h:164-202](file://main/audio/audio_service.h#L164-L202)
-
-**Section sources**
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-
+*Source: [audio_service.h](../../../main/audio/audio_service.h), [audio_service.h](../../../main/audio/audio_service.h)*
 ### Protocol Interface
 - Abstraction: Protocol defines transport-agnostic APIs for opening/closing audio channels, sending/receiving audio/json, and lifecycle hooks.
 - Dynamic selection: Application chooses MQTT or WebSocket based on OTA configuration.
@@ -277,13 +202,7 @@ class Protocol {
 }
 ```
 
-**Diagram sources**
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-
-**Section sources**
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-- [application.cc:497-634](file://main/application.cc#L497-L634)
-
+*Source: [protocol.h](../../../main/protocols/protocol.h)*
 ### OTA and Activation
 - ActivationTask runs in a dedicated FreeRTOS task and coordinates:
   - Asset version checks and downloads
@@ -309,19 +228,7 @@ App->>Board : SetPowerSaveLevel(LOW_POWER)
 App->>App : Schedule(success sound)
 ```
 
-**Diagram sources**
-- [application.cc:278-356](file://main/application.cc#L278-L356)
-- [application.cc:358-414](file://main/application.cc#L358-L414)
-- [application.cc:416-495](file://main/application.cc#L416-L495)
-- [application.cc:497-634](file://main/application.cc#L497-L634)
-
-**Section sources**
-- [application.cc:278-356](file://main/application.cc#L278-L356)
-- [application.cc:358-414](file://main/application.cc#L358-L414)
-- [application.cc:416-495](file://main/application.cc#L416-L495)
-- [application.cc:497-634](file://main/application.cc#L497-L634)
-- [ota.h:10-59](file://main/ota.h#L10-L59)
-
+*Source: [application.cc](../../../main/application.cc), [application.cc](../../../main/application.cc), [application.cc](../../../main/application.cc), [application.cc](../../../main/application.cc)*
 ### MCP Server
 - Tool registry: McpTool encapsulates name, description, input schema (PropertyList), and callback.
 - Capability exchange: McpServer parses capabilities and tool lists, dispatches calls, and replies with structured results.
@@ -367,20 +274,10 @@ McpTool --> PropertyList : "uses"
 PropertyList --> Property : "contains"
 ```
 
-**Diagram sources**
-- [mcp_server.h:208-342](file://main/mcp_server.h#L208-L342)
-
-**Section sources**
-- [mcp_server.h:208-342](file://main/mcp_server.h#L208-L342)
-- [application.cc:111-115](file://main/application.cc#L111-L115)
-
+*Source: [mcp_server.h](../../../main/mcp_server.h)*
 ### System Information and Diagnostics
 - Exposes heap stats, task CPU usage, PM locks, IMU status, and platform info.
 - Used by Application for periodic diagnostics and runtime health checks.
-
-**Section sources**
-- [system_info.h:9-22](file://main/system_info.h#L9-L22)
-- [application.cc:270-273](file://main/application.cc#L270-L273)
 
 ## Dependency Analysis
 - Coupling:
@@ -411,18 +308,7 @@ App --> freertos["FreeRTOS"]
 App --> esp_idf["ESP-IDF"]
 ```
 
-**Diagram sources**
-- [application.h:14-18](file://main/application.h#L14-L18)
-- [application.cc:1-11](file://main/application.cc#L1-L11)
-- [audio_service.h:10-27](file://main/audio/audio_service.h#L10-L27)
-- [mcp_server.h:14-14](file://main/mcp_server.h#L14-L14)
-
-**Section sources**
-- [application.h:14-18](file://main/application.h#L14-L18)
-- [application.cc:1-11](file://main/application.cc#L1-L11)
-- [audio_service.h:10-27](file://main/audio/audio_service.h#L10-L27)
-- [mcp_server.h:14-14](file://main/mcp_server.h#L14-L14)
-
+*Source: [application.h](../../../main/application.h), [application.cc](../../../main/application.cc), [audio_service.h](../../../main/audio/audio_service.h), [mcp_server.h](../../../main/mcp_server.h)*
 ## Performance Considerations
 - Real-time scheduling:
   - Dedicated tasks for audio input/output and codec operations reduce jitter.
@@ -438,7 +324,6 @@ App --> esp_idf["ESP-IDF"]
   - Separate queues for encode/decode/send/testing isolate workloads.
   - SEND_AUDIO event loop drains send queue until exhaustion, preventing stalls.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 - Network errors:
@@ -452,14 +337,6 @@ App --> esp_idf["ESP-IDF"]
 - Diagnostics:
   - Periodic heap statistics and task CPU usage help identify leaks or overload conditions.
 
-**Section sources**
-- [application.cc:517-520](file://main/application.cc#L517-L520)
-- [application.cc:202-205](file://main/application.cc#L202-L205)
-- [application.cc:416-495](file://main/application.cc#L416-L495)
-- [application.cc:303-314](file://main/application.cc#L303-L314)
-- [device_state_machine.cc:116-121](file://main/device_state_machine.cc#L116-L121)
-- [application.cc:270-273](file://main/application.cc#L270-L273)
-
 ## Conclusion
 The firmware employs a robust application orchestrator pattern with a validated state machine, event-driven subsystem coordination, and real-time audio processing. FreeRTOS primitives underpin deterministic scheduling, while modular components enable extensibility. The design balances responsiveness, reliability, and power efficiency, with clear pathways for adding new components and maintaining stability.
 
@@ -472,22 +349,12 @@ The firmware employs a robust application orchestrator pattern with a validated 
 - Initialize sets up Display, loads assets, initializes AudioService, registers AudioService callbacks, adds state change listeners, starts clock timer, adds MCP tools, sets network event callbacks, and starts network asynchronously.
 - Run enters the main event loop, processing events and driving state changes.
 
-**Section sources**
-- [main.cc:14-29](file://main/main.cc#L14-L29)
-- [application.cc:62-178](file://main/application.cc#L62-L178)
-- [application.cc:180-276](file://main/application.cc#L180-L276)
-
 ### Shutdown and Fault Recovery
 - Shutdown: Application destructor stops and deletes the clock timer and event group.
 - Fault recovery:
   - Network disconnect closes audio channel if in connecting/listening/speaking states.
   - Protocol network errors trigger alert and state reset.
   - Activation task handles retries and graceful degradation.
-
-**Section sources**
-- [application.cc:50-56](file://main/application.cc#L50-L56)
-- [application.cc:303-314](file://main/application.cc#L303-L314)
-- [application.cc:517-520](file://main/application.cc#L517-L520)
 
 ### Extending Functionality
 - New subsystems:
@@ -498,7 +365,15 @@ The firmware employs a robust application orchestrator pattern with a validated 
 - Transport providers:
   - Implement Protocol subclass and select it in Application::InitializeProtocol based on OTA configuration.
 
-**Section sources**
-- [application.h:129-177](file://main/application.h#L129-L177)
-- [device_state_machine.cc:34-102](file://main/device_state_machine.cc#L34-L102)
-- [application.cc:497-634](file://main/application.cc#L497-L634)
+## References
+- [main.cc](../../../main/main.cc)
+- [application.h](../../../main/application.h)
+- [application.cc](../../../main/application.cc)
+- [device_state.h](../../../main/device_state.h)
+- [device_state_machine.h](../../../main/device_state_machine.h)
+- [device_state_machine.cc](../../../main/device_state_machine.cc)
+- [audio_service.h](../../../main/audio/audio_service.h)
+- [protocol.h](../../../main/protocols/protocol.h)
+- [ota.h](../../../main/ota.h)
+- [mcp_server.h](../../../main/mcp_server.h)
+- [system_info.h](../../../main/system_info.h)

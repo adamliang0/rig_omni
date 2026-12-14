@@ -1,20 +1,6 @@
 # Model Packaging System
 
-<cite>
-**Referenced Files in This Document**
-- [pack_model.py](file://scripts/spiffs_assets/pack_model.py)
-- [assets.cc](file://main/assets.cc)
-- [assets.h](file://main/assets.h)
-- [esp_wake_word.cc](file://main/audio/wake_words/esp_wake_word.cc)
-- [esp_wake_word.h](file://main/audio/wake_words/esp_wake_word.h)
-- [afe_wake_word.cc](file://main/audio/wake_words/afe_wake_word.cc)
-- [custom_wake_word.cc](file://main/audio/wake_words/custom_wake_word.cc)
-- [custom_wake_word.h](file://main/audio/wake_words/custom_wake_word.h)
-- [wake_word.h](file://main/audio/wake_words/wake_word.h)
-- [model_path.h](file://managed_components/espressif__esp-sr/src/include/model_path.h)
-- [build_default_assets.py](file://scripts/build_default_assets.py)
-- [sdkconfig.old](file://sdkconfig.old)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -70,26 +56,7 @@ BDA --> |"Selects models"| PM
 SDK --> |"Defines model configs"| BDA
 ```
 
-**Diagram sources**
-- [pack_model.py:1-124](file://scripts/spiffs_assets/pack_model.py#L1-L124)
-- [assets.cc:91-132](file://main/assets.cc#L91-L132)
-- [assets.h:1-90](file://main/assets.h#L1-L90)
-- [esp_wake_word.cc:1-45](file://main/audio/wake_words/esp_wake_word.cc#L1-L45)
-- [esp_wake_word.h:1-45](file://main/audio/wake_words/esp_wake_word.h#L1-L45)
-- [afe_wake_word.cc:46-68](file://main/audio/wake_words/afe_wake_word.cc#L46-L68)
-- [custom_wake_word.cc:37-116](file://main/audio/wake_words/custom_wake_word.cc#L37-L116)
-- [wake_word.h:1-26](file://main/audio/wake_words/wake_word.h#L1-L26)
-- [model_path.h](file://managed_components/espressif__esp-sr/src/include/model_path.h)
-- [build_default_assets.py:516-664](file://scripts/build_default_assets.py#L516-L664)
-- [sdkconfig.old:835-845](file://sdkconfig.old#L835-L845)
-
-**Section sources**
-- [pack_model.py:1-124](file://scripts/spiffs_assets/pack_model.py#L1-L124)
-- [assets.cc:91-132](file://main/assets.cc#L91-L132)
-- [assets.h:1-90](file://main/assets.h#L1-L90)
-- [build_default_assets.py:516-664](file://scripts/build_default_assets.py#L516-L664)
-- [sdkconfig.old:835-845](file://sdkconfig.old#L835-L845)
-
+*Source: [pack_model.py](../../../../tools/spiffs_assets/pack_model.py), [assets.cc](../../../../main/assets.cc), [assets.h](../../../../main/assets.h), [esp_wake_word.cc](../../../../main/audio/wake_words/esp_wake_word.cc), [esp_wake_word.h](../../../../main/audio/wake_words/esp_wake_word.h), [afe_wake_word.cc](../../../../main/audio/wake_words/afe_wake_word.cc), [custom_wake_word.cc](../../../../main/audio/wake_words/custom_wake_word.cc), [UNRESOLVED: main/audio/wake_words/wake_word.h — review], [UNRESOLVED: managed_components/espressif__esp-sr/src/include/model_path.h — review], [build_default_assets.py](../../../../tools/build_default_assets.py), [UNRESOLVED: sdkconfig.old — review]*
 ## Core Components
 - Model packaging tool (pack_model.py): Reads model directories recursively, builds a packed binary with a header describing model and file metadata, and writes srmodels.bin.
 - Asset loader (assets.cc): Loads srmodels.bin from assets storage, initializes the model list, and hands it to the audio service.
@@ -106,15 +73,6 @@ Key responsibilities:
 - Loading: Map srmodels.bin into memory and expose model metadata to the audio pipeline.
 - Initialization: Select appropriate models and configure detection parameters.
 - Integration: Feed audio chunks to models and handle detection callbacks.
-
-**Section sources**
-- [pack_model.py:41-113](file://scripts/spiffs_assets/pack_model.py#L41-L113)
-- [assets.cc:91-132](file://main/assets.cc#L91-L132)
-- [esp_wake_word.cc:17-45](file://main/audio/wake_words/esp_wake_word.cc#L17-L45)
-- [afe_wake_word.cc:46-68](file://main/audio/wake_words/afe_wake_word.cc#L46-L68)
-- [custom_wake_word.cc:85-116](file://main/audio/wake_words/custom_wake_word.cc#L85-L116)
-- [build_default_assets.py:516-664](file://scripts/build_default_assets.py#L516-L664)
-- [sdkconfig.old:835-845](file://sdkconfig.old#L835-L845)
 
 ## Architecture Overview
 The model packaging and runtime architecture connects packaging, asset loading, and audio inference:
@@ -139,13 +97,7 @@ WW->>SR : create(det_mode), get_samp_rate/chunksize
 WW-->>Dev : Detection events (wake words, commands)
 ```
 
-**Diagram sources**
-- [pack_model.py:115-124](file://scripts/spiffs_assets/pack_model.py#L115-L124)
-- [assets.cc:91-132](file://main/assets.cc#L91-L132)
-- [esp_wake_word.cc:17-45](file://main/audio/wake_words/esp_wake_word.cc#L17-L45)
-- [afe_wake_word.cc:46-68](file://main/audio/wake_words/afe_wake_word.cc#L46-L68)
-- [custom_wake_word.cc:85-116](file://main/audio/wake_words/custom_wake_word.cc#L85-L116)
-
+*Source: [pack_model.py](../../../../tools/spiffs_assets/pack_model.py), [assets.cc](../../../../main/assets.cc), [esp_wake_word.cc](../../../../main/audio/wake_words/esp_wake_word.cc), [afe_wake_word.cc](../../../../main/audio/wake_words/afe_wake_word.cc), [custom_wake_word.cc](../../../../main/audio/wake_words/custom_wake_word.cc)*
 ## Detailed Component Analysis
 
 ### Model Packaging Tool (pack_model.py)
@@ -179,12 +131,7 @@ Verify --> Write["Write srmodels.bin to output path"]
 Write --> End(["Done"])
 ```
 
-**Diagram sources**
-- [pack_model.py:41-113](file://scripts/spiffs_assets/pack_model.py#L41-L113)
-
-**Section sources**
-- [pack_model.py:41-113](file://scripts/spiffs_assets/pack_model.py#L41-L113)
-
+*Source: [pack_model.py](../../../../tools/spiffs_assets/pack_model.py)*
 ### Asset Loading and Memory Mapping (assets.cc, assets.h)
 Runtime responsibilities:
 - Locate srmodels.bin from assets storage.
@@ -209,14 +156,7 @@ SR-->>Assets : srmodel_list_t*
 Assets-->>App : models_list_ ready
 ```
 
-**Diagram sources**
-- [assets.cc:91-132](file://main/assets.cc#L91-L132)
-- [assets.h:14-16](file://main/assets.h#L14-L16)
-
-**Section sources**
-- [assets.cc:91-132](file://main/assets.cc#L91-L132)
-- [assets.h:14-16](file://main/assets.h#L14-L16)
-
+*Source: [assets.cc](../../../../main/assets.cc), [assets.h](../../../../main/assets.h)*
 ### Wake Word and Multinet Integration
 - EspWakeWord: Initializes wakenet models, retrieves sampling rate and chunk size, and logs initialization details.
 - AfeWakeWord: Scans the model list for wakenet models and extracts wake words from model metadata.
@@ -284,17 +224,7 @@ WakeWord <|-- AfeWakeWord
 WakeWord <|-- CustomWakeWord
 ```
 
-**Diagram sources**
-- [wake_word.h:11-24](file://main/audio/wake_words/wake_word.h#L11-L24)
-- [esp_wake_word.h:17-43](file://main/audio/wake_words/esp_wake_word.h#L17-L43)
-- [afe_wake_word.cc:46-68](file://main/audio/wake_words/afe_wake_word.cc#L46-L68)
-- [custom_wake_word.h:20-34](file://main/audio/wake_words/custom_wake_word.h#L20-L34)
-
-**Section sources**
-- [esp_wake_word.cc:17-45](file://main/audio/wake_words/esp_wake_word.cc#L17-L45)
-- [afe_wake_word.cc:46-68](file://main/audio/wake_words/afe_wake_word.cc#L46-L68)
-- [custom_wake_word.cc:37-116](file://main/audio/wake_words/custom_wake_word.cc#L37-L116)
-
+*Source: [UNRESOLVED: main/audio/wake_words/wake_word.h — review], [esp_wake_word.h](../../../../main/audio/wake_words/esp_wake_word.h), [afe_wake_word.cc](../../../../main/audio/wake_words/afe_wake_word.cc), [custom_wake_word.h](../../../../main/audio/wake_words/custom_wake_word.h)*
 ### Model Discovery and Configuration (build_default_assets.py, sdkconfig)
 - build_default_assets.py determines which models to include based on configuration flags and language indicators in model names.
 - sdkconfig controls which speech recognition configurations are enabled, influencing model availability.
@@ -303,10 +233,6 @@ Practical implications:
 - Enable/disable specific models via sdkconfig flags.
 - Use model naming conventions (e.g., _cn, _en) to select language-specific models.
 - Build-time selection ensures only intended models are packaged.
-
-**Section sources**
-- [build_default_assets.py:516-664](file://scripts/build_default_assets.py#L516-L664)
-- [sdkconfig.old:835-845](file://sdkconfig.old#L835-L845)
 
 ## Dependency Analysis
 High-level dependencies:
@@ -327,28 +253,13 @@ BDA["build_default_assets.py"] --> PM
 SDK["sdkconfig"] --> BDA
 ```
 
-**Diagram sources**
-- [pack_model.py:115-124](file://scripts/spiffs_assets/pack_model.py#L115-L124)
-- [assets.cc:91-132](file://main/assets.cc#L91-L132)
-- [esp_wake_word.cc:17-45](file://main/audio/wake_words/esp_wake_word.cc#L17-L45)
-- [afe_wake_word.cc:46-68](file://main/audio/wake_words/afe_wake_word.cc#L46-L68)
-- [custom_wake_word.cc:85-116](file://main/audio/wake_words/custom_wake_word.cc#L85-L116)
-- [build_default_assets.py:516-664](file://scripts/build_default_assets.py#L516-L664)
-- [sdkconfig.old:835-845](file://sdkconfig.old#L835-L845)
-
-**Section sources**
-- [pack_model.py:115-124](file://scripts/spiffs_assets/pack_model.py#L115-L124)
-- [assets.cc:91-132](file://main/assets.cc#L91-L132)
-- [build_default_assets.py:516-664](file://scripts/build_default_assets.py#L516-L664)
-- [sdkconfig.old:835-845](file://sdkconfig.old#L835-L845)
-
+*Source: [pack_model.py](../../../../tools/spiffs_assets/pack_model.py), [assets.cc](../../../../main/assets.cc), [esp_wake_word.cc](../../../../main/audio/wake_words/esp_wake_word.cc), [afe_wake_word.cc](../../../../main/audio/wake_words/afe_wake_word.cc), [custom_wake_word.cc](../../../../main/audio/wake_words/custom_wake_word.cc), [build_default_assets.py](../../../../tools/build_default_assets.py), [UNRESOLVED: sdkconfig.old — review]*
 ## Performance Considerations
 - Binary packing reduces filesystem overhead and improves read locality for model data.
 - Memory-mapped asset access (LVGL/SPIFFS) minimizes RAM usage and speeds up model loading.
 - Quantized models reduce memory footprint and improve inference latency on constrained devices.
 - Chunk size and sampling rate are model-specific; selecting appropriate models ensures efficient real-time processing.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 Common issues and resolutions:
@@ -363,13 +274,6 @@ Common issues and resolutions:
   - For multinet, ensure language-specific models are available or fall back to any model as implemented.
 - Configuration mismatches:
   - Review sdkconfig flags and model naming conventions to align with build_default_assets.py logic.
-
-**Section sources**
-- [pack_model.py:84-106](file://scripts/spiffs_assets/pack_model.py#L84-L106)
-- [assets.cc:91-132](file://main/assets.cc#L91-L132)
-- [esp_wake_word.cc:26-35](file://main/audio/wake_words/esp_wake_word.cc#L26-L35)
-- [afe_wake_word.cc:52-55](file://main/audio/wake_words/afe_wake_word.cc#L52-L55)
-- [custom_wake_word.cc:101-116](file://main/audio/wake_words/custom_wake_word.cc#L101-L116)
 
 ## Conclusion
 The model packaging system provides a robust pipeline for speech recognition model preparation and deployment. By packaging models into srmodels.bin, loading them efficiently at runtime, and integrating with ESP-SR interfaces, the system supports real-time wake word and command recognition on embedded platforms. Proper configuration, validation, and error handling ensure reliable operation across diverse hardware and model variants.
@@ -386,20 +290,12 @@ The model packaging system provides a robust pipeline for speech recognition mod
   - Use model naming conventions (e.g., _cn, _en) to indicate language/version.
   - Keep model directories self-contained; pack_model.py will include all files within a model directory.
 
-**Section sources**
-- [pack_model.py:70-83](file://scripts/spiffs_assets/pack_model.py#L70-L83)
-- [build_default_assets.py:624-664](file://scripts/build_default_assets.py#L624-L664)
-
 ### Adding New Speech Models
 Steps:
 - Place model files under a new model directory inside the model root.
 - Ensure the directory contains required files (index and data).
 - Re-run the packaging tool to regenerate srmodels.bin.
 - Verify assets loading and model initialization in the audio pipeline.
-
-**Section sources**
-- [pack_model.py:70-83](file://scripts/spiffs_assets/pack_model.py#L70-L83)
-- [assets.cc:91-132](file://main/assets.cc#L91-L132)
 
 ### Configuring Model Parameters
 - Wake word detection parameters:
@@ -409,12 +305,6 @@ Steps:
 - Build-time selection:
   - Use sdkconfig flags to enable/disable specific models and languages.
 
-**Section sources**
-- [esp_wake_word.cc:40-42](file://main/audio/wake_words/esp_wake_word.cc#L40-L42)
-- [custom_wake_word.cc:37-67](file://main/audio/wake_words/custom_wake_word.cc#L37-L67)
-- [build_default_assets.py:516-527](file://scripts/build_default_assets.py#L516-L527)
-- [sdkconfig.old:835-845](file://sdkconfig.old#L835-L845)
-
 ### Integration with Audio Processing Pipeline
 - Initialization:
   - Initialize the wake word component with an AudioCodec and optional preloaded model list.
@@ -422,7 +312,16 @@ Steps:
   - Feed audio chunks sized according to the model’s chunk size.
   - Handle detection callbacks and encode wake word data when needed.
 
-**Section sources**
-- [esp_wake_word.cc:17-45](file://main/audio/wake_words/esp_wake_word.cc#L17-L45)
-- [afe_wake_word.cc:46-68](file://main/audio/wake_words/afe_wake_word.cc#L46-L68)
-- [custom_wake_word.cc:85-116](file://main/audio/wake_words/custom_wake_word.cc#L85-L116)
+## References
+- [pack_model.py](../../../../tools/spiffs_assets/pack_model.py)
+- [assets.cc](../../../../main/assets.cc)
+- [assets.h](../../../../main/assets.h)
+- [esp_wake_word.cc](../../../../main/audio/wake_words/esp_wake_word.cc)
+- [esp_wake_word.h](../../../../main/audio/wake_words/esp_wake_word.h)
+- [afe_wake_word.cc](../../../../main/audio/wake_words/afe_wake_word.cc)
+- [custom_wake_word.cc](../../../../main/audio/wake_words/custom_wake_word.cc)
+- [custom_wake_word.h](../../../../main/audio/wake_words/custom_wake_word.h)
+- [UNRESOLVED: main/audio/wake_words/wake_word.h — review]
+- [UNRESOLVED: managed_components/espressif__esp-sr/src/include/model_path.h — review]
+- [build_default_assets.py](../../../../tools/build_default_assets.py)
+- [UNRESOLVED: sdkconfig.old — review]

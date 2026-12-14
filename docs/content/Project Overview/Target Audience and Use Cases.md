@@ -1,14 +1,6 @@
 # Target Audience and Use Cases
 
-<cite>
-**Referenced Files in This Document**
-- [README.md](file://README.md)
-- [main.cc](file://main/main.cc)
-- [application.cc](file://main/application.cc)
-- [board.cc](file://main/boards/common/board.cc)
-- [Kconfig.projbuild](file://main/Kconfig.projbuild)
-- [CMakeLists.txt](file://main/CMakeLists.txt)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -51,16 +43,7 @@ B --> G["MCP Server<br/>tools/extensions"]
 B --> H["OTA/Assets<br/>versioning/provisioning"]
 ```
 
-**Diagram sources**
-- [main.cc:14-29](file://main/main.cc#L14-L29)
-- [application.cc:62-178](file://main/application.cc#L62-L178)
-- [board.cc:15-68](file://main/boards/common/board.cc#L15-L68)
-
-**Section sources**
-- [README.md:117-137](file://README.md#L117-L137)
-- [main.cc:14-29](file://main/main.cc#L14-L29)
-- [application.cc:62-178](file://main/application.cc#L62-L178)
-
+*Source: [main.cc](../../../main/main.cc), [application.cc](../../../main/application.cc), [board.cc](../../../main/boards/common/board.cc)*
 ## Core Components
 - Application lifecycle: Initializes hardware, loads assets, sets up audio and display, manages network and state transitions, and orchestrates protocol communication.
 - Board abstraction: Provides hardware identity, optional peripherals, and calibration routines.
@@ -71,12 +54,6 @@ B --> H["OTA/Assets<br/>versioning/provisioning"]
 - OTA and assets: Handles firmware upgrades, asset versioning, and resource provisioning.
 
 These components collectively enable a wide range of use cases from simple voice assistants to complex interactive robots.
-
-**Section sources**
-- [application.cc:62-178](file://main/application.cc#L62-L178)
-- [board.cc:15-68](file://main/boards/common/board.cc#L15-L68)
-- [application.cc:497-634](file://main/application.cc#L497-L634)
-- [application.cc:111-115](file://main/application.cc#L111-L115)
 
 ## Architecture Overview
 The platform follows a modular, event-driven architecture:
@@ -108,11 +85,7 @@ AUD --> SRV
 PR --> MCP
 ```
 
-**Diagram sources**
-- [main.cc:14-29](file://main/main.cc#L14-L29)
-- [application.cc:62-178](file://main/application.cc#L62-L178)
-- [application.cc:497-634](file://main/application.cc#L497-L634)
-
+*Source: [main.cc](../../../main/main.cc), [application.cc](../../../main/application.cc), [application.cc](../../../main/application.cc)*
 ## Detailed Component Analysis
 
 ### Target Audiences and Use Cases
@@ -148,11 +121,6 @@ Success stories and community contributions:
 - The MCP server and protocol abstractions facilitate community-driven tooling and extensions.
 - Asset and OTA mechanisms streamline iterative development and product deployment.
 
-**Section sources**
-- [README.md:51-82](file://README.md#L51-L82)
-- [README.md:139-163](file://README.md#L139-L163)
-- [Kconfig.projbuild:80-443](file://main/Kconfig.projbuild#L80-L443)
-
 ### Entry-Level Scenarios
 - Device setup and basic voice interaction
   - Build and flash firmware for ESP32-S3.
@@ -175,15 +143,7 @@ Proto-->>App : "Ready"
 App->>Disp : "Set idle state and neutral expression"
 ```
 
-**Diagram sources**
-- [main.cc:14-29](file://main/main.cc#L14-L29)
-- [application.cc:62-178](file://main/application.cc#L62-L178)
-- [application.cc:497-634](file://main/application.cc#L497-L634)
-
-**Section sources**
-- [README.md:51-82](file://README.md#L51-L82)
-- [application.cc:62-178](file://main/application.cc#L62-L178)
-
+*Source: [main.cc](../../../main/main.cc), [application.cc](../../../main/application.cc), [application.cc](../../../main/application.cc)*
 ### Intermediate Use Cases
 - Custom behaviors and animations
   - Add new EAF animations and update configuration.
@@ -204,14 +164,7 @@ TuneAudio --> SwitchProto["Switch Protocol Transport"]
 SwitchProto --> End(["Task Complete"])
 ```
 
-**Diagram sources**
-- [README.md:139-163](file://README.md#L139-L163)
-- [application.cc:497-634](file://main/application.cc#L497-L634)
-
-**Section sources**
-- [README.md:139-163](file://README.md#L139-L163)
-- [application.cc:497-634](file://main/application.cc#L497-L634)
-
+*Source: [README.md](../../../README.md), [application.cc](../../../main/application.cc)*
 ### Advanced Applications
 - Custom MCP tools and protocol extensions
   - Register common and user-only tools during initialization.
@@ -233,14 +186,7 @@ Handler-->>MCP : "Response"
 MCP-->>Proto : "Forward result"
 ```
 
-**Diagram sources**
-- [application.cc:111-115](file://main/application.cc#L111-L115)
-- [application.cc:589-594](file://main/application.cc#L589-L594)
-
-**Section sources**
-- [application.cc:111-115](file://main/application.cc#L111-L115)
-- [application.cc:589-594](file://main/application.cc#L589-L594)
-
+*Source: [application.cc](../../../main/application.cc), [application.cc](../../../main/application.cc)*
 ### Conceptual Overview
 The platform’s flexibility enables cross-domain applications:
 - Home automation: Voice commands trigger actions; device status is conveyed via expressions.
@@ -282,31 +228,18 @@ APP --> MCP["MCP Server"]
 APP --> OTA["OTA/Assets"]
 ```
 
-**Diagram sources**
-- [application.cc:62-178](file://main/application.cc#L62-L178)
-- [board.cc:15-68](file://main/boards/common/board.cc#L15-L68)
-
-**Section sources**
-- [application.cc:62-178](file://main/application.cc#L62-L178)
-- [board.cc:15-68](file://main/boards/common/board.cc#L15-L68)
-
+*Source: [application.cc](../../../main/application.cc), [board.cc](../../../main/boards/common/board.cc)*
 ## Performance Considerations
 - Power management: The platform adjusts power save levels based on network and audio activity to balance performance and battery life.
 - Audio processing: Resampling warnings highlight the importance of aligning server and device sample rates to minimize artifacts.
 - Resource utilization: Periodic heap statistics printing helps track memory usage during extended operation.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 - Network connectivity issues: Verify provisioning mode and AP scanning limits; ensure credentials are stored and retrieved correctly.
 - Wake word responsiveness: Confirm proper initialization order and avoid conflicting audio operations.
 - Servo jitter: Validate calibration and power stability.
 - Protocol errors: Inspect network error callbacks and alert handling for actionable diagnostics.
-
-**Section sources**
-- [application.cc:278-314](file://main/application.cc#L278-L314)
-- [application.cc:517-521](file://main/application.cc#L517-L521)
-- [README.md:196-206](file://README.md#L196-L206)
 
 ## Conclusion
 RIG-Puppy offers a versatile foundation for building intelligent, expressive embedded devices across multiple domains. Its modular architecture, robust protocol support, and extensible MCP server enable users to start simple and scale to sophisticated applications. By aligning use cases with the platform’s capabilities—voice interaction, expressive displays, real-time audio processing, and secure provisioning—the target audiences can achieve rapid results while maintaining flexibility for advanced customization.
@@ -316,6 +249,10 @@ RIG-Puppy offers a versatile foundation for building intelligent, expressive emb
 ## Appendices
 - Supported boards and targets: The platform includes numerous board types and targets, enabling diverse hardware configurations and use cases.
 
-**Section sources**
-- [Kconfig.projbuild:80-443](file://main/Kconfig.projbuild#L80-L443)
-- [CMakeLists.txt:816-852](file://main/CMakeLists.txt#L816-L852)
+## References
+- [README.md](../../../README.md)
+- [main.cc](../../../main/main.cc)
+- [application.cc](../../../main/application.cc)
+- [board.cc](../../../main/boards/common/board.cc)
+- [Kconfig.projbuild](../../../main/Kconfig.projbuild)
+- [CMakeLists.txt](../../../main/CMakeLists.txt)

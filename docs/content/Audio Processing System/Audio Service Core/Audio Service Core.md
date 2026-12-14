@@ -1,22 +1,6 @@
 # Audio Service Core
 
-<cite>
-**Referenced Files in This Document**
-- [audio_service.h](file://main/audio/audio_service.h)
-- [audio_service.cc](file://main/audio/audio_service.cc)
-- [audio_codec.h](file://main/audio/audio_codec.h)
-- [audio_codec.cc](file://main/audio/audio_codec.cc)
-- [audio_processor.h](file://main/audio/audio_processor.h)
-- [wake_word.h](file://main/audio/wake_word.h)
-- [afe_audio_processor.h](file://main/audio/processors/afe_audio_processor.h)
-- [afe_wake_word.h](file://main/audio/wake_words/afe_wake_word.h)
-- [es8388_audio_codec.h](file://main/audio/codecs/es8388_audio_codec.h)
-- [es8389_audio_codec.h](file://main/audio/codecs/es8389_audio_codec.h)
-- [ogg_demuxer.h](file://main/audio/demuxer/ogg_demuxer.h)
-- [application.h](file://main/application.h)
-- [application.cc](file://main/application.cc)
-- [board.h](file://main/boards/common/board.h)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -82,17 +66,7 @@ T3 --> Q3
 T3 --> Q4
 ```
 
-**Diagram sources**
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [audio_codec.h:17-62](file://main/audio/audio_codec.h#L17-L62)
-- [audio_processor.h:11-27](file://main/audio/audio_processor.h#L11-L27)
-- [wake_word.h:11-27](file://main/audio/wake_word.h#L11-L27)
-
-**Section sources**
-- [audio_service.h:1-204](file://main/audio/audio_service.h#L1-L204)
-- [audio_service.cc:1-765](file://main/audio/audio_service.cc#L1-L765)
-
+*Source: [audio_service.h](../../../../main/audio/audio_service.h), [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_codec.h](../../../../main/audio/audio_codec.h), [audio_processor.h](../../../../main/audio/audio_processor.h), [wake_word.h](../../../../main/audio/wake_word.h)*
 ## Core Components
 - AudioService: Central coordinator managing initialization, task orchestration, queues, event groups, and power management.
 - AudioCodec: Hardware abstraction for I2S input/output and volume/gain controls.
@@ -109,11 +83,6 @@ Key responsibilities:
 - Queue management: Producer/consumer queues with bounded capacity and condition variables.
 - Power management: Idle detection and automatic codec power gating.
 - Resource cleanup: Proper shutdown and FreeRTOS handle deletion.
-
-**Section sources**
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [audio_codec.h:17-62](file://main/audio/audio_codec.h#L17-L62)
 
 ## Architecture Overview
 The AudioService implements a producer-consumer pipeline with three tasks:
@@ -145,11 +114,7 @@ AO->>AC : PCM to DAC
 AC->>SPK : Audio output
 ```
 
-**Diagram sources**
-- [audio_service.cc:263-321](file://main/audio/audio_service.cc#L263-L321)
-- [audio_service.cc:360-479](file://main/audio/audio_service.cc#L360-L479)
-- [audio_service.cc:323-358](file://main/audio/audio_service.cc#L323-L358)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.cc](../../../../main/audio/audio_service.cc)*
 ## Detailed Component Analysis
 
 ### AudioService Initialization and Lifecycle
@@ -172,13 +137,7 @@ InitProcessor --> CreatePowerTimer["Create power timer"]
 CreatePowerTimer --> End(["Ready"])
 ```
 
-**Diagram sources**
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-
-**Section sources**
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [audio_service.h:138-204](file://main/audio/audio_service.h#L138-L204)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc)*
 ### AudioInputTask: Microphone Data Capture
 - Waits on event group bits for audio testing, wake word, or voice processing modes.
 - Reads PCM frames from codec; applies input resampler if needed.
@@ -196,12 +155,7 @@ TestPath --> WaitEvents
 ProcPath --> WaitEvents
 ```
 
-**Diagram sources**
-- [audio_service.cc:263-321](file://main/audio/audio_service.cc#L263-L321)
-
-**Section sources**
-- [audio_service.cc:263-321](file://main/audio/audio_service.cc#L263-L321)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc)*
 ### AudioOutputTask: Speaker Playback
 - Waits on playback queue availability.
 - Enables codec output if needed and writes PCM frames to codec.
@@ -219,12 +173,7 @@ AO->>AC : OutputData(pcm)
 AO->>AO : Update last output time
 ```
 
-**Diagram sources**
-- [audio_service.cc:323-358](file://main/audio/audio_service.cc#L323-L358)
-
-**Section sources**
-- [audio_service.cc:323-358](file://main/audio/audio_service.cc#L323-L358)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc)*
 ### OpusCodecTask: Encoding and Decoding Operations
 - Encodes PCM to Opus packets for send queue when space is available.
 - Decodes Opus packets to PCM for playback queue when space is available.
@@ -246,12 +195,7 @@ RouteSend --> |Testing| EnqueueTesting["Enqueue to testing queue"]
 CheckEncode --> |No| Loop
 ```
 
-**Diagram sources**
-- [audio_service.cc:360-479](file://main/audio/audio_service.cc#L360-L479)
-
-**Section sources**
-- [audio_service.cc:360-479](file://main/audio/audio_service.cc#L360-L479)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc)*
 ### Event-Driven Architecture with FreeRTOS Event Groups
 - Event bits:
   - Audio testing running
@@ -272,16 +216,7 @@ Proc --> AI
 Play --> AO["AudioOutputTask"]
 ```
 
-**Diagram sources**
-- [audio_service.h:51-54](file://main/audio/audio_service.h#L51-L54)
-- [audio_service.cc:263-321](file://main/audio/audio_service.cc#L263-L321)
-- [audio_service.cc:323-358](file://main/audio/audio_service.cc#L323-L358)
-
-**Section sources**
-- [audio_service.h:51-54](file://main/audio/audio_service.h#L51-L54)
-- [audio_service.cc:263-321](file://main/audio/audio_service.cc#L263-L321)
-- [audio_service.cc:323-358](file://main/audio/audio_service.cc#L323-L358)
-
+*Source: [audio_service.h](../../../../main/audio/audio_service.h), [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.cc](../../../../main/audio/audio_service.cc)*
 ### Queue Management System
 - Encode queue: Holds AudioTask items (PCM frames) produced by AudioInputTask.
 - Send queue: Holds encoded Opus packets for transmission.
@@ -302,14 +237,7 @@ PQ --> AO["AudioOutputTask"]
 OC --> TS["Timestamp Queue"]
 ```
 
-**Diagram sources**
-- [audio_service.h:176-184](file://main/audio/audio_service.h#L176-L184)
-- [audio_service.cc:517-551](file://main/audio/audio_service.cc#L517-L551)
-
-**Section sources**
-- [audio_service.h:176-184](file://main/audio/audio_service.h#L176-L184)
-- [audio_service.cc:517-551](file://main/audio/audio_service.cc#L517-L551)
-
+*Source: [audio_service.h](../../../../main/audio/audio_service.h), [audio_service.cc](../../../../main/audio/audio_service.cc)*
 ### Power Management and Idle Detection
 - Periodic power timer checks last input/output activity.
 - Powers down codec input/output after timeout to conserve energy.
@@ -328,14 +256,7 @@ OutTimeout --> |No| Done["Done"]
 DisableOut --> Done
 ```
 
-**Diagram sources**
-- [audio_service.cc:715-728](file://main/audio/audio_service.cc#L715-L728)
-- [audio_service.h:48-49](file://main/audio/audio_service.h#L48-L49)
-
-**Section sources**
-- [audio_service.cc:715-728](file://main/audio/audio_service.cc#L715-L728)
-- [audio_service.h:48-49](file://main/audio/audio_service.h#L48-L49)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.h](../../../../main/audio/audio_service.h)*
 ### Codec Abstraction and Hardware Options
 - AudioCodec defines the interface for I2S-based hardware with input/output enablement, volume/gain control, and data transfer.
 - Concrete implementations include ES8388 and ES8389 codecs, supporting duplex operation and external amplification pins.
@@ -371,16 +292,7 @@ AudioCodec <|-- Es8388AudioCodec
 AudioCodec <|-- Es8389AudioCodec
 ```
 
-**Diagram sources**
-- [audio_codec.h:17-62](file://main/audio/audio_codec.h#L17-L62)
-- [es8388_audio_codec.h:12-41](file://main/audio/codecs/es8388_audio_codec.h#L12-L41)
-- [es8389_audio_codec.h:12-41](file://main/audio/codecs/es8389_audio_codec.h#L12-L41)
-
-**Section sources**
-- [audio_codec.h:17-62](file://main/audio/audio_codec.h#L17-L62)
-- [es8388_audio_codec.h:12-41](file://main/audio/codecs/es8388_audio_codec.h#L12-L41)
-- [es8389_audio_codec.h:12-41](file://main/audio/codecs/es8389_audio_codec.h#L12-L41)
-
+*Source: [audio_codec.h](../../../../main/audio/audio_codec.h), [es8388_audio_codec.h](../../../../main/audio/codecs/es8388_audio_codec.h), [es8389_audio_codec.h](../../../../main/audio/codecs/es8389_audio_codec.h)*
 ### Audio Processor and Wake Word Integration
 - AudioProcessor interface supports initialization, feeding PCM, starting/stopping, and VAD state callbacks.
 - WakeWord interface supports initialization, feeding PCM, wake word detection callbacks, and encoding captured wake word data.
@@ -416,18 +328,7 @@ AudioProcessor <|-- AfeAudioProcessor
 WakeWord <|-- AfeWakeWord
 ```
 
-**Diagram sources**
-- [audio_processor.h:11-27](file://main/audio/audio_processor.h#L11-L27)
-- [wake_word.h:11-27](file://main/audio/wake_word.h#L11-L27)
-- [afe_audio_processor.h:18-53](file://main/audio/processors/afe_audio_processor.h#L18-L53)
-- [afe_wake_word.h:23-68](file://main/audio/wake_words/afe_wake_word.h#L23-L68)
-
-**Section sources**
-- [audio_processor.h:11-27](file://main/audio/audio_processor.h#L11-L27)
-- [wake_word.h:11-27](file://main/audio/wake_word.h#L11-L27)
-- [afe_audio_processor.h:18-53](file://main/audio/processors/afe_audio_processor.h#L18-L53)
-- [afe_wake_word.h:23-68](file://main/audio/wake_words/afe_wake_word.h#L23-L68)
-
+*Source: [audio_processor.h](../../../../main/audio/audio_processor.h), [wake_word.h](../../../../main/audio/wake_word.h), [afe_audio_processor.h](../../../../main/audio/processors/afe_audio_processor.h), [afe_wake_word.h](../../../../main/audio/wake_words/afe_wake_word.h)*
 ### Sound Playback Pipeline (OGG Demuxer)
 - Incoming OGG audio is demuxed to raw Opus frames; demuxer emits decoded PCM with sample rate and payload.
 - Decoded PCM is pushed to the decode queue for playback.
@@ -444,14 +345,7 @@ OD-->>AS : OnDemuxerFinished(data, sample_rate, size)
 AS->>DQ : Push AudioStreamPacket
 ```
 
-**Diagram sources**
-- [audio_service.cc:666-687](file://main/audio/audio_service.cc#L666-L687)
-- [ogg_demuxer.h:42-63](file://main/audio/demuxer/ogg_demuxer.h#L42-L63)
-
-**Section sources**
-- [audio_service.cc:666-687](file://main/audio/audio_service.cc#L666-L687)
-- [ogg_demuxer.h:42-63](file://main/audio/demuxer/ogg_demuxer.h#L42-L63)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc), [ogg_demuxer.h](../../../../main/audio/demuxer/ogg_demuxer.h)*
 ### Integration with Application State Machine
 - Application initializes AudioService, registers callbacks, and drives audio operations based on device state transitions.
 - Events from AudioService (send queue available, wake word detected, VAD change) are forwarded to the main event loop.
@@ -468,16 +362,7 @@ AS-->>APP : on_vad_change
 APP->>APP : Handle events (MAIN_EVENT_*)
 ```
 
-**Diagram sources**
-- [application.cc:80-101](file://main/application.cc#L80-L101)
-- [application.cc:235-254](file://main/application.cc#L235-L254)
-- [audio_service.h:79-84](file://main/audio/audio_service.h#L79-L84)
-
-**Section sources**
-- [application.cc:80-101](file://main/application.cc#L80-L101)
-- [application.cc:235-254](file://main/application.cc#L235-L254)
-- [audio_service.h:79-84](file://main/audio/audio_service.h#L79-L84)
-
+*Source: [application.cc](../../../../main/application.cc), [application.cc](../../../../main/application.cc), [audio_service.h](../../../../main/audio/audio_service.h)*
 ## Dependency Analysis
 - AudioService depends on:
   - AudioCodec for hardware I/O
@@ -505,14 +390,7 @@ AS --> BRD["Board"]
 BRD --> AC
 ```
 
-**Diagram sources**
-- [audio_service.h:138-167](file://main/audio/audio_service.h#L138-L167)
-- [board.h:75](file://main/boards/common/board.h#L75)
-
-**Section sources**
-- [audio_service.h:138-167](file://main/audio/audio_service.h#L138-L167)
-- [board.h:75](file://main/boards/common/board.h#L75)
-
+*Source: [audio_service.h](../../../../main/audio/audio_service.h), [board.h](../../../../main/boards/common/board.h)*
 ## Performance Considerations
 - Frame duration: Fixed at 60 ms for encoder/decoder; impacts latency and CPU usage.
 - Queue sizing:
@@ -530,7 +408,6 @@ BRD --> AC
   - Ensure adequate PSRAM allocation for static stacks.
   - Validate sample rate compatibility between server and codec to minimize resampling overhead.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 - Encoder/decoder creation failures:
@@ -545,12 +422,6 @@ BRD --> AC
   - Verify event bits are set and tasks are running; check initialization and start calls.
 - Sound playback issues:
   - Ensure OGG demuxer finishes and packets are pushed to decode queue; confirm codec output is enabled.
-
-**Section sources**
-- [audio_service.cc:68-84](file://main/audio/audio_service.cc#L68-L84)
-- [audio_service.cc:501-515](file://main/audio/audio_service.cc#L501-L515)
-- [audio_service.cc:540-551](file://main/audio/audio_service.cc#L540-L551)
-- [audio_service.cc:715-728](file://main/audio/audio_service.cc#L715-L728)
 
 ## Conclusion
 AudioService provides a robust, event-driven audio pipeline with clear separation of concerns. Its design enables efficient concurrent processing, flexible codec support, and power-aware operation. By tuning queue sizes, frame durations, and resampling parameters, developers can adapt the system to diverse audio environments while maintaining stability and responsiveness.
@@ -582,7 +453,18 @@ AudioService provides a robust, event-driven audio pipeline with clear separatio
 - Audio testing:
   - AUDIO_TESTING_MAX_DURATION_MS: 10000
 
-**Section sources**
-- [audio_service.h:66-77](file://main/audio/audio_service.h#L66-L77)
-- [audio_service.h:40-47](file://main/audio/audio_service.h#L40-L47)
-- [audio_service.h:48-49](file://main/audio/audio_service.h#L48-L49)
+## References
+- [audio_service.h](../../../../main/audio/audio_service.h)
+- [audio_service.cc](../../../../main/audio/audio_service.cc)
+- [audio_codec.h](../../../../main/audio/audio_codec.h)
+- [audio_codec.cc](../../../../main/audio/audio_codec.cc)
+- [audio_processor.h](../../../../main/audio/audio_processor.h)
+- [wake_word.h](../../../../main/audio/wake_word.h)
+- [afe_audio_processor.h](../../../../main/audio/processors/afe_audio_processor.h)
+- [afe_wake_word.h](../../../../main/audio/wake_words/afe_wake_word.h)
+- [es8388_audio_codec.h](../../../../main/audio/codecs/es8388_audio_codec.h)
+- [es8389_audio_codec.h](../../../../main/audio/codecs/es8389_audio_codec.h)
+- [ogg_demuxer.h](../../../../main/audio/demuxer/ogg_demuxer.h)
+- [application.h](../../../../main/application.h)
+- [application.cc](../../../../main/application.cc)
+- [board.h](../../../../main/boards/common/board.h)

@@ -1,22 +1,6 @@
 # Communication Protocols
 
-<cite>
-**Referenced Files in This Document**
-- [protocol.h](file://main/protocols/protocol.h)
-- [protocol.cc](file://main/protocols/protocol.cc)
-- [mqtt_protocol.h](file://main/protocols/mqtt_protocol.h)
-- [mqtt_protocol.cc](file://main/protocols/mqtt_protocol.cc)
-- [websocket_protocol.h](file://main/protocols/websocket_protocol.h)
-- [websocket_protocol.cc](file://main/protocols/websocket_protocol.cc)
-- [blufi.h](file://main/boards/common/blufi.h)
-- [blufi.cpp](file://main/boards/common/blufi.cpp)
-- [ota.cc](file://main/ota.cc)
-- [application.cc](file://main/application.cc)
-- [settings.h](file://main/settings.h)
-- [dual_network_board.cc](file://main/boards/common/dual_network_board.cc)
-- [nt26_board.cc](file://main/boards/common/nt26_board.cc)
-- [power_save_timer.cc](file://main/boards/common/power_save_timer.cc)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -75,28 +59,7 @@ PST --> APP
 HMAC --> APP
 ```
 
-**Diagram sources**
-- [application.cc:1-200](file://main/application.cc#L1-L200)
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-- [blufi.h:16-147](file://main/boards/common/blufi.h#L16-L147)
-- [dual_network_board.cc:80-98](file://main/boards/common/dual_network_board.cc#L80-L98)
-- [nt26_board.cc:137-140](file://main/boards/common/nt26_board.cc#L137-L140)
-- [power_save_timer.cc:10-28](file://main/boards/common/power_save_timer.cc#L10-L28)
-- [ota.cc:421-442](file://main/ota.cc#L421-L442)
-
-**Section sources**
-- [application.cc:1-200](file://main/application.cc#L1-L200)
-- [protocol.h:1-99](file://main/protocols/protocol.h#L1-L99)
-- [mqtt_protocol.h:1-66](file://main/protocols/mqtt_protocol.h#L1-L66)
-- [websocket_protocol.h:1-35](file://main/protocols/websocket_protocol.h#L1-L35)
-- [blufi.h:1-148](file://main/boards/common/blufi.h#L1-L148)
-- [dual_network_board.cc:80-98](file://main/boards/common/dual_network_board.cc#L80-L98)
-- [nt26_board.cc:137-140](file://main/boards/common/nt26_board.cc#L137-L140)
-- [power_save_timer.cc:10-28](file://main/boards/common/power_save_timer.cc#L10-L28)
-- [ota.cc:421-442](file://main/ota.cc#L421-L442)
-
+*Source: [application.cc](../../../main/application.cc), [protocol.h](../../../main/protocols/protocol.h), [mqtt_protocol.h](../../../main/protocols/mqtt_protocol.h), [websocket_protocol.h](../../../main/protocols/websocket_protocol.h), [blufi.h](../../../main/boards/common/blufi.h), [dual_network_board.cc](../../../main/boards/common/dual_network_board.cc), [nt26_board.cc](../../../main/boards/common/nt26_board.cc), [power_save_timer.cc](../../../main/boards/common/power_save_timer.cc), [ota.cc](../../../main/ota.cc)*
 ## Core Components
 - Protocol base class defines the contract for audio streaming, JSON messaging, and lifecycle hooks. It also provides helpers for sending structured messages and detecting timeouts.
 - MqttProtocol implements MQTT-based transport with embedded UDP audio channels, AES-CTR encryption, and hello exchange for session setup.
@@ -104,19 +67,6 @@ HMAC --> APP
 - BluFi provides Bluetooth-assisted WiFi provisioning with Diffie-Hellman key exchange, AES-CFB encryption, and secure parameter negotiation.
 - Network boards abstract transport specifics (WiFi, cellular) and expose a unified NetworkInterface for protocol clients.
 - PowerSaveTimer and board power controls optimize runtime under constrained conditions.
-
-**Section sources**
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-- [protocol.cc:35-91](file://main/protocols/protocol.cc#L35-L91)
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-- [mqtt_protocol.cc:59-152](file://main/protocols/mqtt_protocol.cc#L59-L152)
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-- [websocket_protocol.cc:23-76](file://main/protocols/websocket_protocol.cc#L23-L76)
-- [blufi.h:16-147](file://main/boards/common/blufi.h#L16-L147)
-- [blufi.cpp:104-138](file://main/boards/common/blufi.cpp#L104-L138)
-- [dual_network_board.cc:80-98](file://main/boards/common/dual_network_board.cc#L80-L98)
-- [nt26_board.cc:137-140](file://main/boards/common/nt26_board.cc#L137-L140)
-- [power_save_timer.cc:10-28](file://main/boards/common/power_save_timer.cc#L10-L28)
 
 ## Architecture Overview
 The system selects a protocol at runtime, negotiates a session via a “hello” message, and establishes either an MQTT-based UDP audio channel or a WebSocket audio channel. BluFi provisions WiFi credentials securely over Bluetooth. Power-aware optimizations adjust CPU locks and sleep behavior.
@@ -146,12 +96,7 @@ PROT->>SRV : "Optional goodbye (JSON)"
 PROT-->>APP : "OnAudioChannelClosed()"
 ```
 
-**Diagram sources**
-- [application.cc:1-200](file://main/application.cc#L1-L200)
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-- [mqtt_protocol.cc:215-295](file://main/protocols/mqtt_protocol.cc#L215-L295)
-- [websocket_protocol.cc:83-201](file://main/protocols/websocket_protocol.cc#L83-L201)
-
+*Source: [application.cc](../../../main/application.cc), [protocol.h](../../../main/protocols/protocol.h), [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc), [websocket_protocol.cc](../../../main/protocols/websocket_protocol.cc)*
 ## Detailed Component Analysis
 
 ### MQTT Protocol Implementation
@@ -193,17 +138,7 @@ end
 CLI->>SRV : "Optional goodbye (JSON)"
 ```
 
-**Diagram sources**
-- [mqtt_protocol.cc:59-152](file://main/protocols/mqtt_protocol.cc#L59-L152)
-- [mqtt_protocol.cc:215-295](file://main/protocols/mqtt_protocol.cc#L215-L295)
-- [mqtt_protocol.cc:322-366](file://main/protocols/mqtt_protocol.cc#L322-L366)
-
-**Section sources**
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-- [mqtt_protocol.cc:59-152](file://main/protocols/mqtt_protocol.cc#L59-L152)
-- [mqtt_protocol.cc:215-295](file://main/protocols/mqtt_protocol.cc#L215-L295)
-- [mqtt_protocol.cc:322-366](file://main/protocols/mqtt_protocol.cc#L322-L366)
-
+*Source: [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc), [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc), [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc)*
 ### WebSocket Protocol Implementation
 - Real-time bidirectional communication:
   - Creates a WebSocket client on demand; sets headers including Authorization, Protocol-Version, Device-Id, and Client-Id.
@@ -233,15 +168,7 @@ end
 CLI->>WS : "Close()"
 ```
 
-**Diagram sources**
-- [websocket_protocol.cc:83-201](file://main/protocols/websocket_protocol.cc#L83-L201)
-
-**Section sources**
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-- [websocket_protocol.cc:23-76](file://main/protocols/websocket_protocol.cc#L23-L76)
-- [websocket_protocol.cc:83-201](file://main/protocols/websocket_protocol.cc#L83-L201)
-- [websocket_protocol.cc:228-254](file://main/protocols/websocket_protocol.cc#L228-L254)
-
+*Source: [websocket_protocol.cc](../../../main/protocols/websocket_protocol.cc)*
 ### BluFi WiFi Provisioning System
 - Bluetooth-assisted network configuration:
   - Initializes BLE controller/host and registers callbacks; advertises device name derived from MAC address.
@@ -267,20 +194,7 @@ Connect --> Done(["Provisioned"])
 Idle --> Conn
 ```
 
-**Diagram sources**
-- [blufi.cpp:104-138](file://main/boards/common/blufi.cpp#L104-L138)
-- [blufi.cpp:348-377](file://main/boards/common/blufi.cpp#L348-L377)
-- [blufi.cpp:379-470](file://main/boards/common/blufi.cpp#L379-L470)
-- [blufi.cpp:531-642](file://main/boards/common/blufi.cpp#L531-L642)
-- [blufi.cpp:694-800](file://main/boards/common/blufi.cpp#L694-L800)
-
-**Section sources**
-- [blufi.h:16-147](file://main/boards/common/blufi.h#L16-L147)
-- [blufi.cpp:104-138](file://main/boards/common/blufi.cpp#L104-L138)
-- [blufi.cpp:348-470](file://main/boards/common/blufi.cpp#L348-L470)
-- [blufi.cpp:531-642](file://main/boards/common/blufi.cpp#L531-L642)
-- [blufi.cpp:694-800](file://main/boards/common/blufi.cpp#L694-L800)
-
+*Source: [blufi.cpp](../../../main/boards/common/blufi.cpp), [blufi.cpp](../../../main/boards/common/blufi.cpp), [blufi.cpp](../../../main/boards/common/blufi.cpp), [blufi.cpp](../../../main/boards/common/blufi.cpp), [blufi.cpp](../../../main/boards/common/blufi.cpp)*
 ### Network Management and Power-Aware Optimization
 - Automatic reconnection and recovery:
   - MQTT protocol schedules periodic reconnects on disconnect; clears timer on successful connect.
@@ -303,20 +217,7 @@ G --> |Yes| D
 G --> |No| F
 ```
 
-**Diagram sources**
-- [mqtt_protocol.cc:85-98](file://main/protocols/mqtt_protocol.cc#L85-L98)
-- [application.cc:116-171](file://main/application.cc#L116-L171)
-- [power_save_timer.cc:10-28](file://main/boards/common/power_save_timer.cc#L10-L28)
-- [nt26_board.cc:161-178](file://main/boards/common/nt26_board.cc#L161-L178)
-- [dual_network_board.cc:80-98](file://main/boards/common/dual_network_board.cc#L80-L98)
-
-**Section sources**
-- [mqtt_protocol.cc:85-98](file://main/protocols/mqtt_protocol.cc#L85-L98)
-- [application.cc:116-171](file://main/application.cc#L116-L171)
-- [power_save_timer.cc:10-28](file://main/boards/common/power_save_timer.cc#L10-L28)
-- [nt26_board.cc:161-178](file://main/boards/common/nt26_board.cc#L161-L178)
-- [dual_network_board.cc:80-98](file://main/boards/common/dual_network_board.cc#L80-L98)
-
+*Source: [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc), [application.cc](../../../main/application.cc), [power_save_timer.cc](../../../main/boards/common/power_save_timer.cc), [nt26_board.cc](../../../main/boards/common/nt26_board.cc), [dual_network_board.cc](../../../main/boards/common/dual_network_board.cc)*
 ### Security Implementations
 - Hardware HMAC activation:
   - Computes SHA-256 HMAC using a hardware key and challenge; returns hex-encoded signature for activation payloads.
@@ -347,16 +248,7 @@ MqttProtocol --> AES : "AES-CTR"
 Blufi --> AES : "AES-CFB"
 ```
 
-**Diagram sources**
-- [ota.cc:421-442](file://main/ota.cc#L421-L442)
-- [mqtt_protocol.cc:166-190](file://main/protocols/mqtt_protocol.cc#L166-L190)
-- [blufi.cpp:472-512](file://main/boards/common/blufi.cpp#L472-L512)
-
-**Section sources**
-- [ota.cc:421-442](file://main/ota.cc#L421-L442)
-- [mqtt_protocol.cc:166-190](file://main/protocols/mqtt_protocol.cc#L166-L190)
-- [blufi.cpp:472-512](file://main/boards/common/blufi.cpp#L472-L512)
-
+*Source: [ota.cc](../../../main/ota.cc), [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc), [blufi.cpp](../../../main/boards/common/blufi.cpp)*
 ## Dependency Analysis
 - Protocol interface decouples application logic from transport specifics.
 - MqttProtocol and WebsocketProtocol depend on NetworkInterface abstraction exposed by board implementations.
@@ -374,22 +266,7 @@ BLU["Blufi"] --> NET
 PST["PowerSaveTimer"] --> APP
 ```
 
-**Diagram sources**
-- [application.cc:1-200](file://main/application.cc#L1-L200)
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-- [blufi.h:16-147](file://main/boards/common/blufi.h#L16-L147)
-- [power_save_timer.cc:10-28](file://main/boards/common/power_save_timer.cc#L10-L28)
-
-**Section sources**
-- [application.cc:1-200](file://main/application.cc#L1-L200)
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-- [blufi.h:16-147](file://main/boards/common/blufi.h#L16-L147)
-- [power_save_timer.cc:10-28](file://main/boards/common/power_save_timer.cc#L10-L28)
-
+*Source: [application.cc](../../../main/application.cc), [protocol.h](../../../main/protocols/protocol.h), [mqtt_protocol.h](../../../main/protocols/mqtt_protocol.h), [websocket_protocol.h](../../../main/protocols/websocket_protocol.h), [blufi.h](../../../main/boards/common/blufi.h), [power_save_timer.cc](../../../main/boards/common/power_save_timer.cc)*
 ## Performance Considerations
 - Low-bandwidth optimization:
   - Opus encoder uses adaptive bitrate and DTX; frame durations are configurable to balance latency and bandwidth.
@@ -400,7 +277,6 @@ PST["PowerSaveTimer"] --> APP
 - Protocol selection:
   - Prefer WebSocket for real-time interactivity and JSON control; prefer MQTT for robustness and offload of audio via UDP.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 - MQTT connection failures:
@@ -417,15 +293,6 @@ PST["PowerSaveTimer"] --> APP
 - Timeouts and disconnections:
   - Monitor last incoming activity; channel is considered timed out after extended silence.
   - For MQTT, confirm keepalive and reconnect timer behavior.
-
-**Section sources**
-- [mqtt_protocol.cc:65-80](file://main/protocols/mqtt_protocol.cc#L65-L80)
-- [mqtt_protocol.cc:233-238](file://main/protocols/mqtt_protocol.cc#L233-L238)
-- [websocket_protocol.cc:84-90](file://main/protocols/websocket_protocol.cc#L84-L90)
-- [websocket_protocol.cc:189-194](file://main/protocols/websocket_protocol.cc#L189-L194)
-- [blufi.cpp:104-138](file://main/boards/common/blufi.cpp#L104-L138)
-- [blufi.cpp:348-377](file://main/boards/common/blufi.cpp#L348-L377)
-- [protocol.cc:82-91](file://main/protocols/protocol.cc#L82-L91)
 
 ## Conclusion
 The communication stack combines robust MQTT transport with optional WebSocket alternatives, secure BluFi provisioning, and power-aware optimizations. The modular Protocol interface enables flexible integration with external services and smooth fallback between transports. Security is layered through hardware HMAC activation, AES-based encryption, and authenticated connections.
@@ -446,11 +313,6 @@ The communication stack combines robust MQTT transport with optional WebSocket a
   - token: Optional bearer token
   - version: Binary protocol version (2 or 3)
 
-**Section sources**
-- [settings.h:7-26](file://main/settings.h#L7-L26)
-- [mqtt_protocol.cc:65-71](file://main/protocols/mqtt_protocol.cc#L65-L71)
-- [websocket_protocol.cc:84-87](file://main/protocols/websocket_protocol.cc#L84-L87)
-
 ### Integration Patterns with External Services
 - Cloud server roles:
   - MQTT broker: Accepts control JSON and serves UDP parameters upon hello.
@@ -459,7 +321,18 @@ The communication stack combines robust MQTT transport with optional WebSocket a
 - Mobile app integration:
   - BluFi app provides SSID list and credential submission; device responds with provisioning status.
 
-**Section sources**
-- [ota.cc:421-442](file://main/ota.cc#L421-L442)
-- [blufi.cpp:583-613](file://main/boards/common/blufi.cpp#L583-L613)
-- [blufi.cpp:719-800](file://main/boards/common/blufi.cpp#L719-L800)
+## References
+- [protocol.h](../../../main/protocols/protocol.h)
+- [protocol.cc](../../../main/protocols/protocol.cc)
+- [mqtt_protocol.h](../../../main/protocols/mqtt_protocol.h)
+- [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc)
+- [websocket_protocol.h](../../../main/protocols/websocket_protocol.h)
+- [websocket_protocol.cc](../../../main/protocols/websocket_protocol.cc)
+- [blufi.h](../../../main/boards/common/blufi.h)
+- [blufi.cpp](../../../main/boards/common/blufi.cpp)
+- [ota.cc](../../../main/ota.cc)
+- [application.cc](../../../main/application.cc)
+- [settings.h](../../../main/settings.h)
+- [dual_network_board.cc](../../../main/boards/common/dual_network_board.cc)
+- [nt26_board.cc](../../../main/boards/common/nt26_board.cc)
+- [power_save_timer.cc](../../../main/boards/common/power_save_timer.cc)

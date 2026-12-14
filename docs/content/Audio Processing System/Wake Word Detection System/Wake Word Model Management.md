@@ -1,18 +1,6 @@
 # Wake Word Model Management
 
-<cite>
-**Referenced Files in This Document**
-- [wake_word.h](file://main/audio/wake_word.h)
-- [afe_wake_word.h](file://main/audio/wake_words/afe_wake_word.h)
-- [afe_wake_word.cc](file://main/audio/wake_words/afe_wake_word.cc)
-- [custom_wake_word.h](file://main/audio/wake_words/custom_wake_word.h)
-- [custom_wake_word.cc](file://main/audio/wake_words/custom_wake_word.cc)
-- [esp_wake_word.h](file://main/audio/wake_words/esp_wake_word.h)
-- [esp_wake_word.cc](file://main/audio/wake_words/esp_wake_word.cc)
-- [model_path.h](file://managed_components/espressif__esp-sr/src/include/model_path.h)
-- [build.py](file://scripts/spiffs_assets/build.py)
-- [pack_model.py](file://scripts/spiffs_assets/pack_model.py)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -53,17 +41,7 @@ CUSTWW --> SRMOD
 SRMOD --> SPIFFS
 ```
 
-**Diagram sources**
-- [wake_word.h:11-24](file://main/audio/wake_word.h#L11-L24)
-- [esp_wake_word.h:17-43](file://main/audio/wake_words/esp_wake_word.h#L17-L43)
-- [afe_wake_word.h:23-67](file://main/audio/wake_words/afe_wake_word.h#L23-L67)
-- [custom_wake_word.h:20-71](file://main/audio/wake_words/custom_wake_word.h#L20-L71)
-- [model_path.h:12-29](file://managed_components/espressif__esp-sr/src/include/model_path.h#L12-L29)
-
-**Section sources**
-- [wake_word.h:1-27](file://main/audio/wake_word.h#L1-L27)
-- [model_path.h:34-106](file://managed_components/espressif__esp-sr/src/include/model_path.h#L34-L106)
-
+*Source: [wake_word.h](../../../../main/audio/wake_word.h), [esp_wake_word.h](../../../../main/audio/wake_words/esp_wake_word.h), [afe_wake_word.h](../../../../main/audio/wake_words/afe_wake_word.h), [custom_wake_word.h](../../../../main/audio/wake_words/custom_wake_word.h), [UNRESOLVED: managed_components/espressif__esp-sr/src/include/model_path.h — review]*
 ## Core Components
 - WakeWord interface defines the contract for wake word detection: initialization, feeding PCM chunks, starting/stopping detection, registering callbacks, and optional voice clip encoding to Opus.
 - EspWakeWord: Uses ESP-WakeNet models via ESP-SR APIs, supports single-model selection and basic detection.
@@ -74,12 +52,6 @@ Key responsibilities:
 - Model discovery and filtering via srmodel_list_t and model_path.h.
 - SPIFFS-backed model packaging and runtime access.
 - Detection loop management and thread/task creation for streaming inference.
-
-**Section sources**
-- [wake_word.h:11-24](file://main/audio/wake_word.h#L11-L24)
-- [esp_wake_word.cc:17-45](file://main/audio/wake_words/esp_wake_word.cc#L17-L45)
-- [afe_wake_word.cc:42-101](file://main/audio/wake_words/afe_wake_word.cc#L42-L101)
-- [custom_wake_word.cc:85-129](file://main/audio/wake_words/custom_wake_word.cc#L85-L129)
 
 ## Architecture Overview
 The model management architecture integrates three detection backends with a unified model abstraction and SPIFFS storage.
@@ -103,12 +75,7 @@ APP->>WW : Feed(pcm_chunks)
 WW->>WW : Detect and notify
 ```
 
-**Diagram sources**
-- [model_path.h:41-50](file://managed_components/espressif__esp-sr/src/include/model_path.h#L41-L50)
-- [esp_wake_word.cc:17-45](file://main/audio/wake_words/esp_wake_word.cc#L17-L45)
-- [afe_wake_word.cc:42-101](file://main/audio/wake_words/afe_wake_word.cc#L42-L101)
-- [custom_wake_word.cc:85-129](file://main/audio/wake_words/custom_wake_word.cc#L85-L129)
-
+*Source: [UNRESOLVED: managed_components/espressif__esp-sr/src/include/model_path.h — review], [esp_wake_word.cc](../../../../main/audio/wake_words/esp_wake_word.cc), [afe_wake_word.cc](../../../../main/audio/wake_words/afe_wake_word.cc), [custom_wake_word.cc](../../../../main/audio/wake_words/custom_wake_word.cc)*
 ## Detailed Component Analysis
 
 ### EspWakeWord
@@ -149,15 +116,7 @@ class EspWakeWord {
 WakeWord <|-- EspWakeWord
 ```
 
-**Diagram sources**
-- [wake_word.h:11-24](file://main/audio/wake_word.h#L11-L24)
-- [esp_wake_word.h:17-43](file://main/audio/wake_words/esp_wake_word.h#L17-L43)
-
-**Section sources**
-- [esp_wake_word.cc:17-45](file://main/audio/wake_words/esp_wake_word.cc#L17-L45)
-- [esp_wake_word.cc:62-96](file://main/audio/wake_words/esp_wake_word.cc#L62-L96)
-- [esp_wake_word.cc:98-111](file://main/audio/wake_words/esp_wake_word.cc#L98-L111)
-
+*Source: [wake_word.h](../../../../main/audio/wake_word.h), [esp_wake_word.h](../../../../main/audio/wake_words/esp_wake_word.h)*
 ### AfeWakeWord
 - Initializes ESP-SR AFE with a model list, sets up preferred core/priority and PSRAM allocation for detection task stacks.
 - Streams PCM chunks to AFE, detects wake-up events, buffers recent PCM for later encoding, and spawns an encoding task to produce Opus packets.
@@ -185,16 +144,7 @@ end
 AFE-->>APP : GetWakeWordOpus(...) async
 ```
 
-**Diagram sources**
-- [afe_wake_word.cc:42-101](file://main/audio/wake_words/afe_wake_word.cc#L42-L101)
-- [afe_wake_word.cc:146-172](file://main/audio/wake_words/afe_wake_word.cc#L146-L172)
-- [afe_wake_word.cc:183-264](file://main/audio/wake_words/afe_wake_word.cc#L183-L264)
-
-**Section sources**
-- [afe_wake_word.cc:42-101](file://main/audio/wake_words/afe_wake_word.cc#L42-L101)
-- [afe_wake_word.cc:146-172](file://main/audio/wake_words/afe_wake_word.cc#L146-L172)
-- [afe_wake_word.cc:183-264](file://main/audio/wake_words/afe_wake_word.cc#L183-L264)
-
+*Source: [afe_wake_word.cc](../../../../main/audio/wake_words/afe_wake_word.cc), [afe_wake_word.cc](../../../../main/audio/wake_words/afe_wake_word.cc), [afe_wake_word.cc](../../../../main/audio/wake_words/afe_wake_word.cc)*
 ### CustomWakeWord
 - Parses index.json to configure Multinet language, detection duration, threshold, and command definitions.
 - Initializes Multinet with filtered model names and sets detection thresholds.
@@ -218,15 +168,7 @@ Continue --> Feed
 Clean --> Feed
 ```
 
-**Diagram sources**
-- [custom_wake_word.cc:85-129](file://main/audio/wake_words/custom_wake_word.cc#L85-L129)
-- [custom_wake_word.cc:146-200](file://main/audio/wake_words/custom_wake_word.cc#L146-L200)
-
-**Section sources**
-- [custom_wake_word.cc:37-82](file://main/audio/wake_words/custom_wake_word.cc#L37-L82)
-- [custom_wake_word.cc:85-129](file://main/audio/wake_words/custom_wake_word.cc#L85-L129)
-- [custom_wake_word.cc:146-200](file://main/audio/wake_words/custom_wake_word.cc#L146-L200)
-
+*Source: [custom_wake_word.cc](../../../../main/audio/wake_words/custom_wake_word.cc), [custom_wake_word.cc](../../../../main/audio/wake_words/custom_wake_word.cc)*
 ## Dependency Analysis
 - All implementations depend on srmodel_list_t and model_path.h for model discovery, filtering, and loading.
 - EspWakeWord depends on ESP-WakeNet interfaces; AfeWakeWord depends on ESP-SR AFE; CustomWakeWord depends on ESP-SR Multinet.
@@ -244,18 +186,7 @@ SR --> MP["model_path.h"]
 MP --> SP["SPIFFS Partition"]
 ```
 
-**Diagram sources**
-- [wake_word.h:11-24](file://main/audio/wake_word.h#L11-L24)
-- [esp_wake_word.h:17-43](file://main/audio/wake_words/esp_wake_word.h#L17-L43)
-- [afe_wake_word.h:23-67](file://main/audio/wake_words/afe_wake_word.h#L23-L67)
-- [custom_wake_word.h:20-71](file://main/audio/wake_words/custom_wake_word.h#L20-L71)
-- [model_path.h:12-29](file://managed_components/espressif__esp-sr/src/include/model_path.h#L12-L29)
-
-**Section sources**
-- [model_path.h:41-86](file://managed_components/espressif__esp-sr/src/include/model_path.h#L41-L86)
-- [afe_wake_word.cc:87-98](file://main/audio/wake_words/afe_wake_word.cc#L87-L98)
-- [custom_wake_word.cc:107-128](file://main/audio/wake_words/custom_wake_word.cc#L107-L128)
-
+*Source: [wake_word.h](../../../../main/audio/wake_word.h), [esp_wake_word.h](../../../../main/audio/wake_words/esp_wake_word.h), [afe_wake_word.h](../../../../main/audio/wake_words/afe_wake_word.h), [custom_wake_word.h](../../../../main/audio/wake_words/custom_wake_word.h), [UNRESOLVED: managed_components/espressif__esp-sr/src/include/model_path.h — review]*
 ## Performance Considerations
 - Streaming inference:
   - EspWakeWord and CustomWakeWord compute chunk sizes from model interfaces and feed aligned PCM chunks to minimize overhead.
@@ -269,7 +200,6 @@ MP --> SP["SPIFFS Partition"]
 - Threading:
   - Event groups coordinate lifecycle; condition variables enable asynchronous Opus retrieval.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 Common issues and resolutions:
@@ -285,12 +215,6 @@ Common issues and resolutions:
 - Lifecycle races:
   - Symptom: Spurious detection after Stop().
   - Actions: Ensure Start()/Stop() synchronize with Feed() using event groups and locks; avoid TOCTOU conditions by checking state inside locks.
-
-**Section sources**
-- [esp_wake_word.cc:26-35](file://main/audio/wake_words/esp_wake_word.cc#L26-L35)
-- [afe_wake_word.cc:121-137](file://main/audio/wake_words/afe_wake_word.cc#L121-L137)
-- [custom_wake_word.cc:146-200](file://main/audio/wake_words/custom_wake_word.cc#L146-L200)
-- [afe_wake_word.cc:183-264](file://main/audio/wake_words/afe_wake_word.cc#L183-L264)
 
 ## Conclusion
 The wake word model management system provides a robust, modular framework for loading, validating, and operating multiple detection backends on ESP-IDF. Models are stored in a compact SPIFFS-backed binary format and accessed through ESP-SR’s model loader. The three implementations offer different trade-offs: simplicity with ESP-WakeNet, high-performance streaming with AFE, and flexible custom wake words with Multinet. Proper initialization, lifecycle management, and memory allocation strategies ensure reliable operation under real-time constraints.
@@ -308,12 +232,6 @@ The wake word model management system provides a robust, modular framework for l
 - Base path and static models:
   - Utilities provide base paths and static model pointers for advanced scenarios.
 
-**Section sources**
-- [pack_model.py:41-113](file://scripts/spiffs_assets/pack_model.py#L41-L113)
-- [model_path.h:41-50](file://managed_components/espressif__esp-sr/src/include/model_path.h#L41-L50)
-- [model_path.h:94-105](file://managed_components/espressif__esp-sr/src/include/model_path.h#L94-L105)
-- [model_path.h:113-121](file://managed_components/espressif__esp-sr/src/include/model_path.h#L113-L121)
-
 ### Model File Formats and Loading Mechanisms
 - srmodels.bin format:
   - Header includes model count and per-model metadata (name, file count, offsets).
@@ -321,11 +239,6 @@ The wake word model management system provides a robust, modular framework for l
 - Loading:
   - esp_srmodel_init reads the partition label, mounts SPIFFS, and constructs srmodel_list_t.
   - Filtering and existence checks are supported via helper functions.
-
-**Section sources**
-- [pack_model.py:41-113](file://scripts/spiffs_assets/pack_model.py#L41-L113)
-- [model_path.h:41-50](file://managed_components/espressif__esp-sr/src/include/model_path.h#L41-L50)
-- [model_path.h:65-75](file://managed_components/espressif__esp-sr/src/include/model_path.h#L65-L75)
 
 ### Model Validation, Integrity Checking, and Fallback Strategies
 - Validation:
@@ -336,10 +249,6 @@ The wake word model management system provides a robust, modular framework for l
 - Fallback:
   - CustomWakeWord attempts language-specific Multinet first, then falls back to any Multinet model if language-specific is unavailable.
 
-**Section sources**
-- [esp_wake_word.cc:26-35](file://main/audio/wake_words/esp_wake_word.cc#L26-L35)
-- [custom_wake_word.cc:107-128](file://main/audio/wake_words/custom_wake_word.cc#L107-L128)
-
 ### Model Switching, Hot-Swapping, and Dynamic Updates
 - Switching:
   - Re-initialize the desired implementation with a new srmodel_list_t or filtered model name.
@@ -347,11 +256,6 @@ The wake word model management system provides a robust, modular framework for l
   - Not directly supported in current implementations; recommended approach is graceful shutdown of the current backend and reinitialization with the new model list.
 - Dynamic updates:
   - Repackage and reflash SPIFFS partition with updated srmodels.bin; reinitialize model loader and backends.
-
-**Section sources**
-- [model_path.h:41-50](file://managed_components/espressif__esp-sr/src/include/model_path.h#L41-L50)
-- [esp_wake_word.cc:17-45](file://main/audio/wake_words/esp_wake_word.cc#L17-L45)
-- [custom_wake_word.cc:85-129](file://main/audio/wake_words/custom_wake_word.cc#L85-L129)
 
 ### Memory Management and Caching Strategies
 - Allocation:
@@ -361,11 +265,6 @@ The wake word model management system provides a robust, modular framework for l
   - Recent PCM buffers maintained for a fixed duration to support post-detection encoding.
   - Opus packets produced asynchronously and retrieved via condition variables.
 
-**Section sources**
-- [afe_wake_word.cc:87-98](file://main/audio/wake_words/afe_wake_word.cc#L87-L98)
-- [afe_wake_word.cc:174-181](file://main/audio/wake_words/afe_wake_word.cc#L174-L181)
-- [custom_wake_word.cc:218-293](file://main/audio/wake_words/custom_wake_word.cc#L218-L293)
-
 ### Performance Impact Analysis
 - CPU and latency:
   - ESP-WakeNet: Lower CPU due to simpler detection pipeline.
@@ -373,10 +272,6 @@ The wake word model management system provides a robust, modular framework for l
   - Multinet: Additional CPU for command parsing and thresholding; benefits from configurable duration/threshold tuning.
 - Memory:
   - PSRAM allocation reduces DRAM usage; bounded PCM/Opus queues limit peak memory.
-
-**Section sources**
-- [afe_wake_word.cc:183-264](file://main/audio/wake_words/afe_wake_word.cc#L183-L264)
-- [custom_wake_word.cc:218-293](file://main/audio/wake_words/custom_wake_word.cc#L218-L293)
 
 ### Model Versioning, Compatibility Checks, and Migration
 - Versioning:
@@ -386,11 +281,6 @@ The wake word model management system provides a robust, modular framework for l
 - Migration:
   - Repackage models into srmodels.bin with updated versions; update index.json as needed; reflash SPIFFS partition.
 
-**Section sources**
-- [model_path.h:20-22](file://managed_components/espressif__esp-sr/src/include/model_path.h#L20-L22)
-- [model_path.h:84-85](file://managed_components/espressif__esp-sr/src/include/model_path.h#L84-L85)
-- [build.py:264-291](file://scripts/spiffs_assets/build.py#L264-L291)
-
 ### Deployment Examples and Validation Workflows
 - Build and package:
   - Use the SPIFFS asset builder to copy and package models, fonts, emojis, and layouts; generate index.json and assets.bin.
@@ -399,7 +289,14 @@ The wake word model management system provides a robust, modular framework for l
 - Validation:
   - Log model names and wake words; verify detection callbacks fire; encode and retrieve Opus packets for post-processing.
 
-**Section sources**
-- [build.py:325-382](file://scripts/spiffs_assets/build.py#L325-L382)
-- [pack_model.py:41-113](file://scripts/spiffs_assets/pack_model.py#L41-L113)
-- [model_path.h:41-50](file://managed_components/espressif__esp-sr/src/include/model_path.h#L41-L50)
+## References
+- [wake_word.h](../../../../main/audio/wake_word.h)
+- [afe_wake_word.h](../../../../main/audio/wake_words/afe_wake_word.h)
+- [afe_wake_word.cc](../../../../main/audio/wake_words/afe_wake_word.cc)
+- [custom_wake_word.h](../../../../main/audio/wake_words/custom_wake_word.h)
+- [custom_wake_word.cc](../../../../main/audio/wake_words/custom_wake_word.cc)
+- [esp_wake_word.h](../../../../main/audio/wake_words/esp_wake_word.h)
+- [esp_wake_word.cc](../../../../main/audio/wake_words/esp_wake_word.cc)
+- [UNRESOLVED: managed_components/espressif__esp-sr/src/include/model_path.h — review]
+- [build.py](../../../../tools/spiffs_assets/build.py)
+- [pack_model.py](../../../../tools/spiffs_assets/pack_model.py)

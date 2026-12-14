@@ -1,28 +1,6 @@
 # Network Management and Connectivity
 
-<cite>
-**Referenced Files in This Document**
-- [wifi_board.h](file://main/boards/common/wifi_board.h)
-- [wifi_board.cc](file://main/boards/common/wifi_board.cc)
-- [dual_network_board.h](file://main/boards/common/dual_network_board.h)
-- [dual_network_board.cc](file://main/boards/common/dual_network_board.cc)
-- [ml307_board.h](file://main/boards/common/ml307_board.h)
-- [ml307_board.cc](file://main/boards/common/ml307_board.cc)
-- [nt26_board.h](file://main/boards/common/nt26_board.h)
-- [nt26_board.cc](file://main/boards/common/nt26_board.cc)
-- [blufi.cpp](file://main/boards/common/blufi.cpp)
-- [afsk_demod.cc](file://main/boards/common/afsk_demod.cc)
-- [application.h](file://main/application.h)
-- [application.cc](file://main/application.cc)
-- [device_state_machine.h](file://main/device_state_machine.h)
-- [device_state_machine.cc](file://main/device_state_machine.cc)
-- [sleep_timer.h](file://main/boards/common/sleep_timer.h)
-- [sleep_timer.cc](file://main/boards/common/sleep_timer.cc)
-- [power_save_timer.h](file://main/boards/common/power_save_timer.h)
-- [power_save_timer.cc](file://main/boards/common/power_save_timer.cc)
-- [adc_battery_monitor.h](file://main/boards/common/adc_battery_monitor.h)
-- [settings.h](file://main/settings.h)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -55,30 +33,7 @@ App --> PowerTimers["SleepTimer / PowerSaveTimer<br/>Power-aware scheduling"]
 App --> Settings["Settings<br/>NVS-backed config"]
 ```
 
-**Diagram sources**
-- [application.cc:116-171](file://main/application.cc#L116-L171)
-- [dual_network_board.cc:64-73](file://main/boards/common/dual_network_board.cc#L64-L73)
-- [wifi_board.cc:53-88](file://main/boards/common/wifi_board.cc#L53-L88)
-- [ml307_board.cc:134-141](file://main/boards/common/ml307_board.cc#L134-L141)
-- [nt26_board.cc:67-123](file://main/boards/common/nt26_board.cc#L67-L123)
-- [blufi.cpp:104-138](file://main/boards/common/blufi.cpp#L104-L138)
-- [afsk_demod.cc:80-108](file://main/boards/common/afsk_demod.cc#L80-L108)
-- [sleep_timer.cc:14-52](file://main/boards/common/sleep_timer.cc#L14-L52)
-- [power_save_timer.cc:10-48](file://main/boards/common/power_save_timer.cc#L10-L48)
-- [settings.h:7-26](file://main/settings.h#L7-L26)
-
-**Section sources**
-- [application.cc:116-171](file://main/application.cc#L116-L171)
-- [dual_network_board.cc:64-73](file://main/boards/common/dual_network_board.cc#L64-L73)
-- [wifi_board.cc:53-88](file://main/boards/common/wifi_board.cc#L53-L88)
-- [ml307_board.cc:134-141](file://main/boards/common/ml307_board.cc#L134-L141)
-- [nt26_board.cc:67-123](file://main/boards/common/nt26_board.cc#L67-L123)
-- [blufi.cpp:104-138](file://main/boards/common/blufi.cpp#L104-L138)
-- [afsk_demod.cc:80-108](file://main/boards/common/afsk_demod.cc#L80-L108)
-- [sleep_timer.cc:14-52](file://main/boards/common/sleep_timer.cc#L14-L52)
-- [power_save_timer.cc:10-48](file://main/boards/common/power_save_timer.cc#L10-L48)
-- [settings.h:7-26](file://main/settings.h#L7-L26)
-
+*Source: [application.cc](../../../main/application.cc), [dual_network_board.cc](../../../main/boards/common/dual_network_board.cc), [wifi_board.cc](../../../main/boards/common/wifi_board.cc), [ml307_board.cc](../../../main/boards/common/ml307_board.cc), [nt26_board.cc](../../../main/boards/common/nt26_board.cc), [blufi.cpp](../../../main/boards/common/blufi.cpp), [afsk_demod.cc](../../../main/boards/common/afsk_demod.cc), [sleep_timer.cc](../../../main/boards/common/sleep_timer.cc), [power_save_timer.cc](../../../main/boards/common/power_save_timer.cc), [settings.h](../../../main/settings.h)*
 ## Core Components
 - Board abstraction layer: Provides a uniform interface for starting networks, receiving events, and adjusting power saving.
 - WifiBoard: Implements WiFi station lifecycle, scanning, connecting, and multiple provisioning modes (hotspot, BLUFI, acoustic).
@@ -87,21 +42,6 @@ App --> Settings["Settings<br/>NVS-backed config"]
 - Application: Central event loop that reacts to network events, updates UI, and coordinates protocol activation.
 - Power timers: SleepTimer and PowerSaveTimer implement duty-cycling and CPU frequency scaling to conserve energy.
 - Settings: Non-volatile storage for network preferences and runtime toggles.
-
-**Section sources**
-- [wifi_board.h:39-73](file://main/boards/common/wifi_board.h#L39-L73)
-- [wifi_board.cc:53-88](file://main/boards/common/wifi_board.cc#L53-L88)
-- [ml307_board.h:48-61](file://main/boards/common/ml307_board.h#L48-L61)
-- [ml307_board.cc:134-141](file://main/boards/common/ml307_board.cc#L134-L141)
-- [nt26_board.h:48-62](file://main/boards/common/nt26_board.h#L48-L62)
-- [nt26_board.cc:67-123](file://main/boards/common/nt26_board.cc#L67-L123)
-- [dual_network_board.h:36-58](file://main/boards/common/dual_network_board.h#L36-L58)
-- [dual_network_board.cc:64-73](file://main/boards/common/dual_network_board.cc#L64-L73)
-- [application.h:42-177](file://main/application.h#L42-L177)
-- [application.cc:116-171](file://main/application.cc#L116-L171)
-- [sleep_timer.h:8-32](file://main/boards/common/sleep_timer.h#L8-L32)
-- [power_save_timer.h:8-34](file://main/boards/common/power_save_timer.h#L8-L34)
-- [settings.h:7-26](file://main/settings.h#L7-L26)
 
 ## Architecture Overview
 The system orchestrates connectivity across transports with a focus on resilience and power efficiency. The Application subscribes to network events from the active Board, which encapsulates either WiFi, ML307 cellular, or NT26 cellular. Provisioning occurs through Wi-Fi AP, BLUFI, or acoustic audio frames. Power-awareness is achieved via periodic timers that reduce CPU frequency and suspend non-essential peripherals.
@@ -126,14 +66,7 @@ Board-->>App : NetworkEvent callback
 App->>App : Update UI, set state, activate protocol
 ```
 
-**Diagram sources**
-- [application.cc:116-171](file://main/application.cc#L116-L171)
-- [wifi_board.cc:53-88](file://main/boards/common/wifi_board.cc#L53-L88)
-- [blufi.cpp:104-138](file://main/boards/common/blufi.cpp#L104-L138)
-- [afsk_demod.cc:80-108](file://main/boards/common/afsk_demod.cc#L80-L108)
-- [ml307_board.cc:134-141](file://main/boards/common/ml307_board.cc#L134-L141)
-- [nt26_board.cc:67-123](file://main/boards/common/nt26_board.cc#L67-L123)
-
+*Source: [application.cc](../../../main/application.cc), [wifi_board.cc](../../../main/boards/common/wifi_board.cc), [blufi.cpp](../../../main/boards/common/blufi.cpp), [afsk_demod.cc](../../../main/boards/common/afsk_demod.cc), [ml307_board.cc](../../../main/boards/common/ml307_board.cc), [nt26_board.cc](../../../main/boards/common/nt26_board.cc)*
 ## Detailed Component Analysis
 
 ### Automatic Network Selection and Failover
@@ -162,20 +95,7 @@ RegOK --> |Yes| Ready
 RegOK --> |No| Error["SIM/Registration error"]
 ```
 
-**Diagram sources**
-- [dual_network_board.cc:23-57](file://main/boards/common/dual_network_board.cc#L23-L57)
-- [wifi_board.cc:90-105](file://main/boards/common/wifi_board.cc#L90-L105)
-- [wifi_board.cc:165-171](file://main/boards/common/wifi_board.cc#L165-L171)
-- [ml307_board.cc:67-132](file://main/boards/common/ml307_board.cc#L67-L132)
-- [nt26_board.cc:67-123](file://main/boards/common/nt26_board.cc#L67-L123)
-
-**Section sources**
-- [dual_network_board.cc:23-57](file://main/boards/common/dual_network_board.cc#L23-L57)
-- [wifi_board.cc:90-105](file://main/boards/common/wifi_board.cc#L90-L105)
-- [wifi_board.cc:165-171](file://main/boards/common/wifi_board.cc#L165-L171)
-- [ml307_board.cc:67-132](file://main/boards/common/ml307_board.cc#L67-L132)
-- [nt26_board.cc:67-123](file://main/boards/common/nt26_board.cc#L67-L123)
-
+*Source: [dual_network_board.cc](../../../main/boards/common/dual_network_board.cc), [wifi_board.cc](../../../main/boards/common/wifi_board.cc), [wifi_board.cc](../../../main/boards/common/wifi_board.cc), [ml307_board.cc](../../../main/boards/common/ml307_board.cc), [nt26_board.cc](../../../main/boards/common/nt26_board.cc)*
 ### WiFi Orchestration and Provisioning
 - Station lifecycle: WifiBoard initializes the WiFi manager, forwards events, and manages a connection timeout. On timeout, it stops the station and enters provisioning mode.
 - Provisioning modes:
@@ -211,20 +131,7 @@ WB->>WM : Restart station with new creds
 end
 ```
 
-**Diagram sources**
-- [wifi_board.cc:53-88](file://main/boards/common/wifi_board.cc#L53-L88)
-- [wifi_board.cc:165-171](file://main/boards/common/wifi_board.cc#L165-L171)
-- [wifi_board.cc:173-221](file://main/boards/common/wifi_board.cc#L173-L221)
-- [blufi.cpp:104-138](file://main/boards/common/blufi.cpp#L104-L138)
-- [afsk_demod.cc:80-108](file://main/boards/common/afsk_demod.cc#L80-L108)
-
-**Section sources**
-- [wifi_board.cc:53-88](file://main/boards/common/wifi_board.cc#L53-L88)
-- [wifi_board.cc:165-171](file://main/boards/common/wifi_board.cc#L165-L171)
-- [wifi_board.cc:173-221](file://main/boards/common/wifi_board.cc#L173-L221)
-- [blufi.cpp:104-138](file://main/boards/common/blufi.cpp#L104-L138)
-- [afsk_demod.cc:80-108](file://main/boards/common/afsk_demod.cc#L80-L108)
-
+*Source: [wifi_board.cc](../../../main/boards/common/wifi_board.cc), [wifi_board.cc](../../../main/boards/common/wifi_board.cc), [wifi_board.cc](../../../main/boards/common/wifi_board.cc), [blufi.cpp](../../../main/boards/common/blufi.cpp), [afsk_demod.cc](../../../main/boards/common/afsk_demod.cc)*
 ### Cellular Orchestration (ML307 and NT26)
 - ML307: Detects the modem via high-speed UART, registers to the network with retry limits, and reports CSQ and carrier info. Emits explicit events for SIM missing, registration denied, and timeouts.
 - NT26: Initializes a UART Ethernet modem, monitors readiness with a timer, and translates events to NetworkEvents. Applies PM locks for performance and releases them for low power.
@@ -256,17 +163,7 @@ Ml307Board --> NetworkInterface : "returns"
 Nt26Board --> NetworkInterface : "returns"
 ```
 
-**Diagram sources**
-- [ml307_board.h:48-61](file://main/boards/common/ml307_board.h#L48-L61)
-- [ml307_board.cc:134-141](file://main/boards/common/ml307_board.cc#L134-L141)
-- [nt26_board.h:48-62](file://main/boards/common/nt26_board.h#L48-L62)
-- [nt26_board.cc:137-140](file://main/boards/common/nt26_board.cc#L137-L140)
-
-**Section sources**
-- [ml307_board.cc:67-132](file://main/boards/common/ml307_board.cc#L67-L132)
-- [nt26_board.cc:67-123](file://main/boards/common/nt26_board.cc#L67-L123)
-- [nt26_board.cc:161-178](file://main/boards/common/nt26_board.cc#L161-L178)
-
+*Source: [ml307_board.h](../../../main/boards/common/ml307_board.h), [ml307_board.cc](../../../main/boards/common/ml307_board.cc), [nt26_board.h](../../../main/boards/common/nt26_board.h), [nt26_board.cc](../../../main/boards/common/nt26_board.cc)*
 ### Power-Aware Network Optimization
 - Sleep scheduling: SleepTimer periodically checks conditions and triggers light/deep sleep callbacks. It can be enabled/disabled via settings and integrates with Application’s CanEnterSleepMode.
 - Duty cycling and CPU scaling: PowerSaveTimer reduces CPU frequency and can disable wake word detection and audio input to minimize power draw. It can schedule shutdown on extended idle.
@@ -285,20 +182,7 @@ Deep --> |Yes| EnterDS["Enter deep sleep<br/>callbacks"] --> T0
 Deep --> |No| T0
 ```
 
-**Diagram sources**
-- [sleep_timer.cc:66-104](file://main/boards/common/sleep_timer.cc#L66-L104)
-- [power_save_timer.cc:62-104](file://main/boards/common/power_save_timer.cc#L62-L104)
-- [application.cc:303-314](file://main/application.cc#L303-L314)
-
-**Section sources**
-- [sleep_timer.h:8-32](file://main/boards/common/sleep_timer.h#L8-L32)
-- [sleep_timer.cc:14-52](file://main/boards/common/sleep_timer.cc#L14-L52)
-- [sleep_timer.cc:66-104](file://main/boards/common/sleep_timer.cc#L66-L104)
-- [power_save_timer.h:8-34](file://main/boards/common/power_save_timer.h#L8-L34)
-- [power_save_timer.cc:10-48](file://main/boards/common/power_save_timer.cc#L10-L48)
-- [power_save_timer.cc:62-104](file://main/boards/common/power_save_timer.cc#L62-L104)
-- [adc_battery_monitor.h:9-31](file://main/boards/common/adc_battery_monitor.h#L9-L31)
-
+*Source: [sleep_timer.cc](../../../main/boards/common/sleep_timer.cc), [power_save_timer.cc](../../../main/boards/common/power_save_timer.cc), [application.cc](../../../main/application.cc)*
 ### Network Event Handling and Recovery
 - Application listens for NetworkEvents and updates UI, toggling event group bits for connected/disconnected states. On disconnect, it closes audio channels if needed and refreshes status.
 - Device state machine validates transitions and notifies observers, ensuring robust state progression during network changes.
@@ -315,39 +199,17 @@ App->>App : Close audio channel if needed
 App->>App : Update status bar
 ```
 
-**Diagram sources**
-- [application.cc:116-171](file://main/application.cc#L116-L171)
-- [application.cc:303-314](file://main/application.cc#L303-L314)
-- [device_state_machine.h:17-81](file://main/device_state_machine.h#L17-L81)
-
-**Section sources**
-- [application.cc:116-171](file://main/application.cc#L116-L171)
-- [application.cc:303-314](file://main/application.cc#L303-L314)
-- [device_state_machine.h:17-81](file://main/device_state_machine.h#L17-L81)
-- [device_state_machine.cc:128-161](file://main/device_state_machine.cc#L128-L161)
-
+*Source: [application.cc](../../../main/application.cc), [application.cc](../../../main/application.cc), [device_state_machine.h](../../../main/device_state_machine.h)*
 ### Configuration Management and Security Policies
 - Network profiles: Stored SSIDs/passwords are managed by the provisioning pathway and consumed by WifiManager to connect automatically.
 - Security: BLUFI initialization and deinitialization are handled; on successful WiFi connection, BLE controller memory is released to reduce footprint.
 - Persistence: Network type preference is stored in NVS under a dedicated namespace and loaded at boot.
-
-**Section sources**
-- [blufi.cpp:104-138](file://main/boards/common/blufi.cpp#L104-L138)
-- [wifi_board.cc:114-118](file://main/boards/common/wifi_board.cc#L114-L118)
-- [dual_network_board.cc:23-33](file://main/boards/common/dual_network_board.cc#L23-L33)
-- [settings.h:7-26](file://main/settings.h#L7-L26)
 
 ### Bandwidth Allocation and Diagnostics
 - Signal strength monitoring:
   - WiFi: RSSI thresholds drive UI icon selection and status JSON signal rating.
   - Cellular: CSQ values are mapped to signal strength categories and exposed in status JSON.
 - Performance metrics: Status JSON includes network type, SSID/carrier, signal rating, and chip temperature for diagnostics.
-
-**Section sources**
-- [wifi_board.cc:278-295](file://main/boards/common/wifi_board.cc#L278-L295)
-- [wifi_board.cc:364-371](file://main/boards/common/wifi_board.cc#L364-L371)
-- [ml307_board.cc:247-263](file://main/boards/common/ml307_board.cc#L247-L263)
-- [nt26_board.cc:246-262](file://main/boards/common/nt26_board.cc#L246-L262)
 
 ## Dependency Analysis
 The following diagram highlights key dependencies among components involved in network orchestration and power management.
@@ -367,32 +229,7 @@ App --> PSave["PowerSaveTimer"]
 App --> Settings["Settings"]
 ```
 
-**Diagram sources**
-- [application.h:42-177](file://main/application.h#L42-L177)
-- [device_state_machine.h:17-81](file://main/device_state_machine.h#L17-L81)
-- [dual_network_board.h:36-58](file://main/boards/common/dual_network_board.h#L36-L58)
-- [wifi_board.h:39-73](file://main/boards/common/wifi_board.h#L39-L73)
-- [ml307_board.h:48-61](file://main/boards/common/ml307_board.h#L48-L61)
-- [nt26_board.h:48-62](file://main/boards/common/nt26_board.h#L48-L62)
-- [blufi.cpp:104-138](file://main/boards/common/blufi.cpp#L104-L138)
-- [afsk_demod.cc:80-108](file://main/boards/common/afsk_demod.cc#L80-L108)
-- [sleep_timer.h:8-32](file://main/boards/common/sleep_timer.h#L8-L32)
-- [power_save_timer.h:8-34](file://main/boards/common/power_save_timer.h#L8-L34)
-- [settings.h:7-26](file://main/settings.h#L7-L26)
-
-**Section sources**
-- [application.h:42-177](file://main/application.h#L42-L177)
-- [device_state_machine.h:17-81](file://main/device_state_machine.h#L17-L81)
-- [dual_network_board.h:36-58](file://main/boards/common/dual_network_board.h#L36-L58)
-- [wifi_board.h:39-73](file://main/boards/common/wifi_board.h#L39-L73)
-- [ml307_board.h:48-61](file://main/boards/common/ml307_board.h#L48-L61)
-- [nt26_board.h:48-62](file://main/boards/common/nt26_board.h#L48-L62)
-- [blufi.cpp:104-138](file://main/boards/common/blufi.cpp#L104-L138)
-- [afsk_demod.cc:80-108](file://main/boards/common/afsk_demod.cc#L80-L108)
-- [sleep_timer.h:8-32](file://main/boards/common/sleep_timer.h#L8-L32)
-- [power_save_timer.h:8-34](file://main/boards/common/power_save_timer.h#L8-L34)
-- [settings.h:7-26](file://main/settings.h#L7-L26)
-
+*Source: [application.h](../../../main/application.h), [device_state_machine.h](../../../main/device_state_machine.h), [dual_network_board.h](../../../main/boards/common/dual_network_board.h), [wifi_board.h](../../../main/boards/common/wifi_board.h), [ml307_board.h](../../../main/boards/common/ml307_board.h), [nt26_board.h](../../../main/boards/common/nt26_board.h), [blufi.cpp](../../../main/boards/common/blufi.cpp), [afsk_demod.cc](../../../main/boards/common/afsk_demod.cc), [sleep_timer.h](../../../main/boards/common/sleep_timer.h), [power_save_timer.h](../../../main/boards/common/power_save_timer.h), [settings.h](../../../main/settings.h)*
 ## Performance Considerations
 - Prefer low-power modes when idle: Use SleepTimer and PowerSaveTimer to reduce CPU frequency and suspend non-essential subsystems.
 - Minimize blocking operations: Provisioning and connection routines are asynchronous; avoid long delays in callbacks.
@@ -403,33 +240,23 @@ App --> Settings["Settings"]
 - WiFi connection timeout:
   - Symptom: After a fixed period, the device enters provisioning mode.
   - Action: Verify AP availability, credentials correctness, and antenna/antenna tuning. Retry connection after provisioning.
-  - Reference: [wifi_board.cc:165-171](file://main/boards/common/wifi_board.cc#L165-L171)
+  - Reference: [wifi_board.cc](../../../main/boards/common/wifi_board.cc)
 - No SIM or registration denied (cellular):
   - Symptom: Modem error events indicate SIM missing or registration denied.
   - Action: Insert a valid SIM, check carrier support, and retry registration. Review logs for detailed error codes.
-  - Reference: [ml307_board.cc:109-115](file://main/boards/common/ml307_board.cc#L109-L115), [nt26_board.cc:96-109](file://main/boards/common/nt26_board.cc#L96-L109)
+  - Reference: [ml307_board.cc](../../../main/boards/common/ml307_board.cc), [nt26_board.cc](../../../main/boards/common/nt26_board.cc)
 - Provisioning failures:
   - Symptom: Credentials not saved or AP/BLUFI session ends without effect.
   - Action: Confirm provisioning method is supported, retry with correct SSID/password, and ensure audio decoding completes successfully.
-  - References: [blufi.cpp:724-737](file://main/boards/common/blufi.cpp#L724-L737), [afsk_demod.cc:80-108](file://main/boards/common/afsk_demod.cc#L80-L108)
+  - References: [blufi.cpp](../../../main/boards/common/blufi.cpp), [afsk_demod.cc](../../../main/boards/common/afsk_demod.cc)
 - DNS resolution or firewall issues:
   - Symptom: Device connects but cannot reach cloud services.
   - Action: Validate router DNS settings, firewall rules, and port forwarding if required. Test connectivity with a simple HTTP client or ping.
-  - References: [wifi_board.cc:114-118](file://main/boards/common/wifi_board.cc#L114-L118), [application.cc:316-333](file://main/application.cc#L316-L333)
+  - References: [wifi_board.cc](../../../main/boards/common/wifi_board.cc), [application.cc](../../../main/application.cc)
 - Power conservation concerns:
   - Symptom: Battery drains quickly or device wakes frequently.
   - Action: Adjust sleep thresholds, disable unnecessary features, and confirm PowerSaveTimer is enabled and functioning.
-  - References: [sleep_timer.cc:14-52](file://main/boards/common/sleep_timer.cc#L14-L52), [power_save_timer.cc:10-48](file://main/boards/common/power_save_timer.cc#L10-L48)
-
-**Section sources**
-- [wifi_board.cc:165-171](file://main/boards/common/wifi_board.cc#L165-L171)
-- [ml307_board.cc:109-115](file://main/boards/common/ml307_board.cc#L109-L115)
-- [nt26_board.cc:96-109](file://main/boards/common/nt26_board.cc#L96-L109)
-- [blufi.cpp:724-737](file://main/boards/common/blufi.cpp#L724-L737)
-- [afsk_demod.cc:80-108](file://main/boards/common/afsk_demod.cc#L80-L108)
-- [application.cc:316-333](file://main/application.cc#L316-L333)
-- [sleep_timer.cc:14-52](file://main/boards/common/sleep_timer.cc#L14-L52)
-- [power_save_timer.cc:10-48](file://main/boards/common/power_save_timer.cc#L10-L48)
+  - References: [sleep_timer.cc](../../../main/boards/common/sleep_timer.cc), [power_save_timer.cc](../../../main/boards/common/power_save_timer.cc)
 
 ## Conclusion
 The network management subsystem provides a robust, power-aware foundation for multi-transport connectivity. It supports automatic selection, resilient provisioning, and clear recovery procedures. With built-in diagnostics and power-saving controls, it is suitable for enterprise deployments requiring reliability and battery longevity.
@@ -446,12 +273,6 @@ The network management subsystem provides a robust, power-aware foundation for m
 - Provisioning validation:
   - Ensure SSID/password persistence after successful BLUFI/audio provisioning.
 
-**Section sources**
-- [wifi_board.cc:278-295](file://main/boards/common/wifi_board.cc#L278-L295)
-- [wifi_board.cc:364-371](file://main/boards/common/wifi_board.cc#L364-L371)
-- [ml307_board.cc:247-263](file://main/boards/common/ml307_board.cc#L247-L263)
-- [nt26_board.cc:246-262](file://main/boards/common/nt26_board.cc#L246-L262)
-
 ### Enterprise Integration Patterns
 - Redundancy:
   - DualNetworkBoard enables runtime switching between WiFi and cellular for failover.
@@ -460,8 +281,24 @@ The network management subsystem provides a robust, power-aware foundation for m
 - Load balancing:
   - Use separate SSID lists and roaming strategies per deployment; persist preferred order in settings.
 
-**Section sources**
-- [dual_network_board.cc:45-57](file://main/boards/common/dual_network_board.cc#L45-L57)
-- [application.cc:116-171](file://main/application.cc#L116-L171)
-- [application.cc:303-314](file://main/application.cc#L303-L314)
-- [settings.h:7-26](file://main/settings.h#L7-L26)
+## References
+- [wifi_board.h](../../../main/boards/common/wifi_board.h)
+- [wifi_board.cc](../../../main/boards/common/wifi_board.cc)
+- [dual_network_board.h](../../../main/boards/common/dual_network_board.h)
+- [dual_network_board.cc](../../../main/boards/common/dual_network_board.cc)
+- [ml307_board.h](../../../main/boards/common/ml307_board.h)
+- [ml307_board.cc](../../../main/boards/common/ml307_board.cc)
+- [nt26_board.h](../../../main/boards/common/nt26_board.h)
+- [nt26_board.cc](../../../main/boards/common/nt26_board.cc)
+- [blufi.cpp](../../../main/boards/common/blufi.cpp)
+- [afsk_demod.cc](../../../main/boards/common/afsk_demod.cc)
+- [application.h](../../../main/application.h)
+- [application.cc](../../../main/application.cc)
+- [device_state_machine.h](../../../main/device_state_machine.h)
+- [device_state_machine.cc](../../../main/device_state_machine.cc)
+- [sleep_timer.h](../../../main/boards/common/sleep_timer.h)
+- [sleep_timer.cc](../../../main/boards/common/sleep_timer.cc)
+- [power_save_timer.h](../../../main/boards/common/power_save_timer.h)
+- [power_save_timer.cc](../../../main/boards/common/power_save_timer.cc)
+- [adc_battery_monitor.h](../../../main/boards/common/adc_battery_monitor.h)
+- [settings.h](../../../main/settings.h)

@@ -1,15 +1,6 @@
 # WebSocket Protocol Support
 
-<cite>
-**Referenced Files in This Document**
-- [websocket_protocol.h](file://main/protocols/websocket_protocol.h)
-- [websocket_protocol.cc](file://main/protocols/websocket_protocol.cc)
-- [protocol.h](file://main/protocols/protocol.h)
-- [settings.h](file://main/settings.h)
-- [ota.cc](file://main/ota.cc)
-- [board.h](file://main/boards/common/board.h)
-- [application.h](file://main/application.h)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -59,22 +50,7 @@ B --> WS
 A --> W
 ```
 
-**Diagram sources**
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-- [board.h:17-43](file://main/boards/common/board.h#L17-L43)
-- [settings.h:7-26](file://main/settings.h#L7-L26)
-- [ota.cc:167-186](file://main/ota.cc#L167-L186)
-- [application.h:42-177](file://main/application.h#L42-L177)
-
-**Section sources**
-- [protocol.h:1-99](file://main/protocols/protocol.h#L1-L99)
-- [websocket_protocol.h:1-35](file://main/protocols/websocket_protocol.h#L1-L35)
-- [board.h:1-43](file://main/boards/common/board.h#L1-L43)
-- [settings.h:1-29](file://main/settings.h#L1-L29)
-- [ota.cc:167-186](file://main/ota.cc#L167-L186)
-- [application.h:1-195](file://main/application.h#L1-L195)
-
+*Source: [protocol.h](../../../main/protocols/protocol.h), [websocket_protocol.h](../../../main/protocols/websocket_protocol.h), [board.h](../../../main/boards/common/board.h), [settings.h](../../../main/settings.h), [ota.cc](../../../main/ota.cc), [application.h](../../../main/application.h)*
 ## Core Components
 - Protocol: Defines the audio and JSON messaging contract, including callbacks for incoming audio packets and JSON messages, and methods to open/close the audio channel.
 - WebsocketProtocol: Implements the Protocol contract over WebSocket, handling connection, authentication, handshake, binary audio framing, and JSON message parsing.
@@ -87,13 +63,6 @@ Key responsibilities:
 - Audio streaming: serialize frames according to negotiated version, send as binary frames
 - Text messaging: send/receive JSON messages, parse server hello and update runtime parameters
 - Error handling: track errors, timeouts, and disconnections; trigger callbacks
-
-**Section sources**
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-- [websocket_protocol.cc:23-201](file://main/protocols/websocket_protocol.cc#L23-L201)
-- [settings.h:7-26](file://main/settings.h#L7-L26)
-- [ota.cc:167-186](file://main/ota.cc#L167-L186)
-- [board.h:17-43](file://main/boards/common/board.h#L17-L43)
 
 ## Architecture Overview
 The WebSocket protocol integrates with the application’s event-driven architecture. The Application manages device state and schedules protocol operations. The Protocol interface decouples transport from application logic, enabling pluggable transports like WebSocket and MQTT.
@@ -123,11 +92,7 @@ Net-->>Proto : OnDisconnected()
 Proto-->>App : OnAudioChannelClosed()
 ```
 
-**Diagram sources**
-- [websocket_protocol.cc:83-201](file://main/protocols/websocket_protocol.cc#L83-L201)
-- [protocol.h:58-64](file://main/protocols/protocol.h#L58-L64)
-- [application.h:153-177](file://main/application.h#L153-L177)
-
+*Source: [websocket_protocol.cc](../../../main/protocols/websocket_protocol.cc), [protocol.h](../../../main/protocols/protocol.h), [application.h](../../../main/application.h)*
 ## Detailed Component Analysis
 
 ### WebsocketProtocol Class
@@ -167,15 +132,7 @@ class WebsocketProtocol {
 Protocol <|-- WebsocketProtocol
 ```
 
-**Diagram sources**
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-
-**Section sources**
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-- [websocket_protocol.cc:15-21](file://main/protocols/websocket_protocol.cc#L15-L21)
-- [websocket_protocol.cc:23-201](file://main/protocols/websocket_protocol.cc#L23-L201)
-
+*Source: [protocol.h](../../../main/protocols/protocol.h), [websocket_protocol.h](../../../main/protocols/websocket_protocol.h)*
 ### Connection Establishment and Handshake
 - Endpoint and credentials are loaded from Settings under the “websocket” namespace.
 - Headers include Authorization (with Bearer prefix if missing), Protocol-Version, Device-Id, and Client-Id.
@@ -194,14 +151,7 @@ AwaitHello --> Done(["OnAudioChannelOpened"])
 Connect --> |Failure| Error["Set error and return false"]
 ```
 
-**Diagram sources**
-- [websocket_protocol.cc:83-201](file://main/protocols/websocket_protocol.cc#L83-L201)
-- [settings.h:12-15](file://main/settings.h#L12-L15)
-
-**Section sources**
-- [websocket_protocol.cc:83-201](file://main/protocols/websocket_protocol.cc#L83-L201)
-- [settings.h:12-15](file://main/settings.h#L12-L15)
-
+*Source: [websocket_protocol.cc](../../../main/protocols/websocket_protocol.cc), [settings.h](../../../main/settings.h)*
 ### Message Framing and Binary Data Handling
 The implementation supports multiple binary protocol versions:
 - Version 2: Fixed-width header with version, type, reserved, timestamp, payload_size followed by payload.
@@ -225,14 +175,7 @@ SendRaw --> WSOut
 WSOut --> End(["Return true/false"])
 ```
 
-**Diagram sources**
-- [websocket_protocol.cc:28-58](file://main/protocols/websocket_protocol.cc#L28-L58)
-- [protocol.h:17-31](file://main/protocols/protocol.h#L17-L31)
-
-**Section sources**
-- [websocket_protocol.cc:28-58](file://main/protocols/websocket_protocol.cc#L28-L58)
-- [protocol.h:17-31](file://main/protocols/protocol.h#L17-L31)
-
+*Source: [websocket_protocol.cc](../../../main/protocols/websocket_protocol.cc), [protocol.h](../../../main/protocols/protocol.h)*
 ### Text Message Processing and Event Types
 - Text frames are parsed as JSON. The implementation recognizes a “hello” type to finalize handshake and routes other JSON to the application via OnIncomingJson.
 - The hello message includes transport, session_id, and audio_params to configure the runtime.
@@ -253,14 +196,7 @@ end
 WP->>WP : cJSON_Delete(root)
 ```
 
-**Diagram sources**
-- [websocket_protocol.cc:112-166](file://main/protocols/websocket_protocol.cc#L112-L166)
-- [websocket_protocol.cc:228-254](file://main/protocols/websocket_protocol.cc#L228-L254)
-
-**Section sources**
-- [websocket_protocol.cc:112-166](file://main/protocols/websocket_protocol.cc#L112-L166)
-- [websocket_protocol.cc:228-254](file://main/protocols/websocket_protocol.cc#L228-L254)
-
+*Source: [websocket_protocol.cc](../../../main/protocols/websocket_protocol.cc), [websocket_protocol.cc](../../../main/protocols/websocket_protocol.cc)*
 ### Event-Driven Architecture and Callbacks
 - Connection callbacks: OnAudioChannelOpened, OnAudioChannelClosed, OnConnected, OnDisconnected, OnNetworkError.
 - Message callbacks: OnIncomingAudio for binary audio packets, OnIncomingJson for text JSON.
@@ -292,14 +228,7 @@ class WebsocketProtocol {
 Protocol <|-- WebsocketProtocol
 ```
 
-**Diagram sources**
-- [protocol.h:58-95](file://main/protocols/protocol.h#L58-L95)
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-
-**Section sources**
-- [protocol.h:58-95](file://main/protocols/protocol.h#L58-L95)
-- [websocket_protocol.cc:168-173](file://main/protocols/websocket_protocol.cc#L168-L173)
-
+*Source: [protocol.h](../../../main/protocols/protocol.h), [websocket_protocol.h](../../../main/protocols/websocket_protocol.h)*
 ### Automatic Reconnection Strategies
 - The current implementation does not implement automatic reconnection within WebsocketProtocol. Disconnection triggers OnAudioChannelClosed; higher-level components (e.g., Application) can manage retry policies.
 - Recommendations:
@@ -309,10 +238,6 @@ Protocol <|-- WebsocketProtocol
   - Use OnNetworkError to surface transient failures
 
 Note: These are implementation recommendations derived from observed callback patterns and timeout helpers.
-
-**Section sources**
-- [websocket_protocol.cc:168-173](file://main/protocols/websocket_protocol.cc#L168-L173)
-- [protocol.h:90-95](file://main/protocols/protocol.h#L90-L95)
 
 ### Configuration Options
 - Namespace: “websocket”
@@ -330,20 +255,11 @@ HasWS --> |No| Log["Log 'No websocket section'"]
 Write --> Done["Ready for next OpenAudioChannel()"]
 ```
 
-**Diagram sources**
-- [ota.cc:167-186](file://main/ota.cc#L167-L186)
-- [websocket_protocol.cc:84-107](file://main/protocols/websocket_protocol.cc#L84-L107)
-
-**Section sources**
-- [ota.cc:167-186](file://main/ota.cc#L167-L186)
-- [websocket_protocol.cc:84-107](file://main/protocols/websocket_protocol.cc#L84-L107)
-- [settings.h:12-15](file://main/settings.h#L12-L15)
-
+*Source: [ota.cc](../../../main/ota.cc), [websocket_protocol.cc](../../../main/protocols/websocket_protocol.cc)*
 ### Heartbeat and Liveness
 - No explicit heartbeat mechanism is implemented in the WebSocket protocol layer.
 - Recommendation: Implement periodic ping/pong or application-level keepalive messages to maintain liveness and detect stale connections.
 
-[No sources needed since this section provides general guidance]
 
 ### Examples of Message Formats and Event Types
 - Client hello (text JSON):
@@ -356,11 +272,6 @@ Write --> Done["Ready for next OpenAudioChannel()"]
   - Version 3: header with type, reserved, payload_size
   - Legacy: raw payload
 
-**Section sources**
-- [websocket_protocol.cc:203-226](file://main/protocols/websocket_protocol.cc#L203-L226)
-- [websocket_protocol.cc:228-254](file://main/protocols/websocket_protocol.cc#L228-L254)
-- [protocol.h:17-31](file://main/protocols/protocol.h#L17-L31)
-
 ### Real-Time Interaction Patterns
 - Interactive control scenarios:
   - Start/stop listening: send JSON control messages via Protocol.SendStartListening/SendStopListening
@@ -369,16 +280,11 @@ Write --> Done["Ready for next OpenAudioChannel()"]
   - Abort speaking: Protocol.SendAbortSpeaking
 - The Protocol interface defines these methods; WebsocketProtocol inherits them and can forward to the WebSocket transport as appropriate.
 
-**Section sources**
-- [protocol.h:71-76](file://main/protocols/protocol.h#L71-L76)
-- [websocket_protocol.cc:112-166](file://main/protocols/websocket_protocol.cc#L112-L166)
-
 ### Integration Patterns with Mobile/Web Clients
 - Mobile apps and web dashboards can connect to the same WebSocket endpoint and exchange JSON control messages.
 - Use the “transport” field in hello to indicate WebSocket and negotiate audio parameters.
 - Maintain session_id for session continuity across reconnects.
 
-[No sources needed since this section provides general guidance]
 
 ## Dependency Analysis
 - WebsocketProtocol depends on:
@@ -401,20 +307,7 @@ O["OTA"] --> S
 A["Application"] --> WP
 ```
 
-**Diagram sources**
-- [websocket_protocol.h:5-9](file://main/protocols/websocket_protocol.h#L5-L9)
-- [websocket_protocol.cc:1-11](file://main/protocols/websocket_protocol.cc#L1-L11)
-- [board.h:4-10](file://main/boards/common/board.h#L4-L10)
-- [ota.cc:167-186](file://main/ota.cc#L167-L186)
-- [application.h:135](file://main/application.h#L135)
-
-**Section sources**
-- [websocket_protocol.h:5-9](file://main/protocols/websocket_protocol.h#L5-L9)
-- [websocket_protocol.cc:1-11](file://main/protocols/websocket_protocol.cc#L1-L11)
-- [board.h:4-10](file://main/boards/common/board.h#L4-L10)
-- [ota.cc:167-186](file://main/ota.cc#L167-L186)
-- [application.h:135](file://main/application.h#L135)
-
+*Source: [websocket_protocol.h](../../../main/protocols/websocket_protocol.h), [websocket_protocol.cc](../../../main/protocols/websocket_protocol.cc), [board.h](../../../main/boards/common/board.h), [ota.cc](../../../main/ota.cc), [application.h](../../../main/application.h)*
 ## Performance Considerations
 - Latency:
   - Prefer minimal JSON overhead in control messages
@@ -426,7 +319,6 @@ A["Application"] --> WP
   - Use Application-level power-save modes compatible with long-lived connections
   - Implement keepalive to prevent NAT/session timeouts
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 Common issues and diagnostics:
@@ -444,10 +336,6 @@ Common issues and diagnostics:
   - Implement Application-level reconnection with backoff
   - Re-send hello after reconnect
 
-**Section sources**
-- [websocket_protocol.cc:175-194](file://main/protocols/websocket_protocol.cc#L175-L194)
-- [websocket_protocol.cc:228-254](file://main/protocols/websocket_protocol.cc#L228-L254)
-
 ## Conclusion
 The WebSocket protocol implementation provides a robust foundation for real-time bidirectional communication, with clear separation of concerns via the Protocol interface. It supports configurable endpoints and authentication, structured JSON messaging, and flexible binary audio framing. Extending automatic reconnection and heartbeat mechanisms would further improve resilience for production deployments.
 
@@ -460,7 +348,11 @@ The WebSocket protocol implementation provides a robust foundation for real-time
   - token: string (Bearer prefix added automatically if absent)
   - version: integer (2 or 3)
 
-**Section sources**
-- [websocket_protocol.cc:84-107](file://main/protocols/websocket_protocol.cc#L84-L107)
-- [settings.h:12-15](file://main/settings.h#L12-L15)
-- [ota.cc:167-186](file://main/ota.cc#L167-L186)
+## References
+- [websocket_protocol.h](../../../main/protocols/websocket_protocol.h)
+- [websocket_protocol.cc](../../../main/protocols/websocket_protocol.cc)
+- [protocol.h](../../../main/protocols/protocol.h)
+- [settings.h](../../../main/settings.h)
+- [ota.cc](../../../main/ota.cc)
+- [board.h](../../../main/boards/common/board.h)
+- [application.h](../../../main/application.h)

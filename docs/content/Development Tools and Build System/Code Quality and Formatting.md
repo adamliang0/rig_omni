@@ -1,21 +1,6 @@
 # Code Quality and Formatting
 
-<cite>
-**Referenced Files in This Document**
-- [.clang-format](file://.clang-format)
-- [scripts/acoustic_check/readme.md](file://scripts/acoustic_check/readme.md)
-- [scripts/acoustic_check/main.py](file://scripts/acoustic_check/main.py)
-- [scripts/Image_Converter/README.md](file://scripts/Image_Converter/README.md)
-- [scripts/Image_Converter/LVGLImage.py](file://scripts/Image_Converter/LVGLImage.py)
-- [scripts/Image_Converter/batch_gif_to_eaf.py](file://scripts/Image_Converter/batch_gif_to_eaf.py)
-- [scripts/p3_tools/requirements.txt](file://scripts/p3_tools/requirements.txt)
-- [scripts/p3_tools/batch_convert_gui.py](file://scripts/p3_tools/batch_convert_gui.py)
-- [scripts/spiffs_assets/README.md](file://scripts/spiffs_assets/README.md)
-- [scripts/ogg_converter/README.md](file://scripts/ogg_converter/README.md)
-- [scripts/audio_debug_server.py](file://scripts/audio_debug_server.py)
-- [main/audio/processors/audio_debugger.h](file://main/audio/processors/audio_debugger.h)
-- [main/audio/processors/audio_debugger.cc](file://main/audio/processors/audio_debugger.cc)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -59,41 +44,13 @@ OC --> |"audio format conversion"| SA
 AD --> |"UDP PCM capture"| AUD
 ```
 
-**Diagram sources**
-- [.clang-format](file://.clang-format)
-- [scripts/acoustic_check/main.py](file://scripts/acoustic_check/main.py)
-- [scripts/Image_Converter/LVGLImage.py](file://scripts/Image_Converter/LVGLImage.py)
-- [scripts/p3_tools/batch_convert_gui.py](file://scripts/p3_tools/batch_convert_gui.py)
-- [scripts/spiffs_assets/README.md](file://scripts/spiffs_assets/README.md)
-- [scripts/ogg_converter/README.md](file://scripts/ogg_converter/README.md)
-- [scripts/audio_debug_server.py](file://scripts/audio_debug_server.py)
-- [main/audio/processors/audio_debugger.h](file://main/audio/processors/audio_debugger.h)
-- [main/audio/processors/audio_debugger.cc](file://main/audio/processors/audio_debugger.cc)
-
-**Section sources**
-- [.clang-format](file://.clang-format)
-- [scripts/Image_Converter/README.md](file://scripts/Image_Converter/README.md)
-- [scripts/spiffs_assets/README.md](file://scripts/spiffs_assets/README.md)
-- [scripts/ogg_converter/README.md](file://scripts/ogg_converter/README.md)
-
+*Source: [.clang-format](../../../.clang-format), [UNRESOLVED: scripts/acoustic_check/main.py — review], [UNRESOLVED: scripts/Image_Converter/LVGLImage.py — review], [UNRESOLVED: scripts/p3_tools/batch_convert_gui.py — review], [UNRESOLVED: scripts/spiffs_assets/README.md — review], [UNRESOLVED: scripts/ogg_converter/README.md — review], [UNRESOLVED: scripts/audio_debug_server.py — review], [audio_debugger.h](../../../main/audio/processors/audio_debugger.h), [audio_debugger.cc](../../../main/audio/processors/audio_debugger.cc)*
 ## Core Components
 - C++ formatting with clang-format: Enforces Google-style rules with project-specific overrides for indentation, spacing, includes, and comments.
 - Acoustic analysis tools: Real-time audio monitoring, plotting, and AFSK decoding for soundwave transmission testing.
 - Image conversion utilities: LVGL image conversion and batch GIF-to-EAF conversion for embedded graphics optimization.
 - Python-based development helpers: Audio format conversion, SPIFFS asset packaging, and OGG conversion tools.
 - Audio debugging pipeline: Firmware-side UDP audio sender and host-side UDP receiver for real-time inspection.
-
-**Section sources**
-- [.clang-format](file://.clang-format)
-- [scripts/acoustic_check/readme.md](file://scripts/acoustic_check/readme.md)
-- [scripts/Image_Converter/README.md](file://scripts/Image_Converter/README.md)
-- [scripts/Image_Converter/batch_gif_to_eaf.py](file://scripts/Image_Converter/batch_gif_to_eaf.py)
-- [scripts/p3_tools/requirements.txt](file://scripts/p3_tools/requirements.txt)
-- [scripts/spiffs_assets/README.md](file://scripts/spiffs_assets/README.md)
-- [scripts/ogg_converter/README.md](file://scripts/ogg_converter/README.md)
-- [scripts/audio_debug_server.py](file://scripts/audio_debug_server.py)
-- [main/audio/processors/audio_debugger.h](file://main/audio/processors/audio_debugger.h)
-- [main/audio/processors/audio_debugger.cc](file://main/audio/processors/audio_debugger.cc)
 
 ## Architecture Overview
 The quality toolchain integrates host-side Python utilities with firmware components to ensure consistent code style, optimized assets, and reliable audio behavior during development and CI.
@@ -121,18 +78,7 @@ AC --> AD_Srv
 AD_FW --> AD_Srv
 ```
 
-**Diagram sources**
-- [.clang-format](file://.clang-format)
-- [scripts/acoustic_check/main.py](file://scripts/acoustic_check/main.py)
-- [scripts/Image_Converter/LVGLImage.py](file://scripts/Image_Converter/LVGLImage.py)
-- [scripts/Image_Converter/batch_gif_to_eaf.py](file://scripts/Image_Converter/batch_gif_to_eaf.py)
-- [scripts/p3_tools/batch_convert_gui.py](file://scripts/p3_tools/batch_convert_gui.py)
-- [scripts/spiffs_assets/README.md](file://scripts/spiffs_assets/README.md)
-- [scripts/ogg_converter/README.md](file://scripts/ogg_converter/README.md)
-- [scripts/audio_debug_server.py](file://scripts/audio_debug_server.py)
-- [main/audio/processors/audio_debugger.h](file://main/audio/processors/audio_debugger.h)
-- [main/audio/processors/audio_debugger.cc](file://main/audio/processors/audio_debugger.cc)
-
+*Source: [.clang-format](../../../.clang-format), [UNRESOLVED: scripts/acoustic_check/main.py — review], [UNRESOLVED: scripts/Image_Converter/LVGLImage.py — review], [UNRESOLVED: scripts/Image_Converter/batch_gif_to_eaf.py — review], [UNRESOLVED: scripts/p3_tools/batch_convert_gui.py — review], [UNRESOLVED: scripts/spiffs_assets/README.md — review], [UNRESOLVED: scripts/ogg_converter/README.md — review], [UNRESOLVED: scripts/audio_debug_server.py — review], [audio_debugger.h](../../../main/audio/processors/audio_debugger.h), [audio_debugger.cc](../../../main/audio/processors/audio_debugger.cc)*
 ## Detailed Component Analysis
 
 ### C++ Formatting with clang-format
@@ -151,9 +97,6 @@ Recommended extension steps:
 - Integrate a CI job to check formatting compliance and fail builds on violations.
 - Document naming conventions in comments and enforce via static analysis rules.
 
-**Section sources**
-- [.clang-format](file://.clang-format)
-
 ### Acoustic Analysis Tools
 The acoustic check suite provides a Qt-based GUI for real-time audio visualization and AFSK decoding, plus a README documenting device compatibility and testing outcomes.
 
@@ -167,10 +110,6 @@ Integration guidance:
 - Run the GUI and connect to the firmware to inspect live audio streams.
 - Use the recorded WAV files for offline analysis and noise characterization.
 
-**Section sources**
-- [scripts/acoustic_check/readme.md](file://scripts/acoustic_check/readme.md)
-- [scripts/acoustic_check/main.py](file://scripts/acoustic_check/main.py)
-
 ### Image Conversion Utilities
 The Image Converter package offers:
 - LVGLImage.py: A robust library for converting images to LVGL-compatible formats, supporting multiple color formats, compression methods, and palette handling.
@@ -181,11 +120,6 @@ Optimization highlights:
 - Support for indexed palettes, alpha channels, and various bit depths.
 - Batch processing with progress and rate-limiting safeguards.
 
-**Section sources**
-- [scripts/Image_Converter/README.md](file://scripts/Image_Converter/README.md)
-- [scripts/Image_Converter/LVGLImage.py](file://scripts/Image_Converter/LVGLImage.py)
-- [scripts/Image_Converter/batch_gif_to_eaf.py](file://scripts/Image_Converter/batch_gif_to_eaf.py)
-
 ### Python-Based Development Helpers
 - p3_tools: A GUI for OPUS-based audio conversion with loudness normalization and batch processing.
 - spiffs_assets: A builder for packaging fonts, emojis, and wake word models into a SPIFFS-ready assets.bin.
@@ -195,12 +129,6 @@ Workflow examples:
 - Use the P3 GUI to normalize and convert audio assets for consistent loudness.
 - Package resources with the SPIFFS builder for firmware deployment.
 - Convert audio assets to OGG using the OGG converter with FFmpeg.
-
-**Section sources**
-- [scripts/p3_tools/requirements.txt](file://scripts/p3_tools/requirements.txt)
-- [scripts/p3_tools/batch_convert_gui.py](file://scripts/p3_tools/batch_convert_gui.py)
-- [scripts/spiffs_assets/README.md](file://scripts/spiffs_assets/README.md)
-- [scripts/ogg_converter/README.md](file://scripts/ogg_converter/README.md)
 
 ### Audio Debugging Pipeline
 The firmware provides an AudioDebugger class that sends PCM frames over UDP to a host-side server for inspection and recording.
@@ -216,10 +144,7 @@ class AudioDebugger {
 }
 ```
 
-**Diagram sources**
-- [main/audio/processors/audio_debugger.h](file://main/audio/processors/audio_debugger.h)
-- [main/audio/processors/audio_debugger.cc](file://main/audio/processors/audio_debugger.cc)
-
+*Source: [audio_debugger.h](../../../main/audio/processors/audio_debugger.h), [audio_debugger.cc](../../../main/audio/processors/audio_debugger.cc)*
 ```mermaid
 sequenceDiagram
 participant FW as "Firmware AudioDebugger"
@@ -231,15 +156,7 @@ Host->>WAV : "writeframes(message)"
 Host-->>FW : "Print received bytes count"
 ```
 
-**Diagram sources**
-- [main/audio/processors/audio_debugger.cc](file://main/audio/processors/audio_debugger.cc)
-- [scripts/audio_debug_server.py](file://scripts/audio_debug_server.py)
-
-**Section sources**
-- [main/audio/processors/audio_debugger.h](file://main/audio/processors/audio_debugger.h)
-- [main/audio/processors/audio_debugger.cc](file://main/audio/processors/audio_debugger.cc)
-- [scripts/audio_debug_server.py](file://scripts/audio_debug_server.py)
-
+*Source: [audio_debugger.cc](../../../main/audio/processors/audio_debugger.cc), [UNRESOLVED: scripts/audio_debug_server.py — review]*
 ## Dependency Analysis
 Quality tooling relies on external libraries and services:
 - LVGLImage.py depends on pypng and lz4 for image processing and compression.
@@ -262,27 +179,13 @@ SPIFFS --> LVGL
 OGG --> P3
 ```
 
-**Diagram sources**
-- [scripts/Image_Converter/LVGLImage.py](file://scripts/Image_Converter/LVGLImage.py)
-- [scripts/Image_Converter/batch_gif_to_eaf.py](file://scripts/Image_Converter/batch_gif_to_eaf.py)
-- [scripts/p3_tools/requirements.txt](file://scripts/p3_tools/requirements.txt)
-- [scripts/spiffs_assets/README.md](file://scripts/spiffs_assets/README.md)
-- [scripts/ogg_converter/README.md](file://scripts/ogg_converter/README.md)
-
-**Section sources**
-- [scripts/Image_Converter/LVGLImage.py](file://scripts/Image_Converter/LVGLImage.py)
-- [scripts/Image_Converter/batch_gif_to_eaf.py](file://scripts/Image_Converter/batch_gif_to_eaf.py)
-- [scripts/p3_tools/requirements.txt](file://scripts/p3_tools/requirements.txt)
-- [scripts/spiffs_assets/README.md](file://scripts/spiffs_assets/README.md)
-- [scripts/ogg_converter/README.md](file://scripts/ogg_converter/README.md)
-
+*Source: [UNRESOLVED: scripts/Image_Converter/LVGLImage.py — review], [UNRESOLVED: scripts/Image_Converter/batch_gif_to_eaf.py — review], [UNRESOLVED: scripts/p3_tools/requirements.txt — review], [UNRESOLVED: scripts/spiffs_assets/README.md — review], [UNRESOLVED: scripts/ogg_converter/README.md — review]*
 ## Performance Considerations
 - Formatting: clang-format reduces cognitive load and improves readability, indirectly aiding maintainability and reducing merge conflicts.
 - Image conversion: Choose appropriate color formats and compression methods to balance fidelity and memory footprint.
 - Audio debugging: UDP streaming introduces network overhead; ensure low latency and sufficient buffer sizes for real-time inspection.
 - Batch tools: Use rate limiting and progress indicators to manage long-running conversions efficiently.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 Common issues and resolutions:
@@ -300,15 +203,6 @@ Common issues and resolutions:
 - Audio debugging:
   - Confirm firmware configuration for the UDP server address and that the host UDP server is listening on the expected port.
 
-**Section sources**
-- [scripts/Image_Converter/LVGLImage.py](file://scripts/Image_Converter/LVGLImage.py)
-- [scripts/Image_Converter/batch_gif_to_eaf.py](file://scripts/Image_Converter/batch_gif_to_eaf.py)
-- [scripts/p3_tools/requirements.txt](file://scripts/p3_tools/requirements.txt)
-- [scripts/spiffs_assets/README.md](file://scripts/spiffs_assets/README.md)
-- [scripts/ogg_converter/README.md](file://scripts/ogg_converter/README.md)
-- [scripts/audio_debug_server.py](file://scripts/audio_debug_server.py)
-- [main/audio/processors/audio_debugger.cc](file://main/audio/processors/audio_debugger.cc)
-
 ## Conclusion
 The project’s quality toolchain combines standardized C++ formatting, robust image and audio conversion utilities, and a practical audio debugging pipeline. Integrating these tools into development workflows ensures consistent code quality, optimized assets, and reliable audio behavior. Extending the toolset—such as adding new formatting rules, linting checks, and CI integrations—will further strengthen the development process.
 
@@ -321,19 +215,28 @@ The project’s quality toolchain combines standardized C++ formatting, robust i
 - Configure pre-commit hooks to enforce formatting automatically.
 - Include a CI step to validate formatting and report diffs.
 
-**Section sources**
-- [.clang-format](file://.clang-format)
-
 ### Adding New Quality Checks
 - Static analysis: Integrate a linter or analyzer for C++ and Python.
 - Unit tests: Add test coverage for conversion utilities and asset builders.
 - Regression tests: Include acoustic and image conversion validation in CI.
 
-[No sources needed since this section provides general guidance]
 
 ### Integrating Tools into Workflows
 - Pre-commit: Run clang-format and basic Python checks.
 - CI: Validate formatting, run conversion utilities, and package assets.
 - Release: Automate asset generation and firmware packaging.
 
-[No sources needed since this section provides general guidance]
+## References
+- [.clang-format](../../../.clang-format)
+- [UNRESOLVED: scripts/acoustic_check/readme.md — review]
+- [UNRESOLVED: scripts/acoustic_check/main.py — review]
+- [UNRESOLVED: scripts/Image_Converter/README.md — review]
+- [UNRESOLVED: scripts/Image_Converter/LVGLImage.py — review]
+- [UNRESOLVED: scripts/Image_Converter/batch_gif_to_eaf.py — review]
+- [UNRESOLVED: scripts/p3_tools/requirements.txt — review]
+- [UNRESOLVED: scripts/p3_tools/batch_convert_gui.py — review]
+- [UNRESOLVED: scripts/spiffs_assets/README.md — review]
+- [UNRESOLVED: scripts/ogg_converter/README.md — review]
+- [UNRESOLVED: scripts/audio_debug_server.py — review]
+- [audio_debugger.h](../../../main/audio/processors/audio_debugger.h)
+- [audio_debugger.cc](../../../main/audio/processors/audio_debugger.cc)

@@ -1,31 +1,6 @@
 # Key Features and Capabilities
 
-<cite>
-**Referenced Files in This Document**
-- [README.md](file://README.md)
-- [main/application.h](file://main/application.h)
-- [main/audio/audio_service.h](file://main/audio/audio_service.h)
-- [main/audio/audio_service.cc](file://main/audio/audio_service.cc)
-- [main/audio/wake_word.h](file://main/audio/wake_word.h)
-- [main/audio/wake_words/afe_wake_word.h](file://main/audio/wake_words/afe_wake_word.h)
-- [main/audio/wake_words/custom_wake_word.h](file://main/audio/wake_words/custom_wake_word.h)
-- [main/display/lvgl_display/lvgl_display.h](file://main/display/lvgl_display/lvgl_display.h)
-- [main/display/lvgl_display/lvgl_display.cc](file://main/display/lvgl_display/lvgl_display.cc)
-- [main/display/lvgl_display/emoji_collection.h](file://main/display/lvgl_display/emoji_collection.h)
-- [main/display/lvgl_display/gif/lvgl_gif.h](file://main/display/lvgl_display/gif/lvgl_gif.h)
-- [main/display/lvgl_display/lvgl_rgb565_animation.h](file://main/display/lvgl_display/lvgl_rgb565_animation.h)
-- [main/boards/lulu-esp32s3/xgo.h](file://main/boards/lulu-esp32s3/xgo.h)
-- [main/boards/lulu-esp32s3/xgo_action.h](file://main/boards/lulu-esp32s3/xgo_action.h)
-- [main/boards/lulu-esp32s3/imu.h](file://main/boards/lulu-esp32s3/imu.h)
-- [main/boards/lulu-esp32s3/imu.cc](file://main/boards/lulu-esp32s3/imu.cc)
-- [main/boards/common/blufi.h](file://main/boards/common/blufi.h)
-- [main/boards/common/wifi_board.h](file://main/boards/common/wifi_board.h)
-- [main/protocols/mqtt_protocol.h](file://main/protocols/mqtt_protocol.h)
-- [main/protocols/websocket_protocol.h](file://main/protocols/websocket_protocol.h)
-- [main/ota.h](file://main/ota.h)
-- [docs/xiaolu-mini/pages/device-add/device-add.vue](file://docs/xiaolu-mini/pages/device-add/device-add.vue)
-- [docs/xiaolu-mini/utils/blufi.js](file://docs/xiaolu-mini/utils/blufi.js)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -73,19 +48,7 @@ UI_PROV --> BLUFI_UTIL
 BLUFI_UTIL --> NET
 ```
 
-**Diagram sources**
-- [main/application.h:1-195](file://main/application.h#L1-L195)
-- [main/audio/audio_service.h:1-204](file://main/audio/audio_service.h#L1-L204)
-- [main/display/lvgl_display/lvgl_display.h:1-54](file://main/display/lvgl_display/lvgl_display.h#L1-L54)
-- [main/boards/lulu-esp32s3/xgo.h:1-74](file://main/boards/lulu-esp32s3/xgo.h#L1-L74)
-- [main/boards/lulu-esp32s3/imu.h:1-19](file://main/boards/lulu-esp32s3/imu.h#L1-L19)
-- [docs/xiaolu-mini/pages/device-add/device-add.vue](file://docs/xiaolu-mini/pages/device-add/device-add.vue)
-- [docs/xiaolu-mini/utils/blufi.js](file://docs/xiaolu-mini/utils/blufi.js)
-
-**Section sources**
-- [README.md](file://README.md)
-- [main/application.h:1-195](file://main/application.h#L1-L195)
-
+*Source: [application.h](../../../main/application.h), [audio_service.h](../../../main/audio/audio_service.h), [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h), [UNRESOLVED: main/boards/lulu-esp32s3/xgo.h — review], [UNRESOLVED: main/boards/lulu-esp32s3/imu.h — review], [UNRESOLVED: docs/xiaolu-mini/pages/device-add/device-add.vue — review], [UNRESOLVED: docs/xiaolu-mini/utils/blufi.js — review]*
 ## Core Components
 - Voice Interaction System
   - Offline wake word detection via AFE/Custom wake word modules
@@ -105,26 +68,6 @@ BLUFI_UTIL --> NET
   - OTA firmware upgrade with version checks and activation
 - Mobile Web Interface
   - Device provisioning page and BluFi utilities for WiFi configuration
-
-**Section sources**
-- [main/audio/audio_service.h:1-204](file://main/audio/audio_service.h#L1-L204)
-- [main/audio/wake_word.h:1-27](file://main/audio/wake_word.h#L1-L27)
-- [main/audio/wake_words/afe_wake_word.h:1-68](file://main/audio/wake_words/afe_wake_word.h#L1-L68)
-- [main/audio/wake_words/custom_wake_word.h:1-72](file://main/audio/wake_words/custom_wake_word.h#L1-L72)
-- [main/display/lvgl_display/lvgl_display.h:1-54](file://main/display/lvgl_display/lvgl_display.h#L1-L54)
-- [main/display/lvgl_display/gif/lvgl_gif.h:1-118](file://main/display/lvgl_display/gif/lvgl_gif.h#L1-L118)
-- [main/display/lvgl_display/lvgl_rgb565_animation.h:1-106](file://main/display/lvgl_display/lvgl_rgb565_animation.h#L1-L106)
-- [main/display/lvgl_display/emoji_collection.h:1-35](file://main/display/lvgl_display/emoji_collection.h#L1-L35)
-- [main/boards/lulu-esp32s3/xgo.h:1-74](file://main/boards/lulu-esp32s3/xgo.h#L1-L74)
-- [main/boards/lulu-esp32s3/xgo_action.h:1-49](file://main/boards/lulu-esp32s3/xgo_action.h#L1-L49)
-- [main/boards/lulu-esp32s3/imu.h:1-19](file://main/boards/lulu-esp32s3/imu.h#L1-L19)
-- [main/boards/common/blufi.h:1-148](file://main/boards/common/blufi.h#L1-L148)
-- [main/boards/common/wifi_board.h:1-76](file://main/boards/common/wifi_board.h#L1-L76)
-- [main/protocols/mqtt_protocol.h:1-66](file://main/protocols/mqtt_protocol.h#L1-L66)
-- [main/protocols/websocket_protocol.h:1-35](file://main/protocols/websocket_protocol.h#L1-L35)
-- [main/ota.h:1-59](file://main/ota.h#L1-L59)
-- [docs/xiaolu-mini/pages/device-add/device-add.vue](file://docs/xiaolu-mini/pages/device-add/device-add.vue)
-- [docs/xiaolu-mini/utils/blufi.js](file://docs/xiaolu-mini/utils/blufi.js)
 
 ## Architecture Overview
 The platform centers on an Application orchestrator that coordinates audio, display, robotics, and networking. The voice pipeline integrates wake word detection, audio processing, and streaming protocols. The visual pipeline renders UI and animations. Robotics and IMU sensors feed orientation and movement control. Networking enables secure provisioning and over-the-air updates.
@@ -166,28 +109,7 @@ APP --> WS
 APP --> OTA
 ```
 
-**Diagram sources**
-- [main/application.h:1-195](file://main/application.h#L1-L195)
-- [main/audio/audio_service.h:1-204](file://main/audio/audio_service.h#L1-L204)
-- [main/audio/audio_service.cc:1-200](file://main/audio/audio_service.cc#L1-L200)
-- [main/audio/wake_word.h:1-27](file://main/audio/wake_word.h#L1-L27)
-- [main/audio/wake_words/afe_wake_word.h:1-68](file://main/audio/wake_words/afe_wake_word.h#L1-L68)
-- [main/audio/wake_words/custom_wake_word.h:1-72](file://main/audio/wake_words/custom_wake_word.h#L1-L72)
-- [main/display/lvgl_display/lvgl_display.h:1-54](file://main/display/lvgl_display/lvgl_display.h#L1-L54)
-- [main/display/lvgl_display/lvgl_display.cc:1-200](file://main/display/lvgl_display/lvgl_display.cc#L1-L200)
-- [main/display/lvgl_display/gif/lvgl_gif.h:1-118](file://main/display/lvgl_display/gif/lvgl_gif.h#L1-L118)
-- [main/display/lvgl_display/lvgl_rgb565_animation.h:1-106](file://main/display/lvgl_display/lvgl_rgb565_animation.h#L1-L106)
-- [main/display/lvgl_display/emoji_collection.h:1-35](file://main/display/lvgl_display/emoji_collection.h#L1-L35)
-- [main/boards/lulu-esp32s3/xgo.h:1-74](file://main/boards/lulu-esp32s3/xgo.h#L1-L74)
-- [main/boards/lulu-esp32s3/xgo_action.h:1-49](file://main/boards/lulu-esp32s3/xgo_action.h#L1-L49)
-- [main/boards/lulu-esp32s3/imu.h:1-19](file://main/boards/lulu-esp32s3/imu.h#L1-L19)
-- [main/boards/lulu-esp32s3/imu.cc:1-170](file://main/boards/lulu-esp32s3/imu.cc#L1-L170)
-- [main/boards/common/wifi_board.h:1-76](file://main/boards/common/wifi_board.h#L1-L76)
-- [main/boards/common/blufi.h:1-148](file://main/boards/common/blufi.h#L1-L148)
-- [main/protocols/mqtt_protocol.h:1-66](file://main/protocols/mqtt_protocol.h#L1-L66)
-- [main/protocols/websocket_protocol.h:1-35](file://main/protocols/websocket_protocol.h#L1-L35)
-- [main/ota.h:1-59](file://main/ota.h#L1-L59)
-
+*Source: [application.h](../../../main/application.h), [audio_service.h](../../../main/audio/audio_service.h), [audio_service.cc](../../../main/audio/audio_service.cc), [wake_word.h](../../../main/audio/wake_word.h), [afe_wake_word.h](../../../main/audio/wake_words/afe_wake_word.h), [custom_wake_word.h](../../../main/audio/wake_words/custom_wake_word.h), [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h), [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc), [lvgl_gif.h](../../../main/display/lvgl_display/gif/lvgl_gif.h), [UNRESOLVED: main/display/lvgl_display/lvgl_rgb565_animation.h — review], [emoji_collection.h](../../../main/display/lvgl_display/emoji_collection.h), [UNRESOLVED: main/boards/lulu-esp32s3/xgo.h — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.h — review], [UNRESOLVED: main/boards/lulu-esp32s3/imu.h — review], [UNRESOLVED: main/boards/lulu-esp32s3/imu.cc — review], [wifi_board.h](../../../main/boards/common/wifi_board.h), [blufi.h](../../../main/boards/common/blufi.h), [mqtt_protocol.h](../../../main/protocols/mqtt_protocol.h), [websocket_protocol.h](../../../main/protocols/websocket_protocol.h), [ota.h](../../../main/ota.h)*
 ## Detailed Component Analysis
 
 ### Voice Interaction System
@@ -220,24 +142,7 @@ AS->>Proto : "Send wake word packet"
 Proto->>Server : "Forward audio/stream"
 ```
 
-**Diagram sources**
-- [main/audio/audio_service.h:1-204](file://main/audio/audio_service.h#L1-L204)
-- [main/audio/audio_service.cc:1-200](file://main/audio/audio_service.cc#L1-L200)
-- [main/audio/wake_word.h:1-27](file://main/audio/wake_word.h#L1-L27)
-- [main/audio/wake_words/afe_wake_word.h:1-68](file://main/audio/wake_words/afe_wake_word.h#L1-L68)
-- [main/audio/wake_words/custom_wake_word.h:1-72](file://main/audio/wake_words/custom_wake_word.h#L1-L72)
-- [main/protocols/mqtt_protocol.h:1-66](file://main/protocols/mqtt_protocol.h#L1-L66)
-- [main/protocols/websocket_protocol.h:1-35](file://main/protocols/websocket_protocol.h#L1-L35)
-
-**Section sources**
-- [main/audio/audio_service.h:1-204](file://main/audio/audio_service.h#L1-L204)
-- [main/audio/audio_service.cc:1-200](file://main/audio/audio_service.cc#L1-L200)
-- [main/audio/wake_word.h:1-27](file://main/audio/wake_word.h#L1-L27)
-- [main/audio/wake_words/afe_wake_word.h:1-68](file://main/audio/wake_words/afe_wake_word.h#L1-L68)
-- [main/audio/wake_words/custom_wake_word.h:1-72](file://main/audio/wake_words/custom_wake_word.h#L1-L72)
-- [main/protocols/mqtt_protocol.h:1-66](file://main/protocols/mqtt_protocol.h#L1-L66)
-- [main/protocols/websocket_protocol.h:1-35](file://main/protocols/websocket_protocol.h#L1-L35)
-
+*Source: [audio_service.h](../../../main/audio/audio_service.h), [audio_service.cc](../../../main/audio/audio_service.cc), [wake_word.h](../../../main/audio/wake_word.h), [afe_wake_word.h](../../../main/audio/wake_words/afe_wake_word.h), [custom_wake_word.h](../../../main/audio/wake_words/custom_wake_word.h), [mqtt_protocol.h](../../../main/protocols/mqtt_protocol.h), [websocket_protocol.h](../../../main/protocols/websocket_protocol.h)*
 ### Visual Interface Capabilities
 - LVGL Graphics Rendering
   - LvglDisplay provides status notifications, battery/network indicators, and snapshot-to-JPEG functionality. It manages UI locks and power management locks for smooth updates.
@@ -284,20 +189,7 @@ Twemoji32 --|> EmojiCollection
 Twemoji64 --|> EmojiCollection
 ```
 
-**Diagram sources**
-- [main/display/lvgl_display/lvgl_display.h:1-54](file://main/display/lvgl_display/lvgl_display.h#L1-L54)
-- [main/display/lvgl_display/lvgl_display.cc:1-200](file://main/display/lvgl_display/lvgl_display.cc#L1-L200)
-- [main/display/lvgl_display/gif/lvgl_gif.h:1-118](file://main/display/lvgl_display/gif/lvgl_gif.h#L1-L118)
-- [main/display/lvgl_display/lvgl_rgb565_animation.h:1-106](file://main/display/lvgl_display/lvgl_rgb565_animation.h#L1-L106)
-- [main/display/lvgl_display/emoji_collection.h:1-35](file://main/display/lvgl_display/emoji_collection.h#L1-L35)
-
-**Section sources**
-- [main/display/lvgl_display/lvgl_display.h:1-54](file://main/display/lvgl_display/lvgl_display.h#L1-L54)
-- [main/display/lvgl_display/lvgl_display.cc:1-200](file://main/display/lvgl_display/lvgl_display.cc#L1-L200)
-- [main/display/lvgl_display/gif/lvgl_gif.h:1-118](file://main/display/lvgl_display/gif/lvgl_gif.h#L1-L118)
-- [main/display/lvgl_display/lvgl_rgb565_animation.h:1-106](file://main/display/lvgl_display/lvgl_rgb565_animation.h#L1-L106)
-- [main/display/lvgl_display/emoji_collection.h:1-35](file://main/display/lvgl_display/emoji_collection.h#L1-L35)
-
+*Source: [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h), [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc), [lvgl_gif.h](../../../main/display/lvgl_display/gif/lvgl_gif.h), [UNRESOLVED: main/display/lvgl_display/lvgl_rgb565_animation.h — review], [emoji_collection.h](../../../main/display/lvgl_display/emoji_collection.h)*
 ### Robotics Control System
 - 5-Axis Servo Motor Control via XGO Protocol
   - Motor control functions include position/angle setting, stall detection, and calibration routines. Movement and control functions coordinate motor actions.
@@ -320,18 +212,7 @@ HandleStall --> Continue
 Continue --> End(["Idle"])
 ```
 
-**Diagram sources**
-- [main/boards/lulu-esp32s3/imu.h:1-19](file://main/boards/lulu-esp32s3/imu.h#L1-L19)
-- [main/boards/lulu-esp32s3/imu.cc:1-170](file://main/boards/lulu-esp32s3/imu.cc#L1-L170)
-- [main/boards/lulu-esp32s3/xgo.h:1-74](file://main/boards/lulu-esp32s3/xgo.h#L1-L74)
-- [main/boards/lulu-esp32s3/xgo_action.h:1-49](file://main/boards/lulu-esp32s3/xgo_action.h#L1-L49)
-
-**Section sources**
-- [main/boards/lulu-esp32s3/xgo.h:1-74](file://main/boards/lulu-esp32s3/xgo.h#L1-L74)
-- [main/boards/lulu-esp32s3/xgo_action.h:1-49](file://main/boards/lulu-esp32s3/xgo_action.h#L1-L49)
-- [main/boards/lulu-esp32s3/imu.h:1-19](file://main/boards/lulu-esp32s3/imu.h#L1-L19)
-- [main/boards/lulu-esp32s3/imu.cc:1-170](file://main/boards/lulu-esp32s3/imu.cc#L1-L170)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/imu.h — review], [UNRESOLVED: main/boards/lulu-esp32s3/imu.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo.h — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.h — review]*
 ### Network Connectivity Options
 - BluFi WiFi Provisioning
   - BluFi singleton manages BLE/WiFi provisioning, secure negotiation, and AP scanning. It exposes initialization, deinitialization, and Wi-Fi scan APIs.
@@ -359,34 +240,12 @@ UI->>OTA : "Start upgrade"
 OTA-->>APP : "Activate firmware"
 ```
 
-**Diagram sources**
-- [docs/xiaolu-mini/pages/device-add/device-add.vue](file://docs/xiaolu-mini/pages/device-add/device-add.vue)
-- [docs/xiaolu-mini/utils/blufi.js](file://docs/xiaolu-mini/utils/blufi.js)
-- [main/boards/common/blufi.h:1-148](file://main/boards/common/blufi.h#L1-L148)
-- [main/boards/common/wifi_board.h:1-76](file://main/boards/common/wifi_board.h#L1-L76)
-- [main/application.h:1-195](file://main/application.h#L1-L195)
-- [main/protocols/mqtt_protocol.h:1-66](file://main/protocols/mqtt_protocol.h#L1-L66)
-- [main/protocols/websocket_protocol.h:1-35](file://main/protocols/websocket_protocol.h#L1-L35)
-- [main/ota.h:1-59](file://main/ota.h#L1-L59)
-
-**Section sources**
-- [main/boards/common/blufi.h:1-148](file://main/boards/common/blufi.h#L1-L148)
-- [main/boards/common/wifi_board.h:1-76](file://main/boards/common/wifi_board.h#L1-L76)
-- [main/protocols/mqtt_protocol.h:1-66](file://main/protocols/mqtt_protocol.h#L1-L66)
-- [main/protocols/websocket_protocol.h:1-35](file://main/protocols/websocket_protocol.h#L1-L35)
-- [main/ota.h:1-59](file://main/ota.h#L1-L59)
-- [docs/xiaolu-mini/pages/device-add/device-add.vue](file://docs/xiaolu-mini/pages/device-add/device-add.vue)
-- [docs/xiaolu-mini/utils/blufi.js](file://docs/xiaolu-mini/utils/blufi.js)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/pages/device-add/device-add.vue — review], [UNRESOLVED: docs/xiaolu-mini/utils/blufi.js — review], [blufi.h](../../../main/boards/common/blufi.h), [wifi_board.h](../../../main/boards/common/wifi_board.h), [application.h](../../../main/application.h), [mqtt_protocol.h](../../../main/protocols/mqtt_protocol.h), [websocket_protocol.h](../../../main/protocols/websocket_protocol.h), [ota.h](../../../main/ota.h)*
 ### Mobile Web Interface for Device Configuration and Monitoring
 - Device Provisioning Page
   - Vue page for adding devices and configuring WiFi credentials via BluFi.
 - BluFi Utilities
   - JavaScript utilities integrate with BluFi APIs to manage provisioning flows.
-
-**Section sources**
-- [docs/xiaolu-mini/pages/device-add/device-add.vue](file://docs/xiaolu-mini/pages/device-add/device-add.vue)
-- [docs/xiaolu-mini/utils/blufi.js](file://docs/xiaolu-mini/utils/blufi.js)
 
 ## Dependency Analysis
 The Application orchestrates subsystems and wires them together:
@@ -409,23 +268,7 @@ DISP --> EMJ["EmojiCollection"]
 ROBOT --> ACT["Actions"]
 ```
 
-**Diagram sources**
-- [main/application.h:1-195](file://main/application.h#L1-L195)
-- [main/audio/audio_service.h:1-204](file://main/audio/audio_service.h#L1-L204)
-- [main/display/lvgl_display/lvgl_display.h:1-54](file://main/display/lvgl_display/lvgl_display.h#L1-L54)
-- [main/display/lvgl_display/gif/lvgl_gif.h:1-118](file://main/display/lvgl_display/gif/lvgl_gif.h#L1-L118)
-- [main/display/lvgl_display/lvgl_rgb565_animation.h:1-106](file://main/display/lvgl_display/lvgl_rgb565_animation.h#L1-L106)
-- [main/display/lvgl_display/emoji_collection.h:1-35](file://main/display/lvgl_display/emoji_collection.h#L1-L35)
-- [main/boards/lulu-esp32s3/xgo.h:1-74](file://main/boards/lulu-esp32s3/xgo.h#L1-L74)
-- [main/boards/lulu-esp32s3/xgo_action.h:1-49](file://main/boards/lulu-esp32s3/xgo_action.h#L1-L49)
-- [main/boards/common/blufi.h:1-148](file://main/boards/common/blufi.h#L1-L148)
-- [main/protocols/mqtt_protocol.h:1-66](file://main/protocols/mqtt_protocol.h#L1-L66)
-- [main/protocols/websocket_protocol.h:1-35](file://main/protocols/websocket_protocol.h#L1-L35)
-- [main/ota.h:1-59](file://main/ota.h#L1-L59)
-
-**Section sources**
-- [main/application.h:1-195](file://main/application.h#L1-L195)
-
+*Source: [application.h](../../../main/application.h), [audio_service.h](../../../main/audio/audio_service.h), [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h), [lvgl_gif.h](../../../main/display/lvgl_display/gif/lvgl_gif.h), [UNRESOLVED: main/display/lvgl_display/lvgl_rgb565_animation.h — review], [emoji_collection.h](../../../main/display/lvgl_display/emoji_collection.h), [UNRESOLVED: main/boards/lulu-esp32s3/xgo.h — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.h — review], [blufi.h](../../../main/boards/common/blufi.h), [mqtt_protocol.h](../../../main/protocols/mqtt_protocol.h), [websocket_protocol.h](../../../main/protocols/websocket_protocol.h), [ota.h](../../../main/ota.h)*
 ## Performance Considerations
 - Audio Pipeline
   - PSRAM-backed static task stacks for audio input/output and codec tasks improve stability under load.
@@ -437,7 +280,6 @@ ROBOT --> ACT["Actions"]
 - Networking
   - Reconnection timers and ping intervals maintain robust connectivity; AES contexts and nonces ensure secure transport.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 - Audio Not Playing or Stuttering
@@ -455,13 +297,6 @@ ROBOT --> ACT["Actions"]
 - OTA Upgrade Issues
   - Validate version checks and firmware URLs; ensure activation steps are completed and callbacks are registered.
 
-**Section sources**
-- [main/audio/audio_service.cc:1-200](file://main/audio/audio_service.cc#L1-L200)
-- [main/display/lvgl_display/lvgl_display.cc:1-200](file://main/display/lvgl_display/lvgl_display.cc#L1-L200)
-- [main/boards/lulu-esp32s3/imu.cc:1-170](file://main/boards/lulu-esp32s3/imu.cc#L1-L170)
-- [main/boards/common/blufi.h:1-148](file://main/boards/common/blufi.h#L1-L148)
-- [main/ota.h:1-59](file://main/ota.h#L1-L59)
-
 ## Conclusion
 RIG-Puppy integrates a robust voice interaction pipeline, a responsive visual interface, precise robotics control, and reliable networking to deliver a versatile embedded platform. Its modular design and clear separation of concerns enable flexible feature combinations and seamless device management through both embedded and mobile interfaces.
 
@@ -474,4 +309,27 @@ RIG-Puppy integrates a robust voice interaction pipeline, a responsive visual in
   - BluFi → Network Provisioning: Scan networks, securely provision credentials, and establish MQTT/WS channels.
   - OTA → Firmware Update: Check version, download firmware, notify user, and activate new firmware.
 
-[No sources needed since this section provides general guidance]
+## References
+- [README.md](../../../README.md)
+- [application.h](../../../main/application.h)
+- [audio_service.h](../../../main/audio/audio_service.h)
+- [audio_service.cc](../../../main/audio/audio_service.cc)
+- [wake_word.h](../../../main/audio/wake_word.h)
+- [afe_wake_word.h](../../../main/audio/wake_words/afe_wake_word.h)
+- [custom_wake_word.h](../../../main/audio/wake_words/custom_wake_word.h)
+- [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h)
+- [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc)
+- [emoji_collection.h](../../../main/display/lvgl_display/emoji_collection.h)
+- [lvgl_gif.h](../../../main/display/lvgl_display/gif/lvgl_gif.h)
+- [UNRESOLVED: main/display/lvgl_display/lvgl_rgb565_animation.h — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/xgo.h — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.h — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/imu.h — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/imu.cc — review]
+- [blufi.h](../../../main/boards/common/blufi.h)
+- [wifi_board.h](../../../main/boards/common/wifi_board.h)
+- [mqtt_protocol.h](../../../main/protocols/mqtt_protocol.h)
+- [websocket_protocol.h](../../../main/protocols/websocket_protocol.h)
+- [ota.h](../../../main/ota.h)
+- [UNRESOLVED: docs/xiaolu-mini/pages/device-add/device-add.vue — review]
+- [UNRESOLVED: docs/xiaolu-mini/utils/blufi.js — review]

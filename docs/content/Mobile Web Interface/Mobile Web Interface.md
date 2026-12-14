@@ -1,22 +1,6 @@
 # Mobile Web Interface
 
-<cite>
-**Referenced Files in This Document**
-- [App.vue](file://docs/xiaolu-mini/App.vue)
-- [main.js](file://docs/xiaolu-mini/main.js)
-- [pages.json](file://docs/xiaolu-mini/pages.json)
-- [manifest.json](file://docs/xiaolu-mini/manifest.json)
-- [store/index.js](file://docs/xiaolu-mini/store/index.js)
-- [store/modules/theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-- [themes/index.scss](file://docs/xiaolu-mini/themes/index.scss)
-- [utils/request.js](file://docs/xiaolu-mini/utils/request.js)
-- [utils/blufi.js](file://docs/xiaolu-mini/utils/blufi.js)
-- [services/device.js](file://docs/xiaolu-mini/services/device.js)
-- [services/agent.js](file://docs/xiaolu-mini/services/agent.js)
-- [pages/login/login.vue](file://docs/xiaolu-mini/pages/login/login.vue)
-- [pages/index/index.vue](file://docs/xiaolu-mini/pages/index/index.vue)
-- [pages/device-add/device-add.vue](file://docs/xiaolu-mini/pages/device-add/device-add.vue)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -81,28 +65,7 @@ I --> J
 F --> N
 ```
 
-**Diagram sources**
-- [main.js:1-25](file://docs/xiaolu-mini/main.js#L1-L25)
-- [App.vue:1-28](file://docs/xiaolu-mini/App.vue#L1-L28)
-- [manifest.json:1-35](file://docs/xiaolu-mini/manifest.json#L1-L35)
-- [pages.json:1-104](file://docs/xiaolu-mini/pages.json#L1-L104)
-- [store/index.js:1-11](file://docs/xiaolu-mini/store/index.js#L1-L11)
-- [store/modules/theme.js:1-110](file://docs/xiaolu-mini/store/modules/theme.js#L1-L110)
-- [pages/index/index.vue:1-1024](file://docs/xiaolu-mini/pages/index/index.vue#L1-L1024)
-- [pages/login/login.vue:1-257](file://docs/xiaolu-mini/pages/login/login.vue#L1-L257)
-- [pages/device-add/device-add.vue:1-1615](file://docs/xiaolu-mini/pages/device-add/device-add.vue#L1-L1615)
-- [services/device.js:1-79](file://docs/xiaolu-mini/services/device.js#L1-L79)
-- [services/agent.js:1-105](file://docs/xiaolu-mini/services/agent.js#L1-L105)
-- [utils/request.js:1-51](file://docs/xiaolu-mini/utils/request.js#L1-L51)
-- [utils/blufi.js:1-138](file://docs/xiaolu-mini/utils/blufi.js#L1-L138)
-- [themes/index.scss:1-37](file://docs/xiaolu-mini/themes/index.scss#L1-L37)
-
-**Section sources**
-- [main.js:1-25](file://docs/xiaolu-mini/main.js#L1-L25)
-- [App.vue:1-28](file://docs/xiaolu-mini/App.vue#L1-L28)
-- [pages.json:1-104](file://docs/xiaolu-mini/pages.json#L1-L104)
-- [manifest.json:1-35](file://docs/xiaolu-mini/manifest.json#L1-L35)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/main.js — review], [UNRESOLVED: docs/xiaolu-mini/App.vue — review], [UNRESOLVED: docs/xiaolu-mini/manifest.json — review], [UNRESOLVED: docs/xiaolu-mini/pages.json — review], [UNRESOLVED: docs/xiaolu-mini/store/index.js — review], [UNRESOLVED: docs/xiaolu-mini/store/modules/theme.js — review], [UNRESOLVED: docs/xiaolu-mini/pages/index/index.vue — review], [UNRESOLVED: docs/xiaolu-mini/pages/login/login.vue — review], [UNRESOLVED: docs/xiaolu-mini/pages/device-add/device-add.vue — review], [UNRESOLVED: docs/xiaolu-mini/services/device.js — review], [UNRESOLVED: docs/xiaolu-mini/services/agent.js — review], [UNRESOLVED: docs/xiaolu-mini/utils/request.js — review], [UNRESOLVED: docs/xiaolu-mini/utils/blufi.js — review], [UNRESOLVED: docs/xiaolu-mini/themes/index.scss — review]*
 ## Core Components
 - Authentication and session management: Login page with mini-program phone authorization, token storage, and guarded actions.
 - Device management: Device list page with online status detection, device switching, and personality visualization.
@@ -110,13 +73,6 @@ F --> N
 - Theme system: Multi-theme support with persistent selection and dynamic UI updates.
 - State management: Vuex store with namespaced theme module.
 - Routing and permissions: uni-app pages configuration and platform-specific permissions.
-
-**Section sources**
-- [pages/login/login.vue:1-257](file://docs/xiaolu-mini/pages/login/login.vue#L1-L257)
-- [pages/index/index.vue:1-1024](file://docs/xiaolu-mini/pages/index/index.vue#L1-L1024)
-- [pages/device-add/device-add.vue:1-1615](file://docs/xiaolu-mini/pages/device-add/device-add.vue#L1-L1615)
-- [store/modules/theme.js:1-110](file://docs/xiaolu-mini/store/modules/theme.js#L1-L110)
-- [store/index.js:1-11](file://docs/xiaolu-mini/store/index.js#L1-L11)
 
 ## Architecture Overview
 The system architecture centers around uni-app’s cross-platform runtime, with Vue components driving UI and Vuex managing theme state. Backend communication is handled via a unified request wrapper, while BLE provisioning is implemented with a dedicated BluFi utility.
@@ -150,13 +106,7 @@ W --> T
 V --> P
 ```
 
-**Diagram sources**
-- [utils/request.js:1-51](file://docs/xiaolu-mini/utils/request.js#L1-L51)
-- [utils/blufi.js:1-138](file://docs/xiaolu-mini/utils/blufi.js#L1-L138)
-- [store/modules/theme.js:1-110](file://docs/xiaolu-mini/store/modules/theme.js#L1-L110)
-- [pages/index/index.vue:1-1024](file://docs/xiaolu-mini/pages/index/index.vue#L1-L1024)
-- [pages/device-add/device-add.vue:1-1615](file://docs/xiaolu-mini/pages/device-add/device-add.vue#L1-L1615)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/utils/request.js — review], [UNRESOLVED: docs/xiaolu-mini/utils/blufi.js — review], [UNRESOLVED: docs/xiaolu-mini/store/modules/theme.js — review], [UNRESOLVED: docs/xiaolu-mini/pages/index/index.vue — review], [UNRESOLVED: docs/xiaolu-mini/pages/device-add/device-add.vue — review]*
 ## Detailed Component Analysis
 
 ### Authentication and Session Management
@@ -186,14 +136,7 @@ L->>L : "Store token and phone"
 L-->>U : "Navigate back or to home"
 ```
 
-**Diagram sources**
-- [pages/login/login.vue:63-99](file://docs/xiaolu-mini/pages/login/login.vue#L63-L99)
-- [utils/request.js:6-48](file://docs/xiaolu-mini/utils/request.js#L6-L48)
-
-**Section sources**
-- [pages/login/login.vue:1-257](file://docs/xiaolu-mini/pages/login/login.vue#L1-L257)
-- [utils/request.js:1-51](file://docs/xiaolu-mini/utils/request.js#L1-L51)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/pages/login/login.vue — review], [UNRESOLVED: docs/xiaolu-mini/utils/request.js — review]*
 ### Device Discovery and Configuration Wizard (WiFi Setup via BluFi)
 - BLE lifecycle:
   - Initializes Bluetooth adapter, handles permission prompts (especially Android location), and manages scanning.
@@ -231,16 +174,7 @@ W->>U : "Show error and retry option"
 end
 ```
 
-**Diagram sources**
-- [pages/device-add/device-add.vue:471-800](file://docs/xiaolu-mini/pages/device-add/device-add.vue#L471-L800)
-- [utils/blufi.js:109-137](file://docs/xiaolu-mini/utils/blufi.js#L109-L137)
-- [services/device.js:14-35](file://docs/xiaolu-mini/services/device.js#L14-L35)
-
-**Section sources**
-- [pages/device-add/device-add.vue:1-1615](file://docs/xiaolu-mini/pages/device-add/device-add.vue#L1-L1615)
-- [utils/blufi.js:1-138](file://docs/xiaolu-mini/utils/blufi.js#L1-L138)
-- [services/device.js:1-79](file://docs/xiaolu-mini/services/device.js#L1-L79)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/pages/device-add/device-add.vue — review], [UNRESOLVED: docs/xiaolu-mini/utils/blufi.js — review], [UNRESOLVED: docs/xiaolu-mini/services/device.js — review]*
 ### Device List, Agent Management, and Diagnostics
 - Device list:
   - Loads user devices, restores last selected device, queries online status via status API, and renders device cards with MAC-derived display names.
@@ -267,14 +201,7 @@ Activate --> Update["Update Agent Config"]
 Update --> Done(["Done"])
 ```
 
-**Diagram sources**
-- [pages/index/index.vue:193-295](file://docs/xiaolu-mini/pages/index/index.vue#L193-L295)
-- [services/agent.js:13-104](file://docs/xiaolu-mini/services/agent.js#L13-L104)
-
-**Section sources**
-- [pages/index/index.vue:1-1024](file://docs/xiaolu-mini/pages/index/index.vue#L1-L1024)
-- [services/agent.js:1-105](file://docs/xiaolu-mini/services/agent.js#L1-L105)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/pages/index/index.vue — review], [UNRESOLVED: docs/xiaolu-mini/services/agent.js — review]*
 ### Theme System and Customization
 - Themes:
   - Namespaced Vuex module manages current theme and theme list.
@@ -303,15 +230,7 @@ class ThemeSCSS {
 ThemeModule --> ThemeSCSS : "consumes"
 ```
 
-**Diagram sources**
-- [store/modules/theme.js:1-110](file://docs/xiaolu-mini/store/modules/theme.js#L1-L110)
-- [themes/index.scss:1-37](file://docs/xiaolu-mini/themes/index.scss#L1-L37)
-
-**Section sources**
-- [store/modules/theme.js:1-110](file://docs/xiaolu-mini/store/modules/theme.js#L1-L110)
-- [themes/index.scss:1-37](file://docs/xiaolu-mini/themes/index.scss#L1-L37)
-- [App.vue:1-28](file://docs/xiaolu-mini/App.vue#L1-L28)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/store/modules/theme.js — review], [UNRESOLVED: docs/xiaolu-mini/themes/index.scss — review]*
 ### Real-time Communication and Polling
 - HTTP polling:
   - Device list page polls device status via a dedicated endpoint and maps MQTT client IDs to device entries.
@@ -330,14 +249,7 @@ API-->>UI : "Status map"
 UI->>UI : "Map to devices and update currentDevice"
 ```
 
-**Diagram sources**
-- [pages/index/index.vue:241-277](file://docs/xiaolu-mini/pages/index/index.vue#L241-L277)
-- [services/device.js:72-79](file://docs/xiaolu-mini/services/device.js#L72-L79)
-
-**Section sources**
-- [pages/index/index.vue:1-1024](file://docs/xiaolu-mini/pages/index/index.vue#L1-L1024)
-- [utils/blufi.js:622-757](file://docs/xiaolu-mini/utils/blufi.js#L622-L757)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/pages/index/index.vue — review], [UNRESOLVED: docs/xiaolu-mini/services/device.js — review]*
 ### Routing Patterns and Page Structure
 - Pages configuration defines navigation bar titles, tab bar, and permissions.
 - Platform-specific manifest settings enable component usage and permission scopes.
@@ -354,13 +266,7 @@ A --> H["Agent Edit (/pages/agent-edit/agent-edit)"]
 A --> I["Agent Selection (/pages/agent-selection/agent-selection)"]
 ```
 
-**Diagram sources**
-- [pages.json:1-104](file://docs/xiaolu-mini/pages.json#L1-L104)
-
-**Section sources**
-- [pages.json:1-104](file://docs/xiaolu-mini/pages.json#L1-L104)
-- [manifest.json:1-35](file://docs/xiaolu-mini/manifest.json#L1-L35)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/pages.json — review]*
 ## Dependency Analysis
 - Component coupling:
   - Pages depend on services and utilities; services depend on the request wrapper.
@@ -381,22 +287,7 @@ Theme["theme.js"] --> SCSS["themes/index.scss"]
 Store["store/index.js"] --> Theme
 ```
 
-**Diagram sources**
-- [pages/login/login.vue:1-257](file://docs/xiaolu-mini/pages/login/login.vue#L1-L257)
-- [pages/index/index.vue:1-1024](file://docs/xiaolu-mini/pages/index/index.vue#L1-L1024)
-- [pages/device-add/device-add.vue:1-1615](file://docs/xiaolu-mini/pages/device-add/device-add.vue#L1-L1615)
-- [utils/request.js:1-51](file://docs/xiaolu-mini/utils/request.js#L1-L51)
-- [utils/blufi.js:1-138](file://docs/xiaolu-mini/utils/blufi.js#L1-L138)
-- [services/device.js:1-79](file://docs/xiaolu-mini/services/device.js#L1-L79)
-- [services/agent.js:1-105](file://docs/xiaolu-mini/services/agent.js#L1-L105)
-- [store/modules/theme.js:1-110](file://docs/xiaolu-mini/store/modules/theme.js#L1-L110)
-- [themes/index.scss:1-37](file://docs/xiaolu-mini/themes/index.scss#L1-L37)
-- [store/index.js:1-11](file://docs/xiaolu-mini/store/index.js#L1-L11)
-
-**Section sources**
-- [store/index.js:1-11](file://docs/xiaolu-mini/store/index.js#L1-L11)
-- [store/modules/theme.js:1-110](file://docs/xiaolu-mini/store/modules/theme.js#L1-L110)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/pages/login/login.vue — review], [UNRESOLVED: docs/xiaolu-mini/pages/index/index.vue — review], [UNRESOLVED: docs/xiaolu-mini/pages/device-add/device-add.vue — review], [UNRESOLVED: docs/xiaolu-mini/utils/request.js — review], [UNRESOLVED: docs/xiaolu-mini/utils/blufi.js — review], [UNRESOLVED: docs/xiaolu-mini/services/device.js — review], [UNRESOLVED: docs/xiaolu-mini/services/agent.js — review], [UNRESOLVED: docs/xiaolu-mini/store/modules/theme.js — review], [UNRESOLVED: docs/xiaolu-mini/themes/index.scss — review], [UNRESOLVED: docs/xiaolu-mini/store/index.js — review]*
 ## Performance Considerations
 - BLE scanning and retries:
   - Implement timeouts and capped retry counts to prevent indefinite waits.
@@ -419,12 +310,6 @@ Store["store/index.js"] --> Theme
 - Theme not applying:
   - Ensure theme initialization action runs on app launch and that SCSS variables are correctly imported.
 
-**Section sources**
-- [utils/request.js:27-40](file://docs/xiaolu-mini/utils/request.js#L27-L40)
-- [pages/device-add/device-add.vue:369-459](file://docs/xiaolu-mini/pages/device-add/device-add.vue#L369-L459)
-- [pages/index/index.vue:241-277](file://docs/xiaolu-mini/pages/index/index.vue#L241-L277)
-- [App.vue:7-8](file://docs/xiaolu-mini/App.vue#L7-L8)
-
 ## Conclusion
 The mobile web interface leverages uni-app to deliver a cohesive, cross-platform experience for device configuration and control. The authentication system integrates with mini-program capabilities and secure token handling. The BluFi-based provisioning wizard provides a robust, stepwise path to WiFi setup with resilient retry logic. The theme system offers flexible customization persisted across sessions. Together with Vuex state management, structured services, and clear routing, the system supports scalable extension and maintenance.
 
@@ -439,3 +324,19 @@ The mobile web interface leverages uni-app to deliver a cohesive, cross-platform
 - Integrating additional device features:
   - Follow the existing patterns in device-add.vue for BLE interactions and status handling.
   - Use services to encapsulate backend endpoints and keep pages focused on presentation and orchestration.
+
+## References
+- [UNRESOLVED: docs/xiaolu-mini/App.vue — review]
+- [UNRESOLVED: docs/xiaolu-mini/main.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/pages.json — review]
+- [UNRESOLVED: docs/xiaolu-mini/manifest.json — review]
+- [UNRESOLVED: docs/xiaolu-mini/store/index.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/store/modules/theme.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/themes/index.scss — review]
+- [UNRESOLVED: docs/xiaolu-mini/utils/request.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/utils/blufi.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/services/device.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/services/agent.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/pages/login/login.vue — review]
+- [UNRESOLVED: docs/xiaolu-mini/pages/index/index.vue — review]
+- [UNRESOLVED: docs/xiaolu-mini/pages/device-add/device-add.vue — review]

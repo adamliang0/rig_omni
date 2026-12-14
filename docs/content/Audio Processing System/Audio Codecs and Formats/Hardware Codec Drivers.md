@@ -1,24 +1,6 @@
 # Hardware Codec Drivers
 
-<cite>
-**Referenced Files in This Document**
-- [audio_codec.h](file://main/audio/audio_codec.h)
-- [audio_codec.cc](file://main/audio/audio_codec.cc)
-- [audio_service.h](file://main/audio/audio_service.h)
-- [audio_service.cc](file://main/audio/audio_service.cc)
-- [es8311_audio_codec.h](file://main/audio/codecs/es8311_audio_codec.h)
-- [es8311_audio_codec.cc](file://main/audio/codecs/es8311_audio_codec.cc)
-- [es8374_audio_codec.h](file://main/audio/codecs/es8374_audio_codec.h)
-- [es8374_audio_codec.cc](file://main/audio/codecs/es8374_audio_codec.cc)
-- [es8388_audio_codec.h](file://main/audio/codecs/es8388_audio_codec.h)
-- [es8388_audio_codec.cc](file://main/audio/codecs/es8388_audio_codec.cc)
-- [es8389_audio_codec.h](file://main/audio/codecs/es8389_audio_codec.h)
-- [es8389_audio_codec.cc](file://main/audio/codecs/es8389_audio_codec.cc)
-- [dummy_audio_codec.h](file://main/audio/codecs/dummy_audio_codec.h)
-- [dummy_audio_codec.cc](file://main/audio/codecs/dummy_audio_codec.cc)
-- [no_audio_codec.h](file://main/audio/codecs/no_audio_codec.h)
-- [no_audio_codec.cc](file://main/audio/codecs/no_audio_codec.cc)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -48,22 +30,7 @@ CodecBase --> Dummy["DummyAudioCodec"]
 CodecBase --> NoCodec["NoAudioCodec family<br/>NoAudioCodec / NoAudioCodecDuplex / NoAudioCodecSimplex / NoAudioCodecSimplexPdm"]
 ```
 
-**Diagram sources**
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [audio_codec.h:17-62](file://main/audio/audio_codec.h#L17-L62)
-- [es8311_audio_codec.h:13-42](file://main/audio/codecs/es8311_audio_codec.h#L13-L42)
-- [es8374_audio_codec.h:13-41](file://main/audio/codecs/es8374_audio_codec.h#L13-L41)
-- [es8388_audio_codec.h:12-41](file://main/audio/codecs/es8388_audio_codec.h#L12-L41)
-- [es8389_audio_codec.h:12-41](file://main/audio/codecs/es8389_audio_codec.h#L12-L41)
-- [dummy_audio_codec.h:6-16](file://main/audio/codecs/dummy_audio_codec.h#L6-L16)
-- [no_audio_codec.h:10-42](file://main/audio/codecs/no_audio_codec.h#L10-L42)
-
-**Section sources**
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [audio_codec.h:17-62](file://main/audio/audio_codec.h#L17-L62)
-
+*Source: [audio_service.h](../../../../main/audio/audio_service.h), [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_codec.h](../../../../main/audio/audio_codec.h), [es8311_audio_codec.h](../../../../main/audio/codecs/es8311_audio_codec.h), [es8374_audio_codec.h](../../../../main/audio/codecs/es8374_audio_codec.h), [es8388_audio_codec.h](../../../../main/audio/codecs/es8388_audio_codec.h), [es8389_audio_codec.h](../../../../main/audio/codecs/es8389_audio_codec.h), [dummy_audio_codec.h](../../../../main/audio/codecs/dummy_audio_codec.h), [no_audio_codec.h](../../../../main/audio/codecs/no_audio_codec.h)*
 ## Core Components
 - AudioCodec base class defines the common interface for enabling/disabling I/O, controlling volume/gain, and managing I2S channels. It stores shared state such as sampling rates, channels, and enable flags.
 - Codec-specific classes implement initialization via esp_codec_dev and I2C/I2S interfaces, configure hardware-specific parameters, and manage power pins.
@@ -73,14 +40,6 @@ Key capabilities:
 - Per-codec control of output volume and input gain.
 - Optional PA (amplifier) pin control for hardware amplification.
 - Hardware-specific register writes for volume and mode tuning.
-
-**Section sources**
-- [audio_codec.h:17-62](file://main/audio/audio_codec.h#L17-L62)
-- [audio_codec.cc:11-67](file://main/audio/audio_codec.cc#L11-L67)
-- [es8311_audio_codec.cc:7-59](file://main/audio/codecs/es8311_audio_codec.cc#L7-L59)
-- [es8374_audio_codec.cc:7-62](file://main/audio/codecs/es8374_audio_codec.cc#L7-L62)
-- [es8388_audio_codec.cc:7-71](file://main/audio/codecs/es8388_audio_codec.cc#L7-L71)
-- [es8389_audio_codec.cc:7-70](file://main/audio/codecs/es8389_audio_codec.cc#L7-L70)
 
 ## Architecture Overview
 AudioService initializes the chosen codec, sets up resamplers and Opus encoder/decoder, and runs three tasks: audio input, audio output, and Opus codec. The codec drivers handle low-level I2S and codec control.
@@ -118,11 +77,7 @@ AS->>AS : encode queue -> Opus encode
 end
 ```
 
-**Diagram sources**
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [audio_service.cc:62-200](file://main/audio/audio_service.cc#L62-L200)
-- [audio_codec.h:17-62](file://main/audio/audio_codec.h#L17-L62)
-
+*Source: [audio_service.h](../../../../main/audio/audio_service.h), [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_codec.h](../../../../main/audio/audio_codec.h)*
 ## Detailed Component Analysis
 
 ### ES8311 Codec Driver
@@ -177,14 +132,7 @@ class Es8311AudioCodec {
 AudioCodec <|-- Es8311AudioCodec
 ```
 
-**Diagram sources**
-- [audio_codec.h:17-62](file://main/audio/audio_codec.h#L17-L62)
-- [es8311_audio_codec.h:13-42](file://main/audio/codecs/es8311_audio_codec.h#L13-L42)
-
-**Section sources**
-- [es8311_audio_codec.h:13-42](file://main/audio/codecs/es8311_audio_codec.h#L13-L42)
-- [es8311_audio_codec.cc:7-98](file://main/audio/codecs/es8311_audio_codec.cc#L7-L98)
-
+*Source: [audio_codec.h](../../../../main/audio/audio_codec.h), [es8311_audio_codec.h](../../../../main/audio/codecs/es8311_audio_codec.h)*
 ### ES8374 Codec Driver
 - Purpose: Separate input and output codec devices managed independently.
 - Initialization highlights:
@@ -218,14 +166,7 @@ class Es8374AudioCodec {
 AudioCodec <|-- Es8374AudioCodec
 ```
 
-**Diagram sources**
-- [audio_codec.h:17-62](file://main/audio/audio_codec.h#L17-L62)
-- [es8374_audio_codec.h:13-41](file://main/audio/codecs/es8374_audio_codec.h#L13-L41)
-
-**Section sources**
-- [es8374_audio_codec.h:13-41](file://main/audio/codecs/es8374_audio_codec.h#L13-L41)
-- [es8374_audio_codec.cc:7-74](file://main/audio/codecs/es8374_audio_codec.cc#L7-L74)
-
+*Source: [audio_codec.h](../../../../main/audio/audio_codec.h), [es8374_audio_codec.h](../../../../main/audio/codecs/es8374_audio_codec.h)*
 ### ES8388 Codec Driver
 - Purpose: Full-duplex codec with optional input reference for echo cancellation.
 - Initialization highlights:
@@ -260,14 +201,7 @@ class Es8388AudioCodec {
 AudioCodec <|-- Es8388AudioCodec
 ```
 
-**Diagram sources**
-- [audio_codec.h:17-62](file://main/audio/audio_codec.h#L17-L62)
-- [es8388_audio_codec.h:12-41](file://main/audio/codecs/es8388_audio_codec.h#L12-L41)
-
-**Section sources**
-- [es8388_audio_codec.h:12-41](file://main/audio/codecs/es8388_audio_codec.h#L12-L41)
-- [es8388_audio_codec.cc:7-83](file://main/audio/codecs/es8388_audio_codec.cc#L7-L83)
-
+*Source: [audio_codec.h](../../../../main/audio/audio_codec.h), [es8388_audio_codec.h](../../../../main/audio/codecs/es8388_audio_codec.h)*
 ### ES8389 Codec Driver
 - Purpose: Full-duplex codec with optional MCLK usage and integrated amplifier control.
 - Initialization highlights:
@@ -298,14 +232,7 @@ class Es8389AudioCodec {
 AudioCodec <|-- Es8389AudioCodec
 ```
 
-**Diagram sources**
-- [audio_codec.h:17-62](file://main/audio/audio_codec.h#L17-L62)
-- [es8389_audio_codec.h:12-41](file://main/audio/codecs/es8389_audio_codec.h#L12-L41)
-
-**Section sources**
-- [es8389_audio_codec.h:12-41](file://main/audio/codecs/es8389_audio_codec.h#L12-L41)
-- [es8389_audio_codec.cc:7-82](file://main/audio/codecs/es8389_audio_codec.cc#L7-L82)
-
+*Source: [audio_codec.h](../../../../main/audio/audio_codec.h), [es8389_audio_codec.h](../../../../main/audio/codecs/es8389_audio_codec.h)*
 ### Dummy Codec Driver
 - Purpose: No-op codec for environments where audio I/O is not required.
 - Behavior:
@@ -323,14 +250,7 @@ class DummyAudioCodec {
 AudioCodec <|-- DummyAudioCodec
 ```
 
-**Diagram sources**
-- [audio_codec.h:17-62](file://main/audio/audio_codec.h#L17-L62)
-- [dummy_audio_codec.h:6-16](file://main/audio/codecs/dummy_audio_codec.h#L6-L16)
-
-**Section sources**
-- [dummy_audio_codec.h:6-16](file://main/audio/codecs/dummy_audio_codec.h#L6-L16)
-- [dummy_audio_codec.cc:3-21](file://main/audio/codecs/dummy_audio_codec.cc#L3-L21)
-
+*Source: [audio_codec.h](../../../../main/audio/audio_codec.h), [dummy_audio_codec.h](../../../../main/audio/codecs/dummy_audio_codec.h)*
 ### No-Audio Codec Family
 - Purpose: Software-only audio path without external codec hardware.
 - Variants:
@@ -360,14 +280,7 @@ NoAudioCodec <|-- NoAudioCodecSimplex
 NoAudioCodec <|-- NoAudioCodecSimplexPdm
 ```
 
-**Diagram sources**
-- [no_audio_codec.h:10-42](file://main/audio/codecs/no_audio_codec.h#L10-L42)
-- [no_audio_codec.cc:9-386](file://main/audio/codecs/no_audio_codec.cc#L9-L386)
-
-**Section sources**
-- [no_audio_codec.h:10-42](file://main/audio/codecs/no_audio_codec.h#L10-L42)
-- [no_audio_codec.cc:18-386](file://main/audio/codecs/no_audio_codec.cc#L18-L386)
-
+*Source: [no_audio_codec.h](../../../../main/audio/codecs/no_audio_codec.h), [no_audio_codec.cc](../../../../main/audio/codecs/no_audio_codec.cc)*
 ## Dependency Analysis
 - AudioService depends on the selected AudioCodec implementation to provide I/O.
 - Codec implementations depend on:
@@ -403,24 +316,7 @@ ES8388 --> GPIO
 ES8389 --> GPIO
 ```
 
-**Diagram sources**
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [es8311_audio_codec.cc:20-59](file://main/audio/codecs/es8311_audio_codec.cc#L20-L59)
-- [es8374_audio_codec.cc:20-62](file://main/audio/codecs/es8374_audio_codec.cc#L20-L62)
-- [es8388_audio_codec.cc:20-71](file://main/audio/codecs/es8388_audio_codec.cc#L20-L71)
-- [es8389_audio_codec.cc:19-70](file://main/audio/codecs/es8389_audio_codec.cc#L19-L70)
-- [no_audio_codec.cc:34-75](file://main/audio/codecs/no_audio_codec.cc#L34-L75)
-
-**Section sources**
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [es8311_audio_codec.cc:20-59](file://main/audio/codecs/es8311_audio_codec.cc#L20-L59)
-- [es8374_audio_codec.cc:20-62](file://main/audio/codecs/es8374_audio_codec.cc#L20-L62)
-- [es8388_audio_codec.cc:20-71](file://main/audio/codecs/es8388_audio_codec.cc#L20-L71)
-- [es8389_audio_codec.cc:19-70](file://main/audio/codecs/es8389_audio_codec.cc#L19-L70)
-- [no_audio_codec.cc:34-75](file://main/audio/codecs/no_audio_codec.cc#L34-L75)
-
+*Source: [audio_service.h](../../../../main/audio/audio_service.h), [audio_service.cc](../../../../main/audio/audio_service.cc), [es8311_audio_codec.cc](../../../../main/audio/codecs/es8311_audio_codec.cc), [es8374_audio_codec.cc](../../../../main/audio/codecs/es8374_audio_codec.cc), [es8388_audio_codec.cc](../../../../main/audio/codecs/es8388_audio_codec.cc), [es8389_audio_codec.cc](../../../../main/audio/codecs/es8389_audio_codec.cc), [no_audio_codec.cc](../../../../main/audio/codecs/no_audio_codec.cc)*
 ## Performance Considerations
 - DMA buffers and frame sizes:
   - Codec drivers define DMA descriptor and frame counts suitable for real-time audio.
@@ -431,7 +327,6 @@ ES8389 --> GPIO
 - Volume scaling:
   - NoAudioCodec applies software volume scaling; other codecs rely on hardware volume controls.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 Common issues and resolutions:
@@ -451,12 +346,23 @@ Common issues and resolutions:
   - Some codecs require MCLK; disable MCLK usage if not present.
   - PA pin polarity may differ; use inverted flag when needed.
 
-**Section sources**
-- [es8311_audio_codec.cc:94-98](file://main/audio/codecs/es8311_audio_codec.cc#L94-L98)
-- [es8374_audio_codec.cc:176-184](file://main/audio/codecs/es8374_audio_codec.cc#L176-L184)
-- [es8388_audio_codec.cc:196-204](file://main/audio/codecs/es8388_audio_codec.cc#L196-L204)
-- [es8389_audio_codec.cc:182-190](file://main/audio/codecs/es8389_audio_codec.cc#L182-L190)
-- [no_audio_codec.cc:257-281](file://main/audio/codecs/no_audio_codec.cc#L257-L281)
-
 ## Conclusion
 The codec drivers provide a clean abstraction over hardware-specific peripherals, enabling flexible integration with I2S and esp_codec_dev. ES8311/ES8389 offer straightforward full-duplex paths, ES8374 separates input/output for independent control, and ES8388 adds advanced features like input reference for echo cancellation. The dummy and no-audio codecs support testing and headless deployments. AudioService coordinates audio pipelines and power management, ensuring efficient operation across diverse hardware configurations.
+
+## References
+- [audio_codec.h](../../../../main/audio/audio_codec.h)
+- [audio_codec.cc](../../../../main/audio/audio_codec.cc)
+- [audio_service.h](../../../../main/audio/audio_service.h)
+- [audio_service.cc](../../../../main/audio/audio_service.cc)
+- [es8311_audio_codec.h](../../../../main/audio/codecs/es8311_audio_codec.h)
+- [es8311_audio_codec.cc](../../../../main/audio/codecs/es8311_audio_codec.cc)
+- [es8374_audio_codec.h](../../../../main/audio/codecs/es8374_audio_codec.h)
+- [es8374_audio_codec.cc](../../../../main/audio/codecs/es8374_audio_codec.cc)
+- [es8388_audio_codec.h](../../../../main/audio/codecs/es8388_audio_codec.h)
+- [es8388_audio_codec.cc](../../../../main/audio/codecs/es8388_audio_codec.cc)
+- [es8389_audio_codec.h](../../../../main/audio/codecs/es8389_audio_codec.h)
+- [es8389_audio_codec.cc](../../../../main/audio/codecs/es8389_audio_codec.cc)
+- [dummy_audio_codec.h](../../../../main/audio/codecs/dummy_audio_codec.h)
+- [dummy_audio_codec.cc](../../../../main/audio/codecs/dummy_audio_codec.cc)
+- [no_audio_codec.h](../../../../main/audio/codecs/no_audio_codec.h)
+- [no_audio_codec.cc](../../../../main/audio/codecs/no_audio_codec.cc)

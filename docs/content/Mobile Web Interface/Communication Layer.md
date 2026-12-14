@@ -1,14 +1,6 @@
 # Communication Layer
 
-<cite>
-**Referenced Files in This Document**
-- [websocket_protocol.h](file://main/protocols/websocket_protocol.h)
-- [websocket_protocol.cc](file://main/protocols/websocket_protocol.cc)
-- [protocol.h](file://main/protocols/protocol.h)
-- [protocol.cc](file://main/protocols/protocol.cc)
-- [blufi.h](file://main/boards/common/blufi.h)
-- [blufi.cpp](file://main/boards/common/blufi.cpp)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -55,21 +47,7 @@ WS --> |"Audio/JSON"| S
 B --> |"BLE + Wi-Fi"| M
 ```
 
-**Diagram sources**
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-- [websocket_protocol.cc:23-201](file://main/protocols/websocket_protocol.cc#L23-L201)
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-- [blufi.h:16-147](file://main/boards/common/blufi.h#L16-L147)
-- [blufi.cpp:104-138](file://main/boards/common/blufi.cpp#L104-L138)
-
-**Section sources**
-- [websocket_protocol.h:1-35](file://main/protocols/websocket_protocol.h#L1-L35)
-- [websocket_protocol.cc:1-255](file://main/protocols/websocket_protocol.cc#L1-L255)
-- [protocol.h:1-99](file://main/protocols/protocol.h#L1-L99)
-- [protocol.cc:1-92](file://main/protocols/protocol.cc#L1-L92)
-- [blufi.h:1-148](file://main/boards/common/blufi.h#L1-L148)
-- [blufi.cpp:1-958](file://main/boards/common/blufi.cpp#L1-L958)
-
+*Source: [websocket_protocol.h](../../../main/protocols/websocket_protocol.h), [websocket_protocol.cc](../../../main/protocols/websocket_protocol.cc), [protocol.h](../../../main/protocols/protocol.h), [blufi.h](../../../main/boards/common/blufi.h), [blufi.cpp](../../../main/boards/common/blufi.cpp)*
 ## Core Components
 - Protocol base class: Defines the contract for audio streaming and control messages, including callbacks for incoming audio/json, channel open/close events, and network errors.
 - WebsocketProtocol: Implements WebSocket-based audio streaming with support for multiple binary protocol versions, JSON control messages, and server hello handshake.
@@ -79,14 +57,6 @@ Key responsibilities:
 - Audio streaming: Encodes audio packets according to negotiated protocol version and sends via WebSocket
 - Control plane: Sends JSON messages for listening state, MCP commands, abort speaking, and wake word detection
 - Provisioning: Manages BLE advertisement, pairing, Wi-Fi credentials exchange, and connection verification
-
-**Section sources**
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-- [protocol.cc:7-92](file://main/protocols/protocol.cc#L7-L92)
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-- [websocket_protocol.cc:23-201](file://main/protocols/websocket_protocol.cc#L23-L201)
-- [blufi.h:16-147](file://main/boards/common/blufi.h#L16-L147)
-- [blufi.cpp:104-138](file://main/boards/common/blufi.cpp#L104-L138)
 
 ## Architecture Overview
 The communication layer integrates three major flows:
@@ -114,10 +84,7 @@ Mobile->>WS : "SendStopListening()/SendAbortSpeaking()"
 WS->>Server : "Send JSON control message"
 ```
 
-**Diagram sources**
-- [websocket_protocol.cc:83-201](file://main/protocols/websocket_protocol.cc#L83-L201)
-- [protocol.cc:42-80](file://main/protocols/protocol.cc#L42-L80)
-
+*Source: [websocket_protocol.cc](../../../main/protocols/websocket_protocol.cc), [protocol.cc](../../../main/protocols/protocol.cc)*
 ## Detailed Component Analysis
 
 ### Protocol Base Class
@@ -167,14 +134,7 @@ class WebsocketProtocol {
 Protocol <|-- WebsocketProtocol
 ```
 
-**Diagram sources**
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-
-**Section sources**
-- [protocol.h:10-95](file://main/protocols/protocol.h#L10-L95)
-- [protocol.cc:7-92](file://main/protocols/protocol.cc#L7-L92)
-
+*Source: [protocol.h](../../../main/protocols/protocol.h), [websocket_protocol.h](../../../main/protocols/websocket_protocol.h)*
 ### WebsocketProtocol
 WebsocketProtocol implements:
 - Channel lifecycle: Connects to server, sets headers (Authorization, Protocol-Version, Device-Id, Client-Id), and waits for server hello
@@ -206,14 +166,7 @@ WS->>Server : "Disconnect"
 WS-->>App : "OnAudioChannelClosed"
 ```
 
-**Diagram sources**
-- [websocket_protocol.cc:83-201](file://main/protocols/websocket_protocol.cc#L83-L201)
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-
-**Section sources**
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-- [websocket_protocol.cc:23-201](file://main/protocols/websocket_protocol.cc#L23-L201)
-
+*Source: [websocket_protocol.cc](../../../main/protocols/websocket_protocol.cc), [websocket_protocol.h](../../../main/protocols/websocket_protocol.h)*
 ### Blufi Wi-Fi Provisioning
 Blufi manages BLE-based Wi-Fi provisioning:
 - Initialization: Initializes BLE controller/host, registers callbacks, starts advertisement
@@ -244,19 +197,7 @@ ReportFail --> End
 Deinit --> End
 ```
 
-**Diagram sources**
-- [blufi.cpp:104-138](file://main/boards/common/blufi.cpp#L104-L138)
-- [blufi.cpp:531-613](file://main/boards/common/blufi.cpp#L531-L613)
-- [blufi.cpp:644-936](file://main/boards/common/blufi.cpp#L644-L936)
-- [blufi.cpp:800-847](file://main/boards/common/blufi.cpp#L800-L847)
-
-**Section sources**
-- [blufi.h:16-147](file://main/boards/common/blufi.h#L16-L147)
-- [blufi.cpp:104-138](file://main/boards/common/blufi.cpp#L104-L138)
-- [blufi.cpp:531-613](file://main/boards/common/blufi.cpp#L531-L613)
-- [blufi.cpp:644-936](file://main/boards/common/blufi.cpp#L644-L936)
-- [blufi.cpp:800-847](file://main/boards/common/blufi.cpp#L800-L847)
-
+*Source: [blufi.cpp](../../../main/boards/common/blufi.cpp), [blufi.cpp](../../../main/boards/common/blufi.cpp), [blufi.cpp](../../../main/boards/common/blufi.cpp), [blufi.cpp](../../../main/boards/common/blufi.cpp)*
 ## Dependency Analysis
 - WebsocketProtocol depends on:
   - Protocol base for callbacks and shared error handling
@@ -281,14 +222,7 @@ B --> WiFi["ESP Wi-Fi"]
 B --> WM["WifiManager"]
 ```
 
-**Diagram sources**
-- [websocket_protocol.cc:1-14](file://main/protocols/websocket_protocol.cc#L1-L14)
-- [blufi.cpp:1-17](file://main/boards/common/blufi.cpp#L1-L17)
-
-**Section sources**
-- [websocket_protocol.cc:1-14](file://main/protocols/websocket_protocol.cc#L1-L14)
-- [blufi.cpp:1-17](file://main/boards/common/blufi.cpp#L1-L17)
-
+*Source: [websocket_protocol.cc](../../../main/protocols/websocket_protocol.cc), [blufi.cpp](../../../main/boards/common/blufi.cpp)*
 ## Performance Considerations
 - WebSocket binary framing:
   - Version 2 and 3 introduce fixed-size headers and payload sizing; ensure alignment with server expectations to avoid retransmissions
@@ -303,7 +237,6 @@ B --> WM["WifiManager"]
   - Implement exponential backoff for WebSocket reconnect attempts
   - Validate server hello receipt before considering channel ready
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 Common issues and resolutions:
@@ -322,12 +255,6 @@ Common issues and resolutions:
   - Validate DH parameter handling and AES context initialization
   - Ensure checksum and IV handling are consistent across endpoints
 
-**Section sources**
-- [websocket_protocol.cc:168-201](file://main/protocols/websocket_protocol.cc#L168-L201)
-- [websocket_protocol.cc:83-110](file://main/protocols/websocket_protocol.cc#L83-L110)
-- [blufi.cpp:644-936](file://main/boards/common/blufi.cpp#L644-L936)
-- [blufi.cpp:348-377](file://main/boards/common/blufi.cpp#L348-L377)
-
 ## Conclusion
 The communication layer combines a robust WebSocket-based audio streaming protocol with a secure Blufi-based Wi-Fi provisioning mechanism. The Protocol base class provides a consistent interface for control and audio data, while WebsocketProtocol and Blufi implement concrete transports. Proper error handling, timeouts, and security measures ensure reliable operation in embedded environments.
 
@@ -341,17 +268,16 @@ The communication layer combines a robust WebSocket-based audio streaming protoc
 - Integrate with WebsocketProtocol’s SendText to emit structured JSON payloads
 - Ensure server-side handlers mirror the message schema and maintain backward compatibility
 
-**Section sources**
-- [protocol.h:58-76](file://main/protocols/protocol.h#L58-L76)
-- [protocol.cc:42-80](file://main/protocols/protocol.cc#L42-L80)
-- [websocket_protocol.cc:60-72](file://main/protocols/websocket_protocol.cc#L60-L72)
-
 ### Security Considerations
 - Use TLS-enabled WebSocket connections when possible
 - Validate server certificates and enforce strict hostname verification
 - Protect sensitive headers (Authorization) and avoid logging raw credentials
 - For Blufi, ensure DH parameters and AES contexts are properly initialized and cleaned up
 
-**Section sources**
-- [blufi.cpp:348-377](file://main/boards/common/blufi.cpp#L348-L377)
-- [websocket_protocol.cc:101-107](file://main/protocols/websocket_protocol.cc#L101-L107)
+## References
+- [websocket_protocol.h](../../../main/protocols/websocket_protocol.h)
+- [websocket_protocol.cc](../../../main/protocols/websocket_protocol.cc)
+- [protocol.h](../../../main/protocols/protocol.h)
+- [protocol.cc](../../../main/protocols/protocol.cc)
+- [blufi.h](../../../main/boards/common/blufi.h)
+- [blufi.cpp](../../../main/boards/common/blufi.cpp)

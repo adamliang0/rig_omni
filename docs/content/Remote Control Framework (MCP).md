@@ -1,19 +1,6 @@
 # Remote Control Framework (MCP)
 
-<cite>
-**Referenced Files in This Document**
-- [mcp_server.h](file://main/mcp_server.h)
-- [mcp_server.cc](file://main/mcp_server.cc)
-- [application.h](file://main/application.h)
-- [application.cc](file://main/application.cc)
-- [main.cc](file://main/main.cc)
-- [protocol.h](file://main/protocols/protocol.h)
-- [websocket_protocol.h](file://main/protocols/websocket_protocol.h)
-- [board.h](file://main/boards/common/board.h)
-- [press_to_talk_mcp_tool.h](file://main/boards/common/press_to_talk_mcp_tool.h)
-- [press_to_talk_mcp_tool.cc](file://main/boards/common/press_to_talk_mcp_tool.cc)
-- [lulu-esp32s3.cc](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -74,30 +61,7 @@ PT --> MCP
 DOG --> MCP
 ```
 
-**Diagram sources**
-- [mcp_server.h:16-344](file://main/mcp_server.h#L16-L344)
-- [mcp_server.cc:1-581](file://main/mcp_server.cc#L1-L581)
-- [application.h:42-195](file://main/application.h#L42-L195)
-- [application.cc:1-1133](file://main/application.cc#L1-L1133)
-- [protocol.h:44-99](file://main/protocols/protocol.h#L44-L99)
-- [websocket_protocol.h:13-35](file://main/protocols/websocket_protocol.h#L13-L35)
-- [board.h:52-101](file://main/boards/common/board.h#L52-L101)
-- [press_to_talk_mcp_tool.h:8-29](file://main/boards/common/press_to_talk_mcp_tool.h#L8-L29)
-- [press_to_talk_mcp_tool.cc:6-57](file://main/boards/common/press_to_talk_mcp_tool.cc#L6-L57)
-- [lulu-esp32s3.cc:347-373](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L347-L373)
-
-**Section sources**
-- [mcp_server.h:1-345](file://main/mcp_server.h#L1-L345)
-- [mcp_server.cc:1-581](file://main/mcp_server.cc#L1-L581)
-- [application.h:1-195](file://main/application.h#L1-L195)
-- [application.cc:1-1133](file://main/application.cc#L1-L1133)
-- [protocol.h:1-99](file://main/protocols/protocol.h#L1-L99)
-- [websocket_protocol.h:1-35](file://main/protocols/websocket_protocol.h#L1-L35)
-- [board.h:1-101](file://main/boards/common/board.h#L1-L101)
-- [press_to_talk_mcp_tool.h:1-29](file://main/boards/common/press_to_talk_mcp_tool.h#L1-L29)
-- [press_to_talk_mcp_tool.cc:1-57](file://main/boards/common/press_to_talk_mcp_tool.cc#L1-L57)
-- [lulu-esp32s3.cc:347-373](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L347-L373)
-
+*Source: [mcp_server.h](../../main/mcp_server.h), [mcp_server.cc](../../main/mcp_server.cc), [application.h](../../main/application.h), [application.cc](../../main/application.cc), [protocol.h](../../main/protocols/protocol.h), [websocket_protocol.h](../../main/protocols/websocket_protocol.h), [board.h](../../main/boards/common/board.h), [press_to_talk_mcp_tool.h](../../main/boards/common/press_to_talk_mcp_tool.h), [press_to_talk_mcp_tool.cc](../../main/boards/common/press_to_talk_mcp_tool.cc), [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review]*
 ## Core Components
 - McpServer: Central message router implementing JSON-RPC 2.0 methods initialize, tools/list, and tools/call. It validates messages, manages tool discovery, and dispatches calls to registered tools.
 - McpTool: Encapsulates a callable capability with a name, description, input schema (PropertyList), and callback. Supports an “audience” annotation to hide tools from AI agents.
@@ -111,13 +75,6 @@ Key behaviors:
 - Argument validation rejects missing required parameters and invalid types.
 - Responses are formatted as JSON-RPC 2.0 with either result or error payloads.
 - Long-running operations lower task priority temporarily to reduce latency spikes.
-
-**Section sources**
-- [mcp_server.h:52-344](file://main/mcp_server.h#L52-L344)
-- [mcp_server.cc:33-340](file://main/mcp_server.cc#L33-L340)
-- [application.cc:111-115](file://main/application.cc#L111-L115)
-- [protocol.h:44-99](file://main/protocols/protocol.h#L44-L99)
-- [websocket_protocol.h:13-35](file://main/protocols/websocket_protocol.h#L13-L35)
 
 ## Architecture Overview
 The MCP server integrates with the application’s event-driven architecture. Incoming JSON messages are parsed and dispatched to tool callbacks, which operate on device hardware via the Board abstraction. Responses are sent back over the configured transport.
@@ -150,12 +107,7 @@ App-->>Client : "JSON-RPC 2.0 result"
 end
 ```
 
-**Diagram sources**
-- [application.cc:589-634](file://main/application.cc#L589-L634)
-- [mcp_server.cc:370-453](file://main/mcp_server.cc#L370-L453)
-- [mcp_server.cc:528-580](file://main/mcp_server.cc#L528-L580)
-- [board.h:52-101](file://main/boards/common/board.h#L52-L101)
-
+*Source: [application.cc](../../main/application.cc), [mcp_server.cc](../../main/mcp_server.cc), [mcp_server.cc](../../main/mcp_server.cc), [board.h](../../main/boards/common/board.h)*
 ## Detailed Component Analysis
 
 ### McpServer: Message Parsing and Dispatch
@@ -190,16 +142,7 @@ Exec --> Reply
 Reply --> End(["Done"])
 ```
 
-**Diagram sources**
-- [mcp_server.cc:370-453](file://main/mcp_server.cc#L370-L453)
-- [mcp_server.cc:472-526](file://main/mcp_server.cc#L472-L526)
-- [mcp_server.cc:528-580](file://main/mcp_server.cc#L528-L580)
-
-**Section sources**
-- [mcp_server.cc:341-453](file://main/mcp_server.cc#L341-L453)
-- [mcp_server.cc:472-526](file://main/mcp_server.cc#L472-L526)
-- [mcp_server.cc:528-580](file://main/mcp_server.cc#L528-L580)
-
+*Source: [mcp_server.cc](../../main/mcp_server.cc), [mcp_server.cc](../../main/mcp_server.cc), [mcp_server.cc](../../main/mcp_server.cc)*
 ### McpTool and Property Validation
 - McpTool stores metadata and a callback. It serializes its input schema for discovery.
 - PropertyList aggregates Property entries with:
@@ -243,14 +186,7 @@ PropertyList --> Property : "contains"
 McpTool --> PropertyList : "uses"
 ```
 
-**Diagram sources**
-- [mcp_server.h:58-156](file://main/mcp_server.h#L58-L156)
-- [mcp_server.h:208-312](file://main/mcp_server.h#L208-L312)
-
-**Section sources**
-- [mcp_server.h:58-156](file://main/mcp_server.h#L58-L156)
-- [mcp_server.h:208-312](file://main/mcp_server.h#L208-L312)
-
+*Source: [mcp_server.h](../../main/mcp_server.h), [mcp_server.h](../../main/mcp_server.h)*
 ### Image Content Encoding
 - ImageContent wraps binary image data and encodes it to Base64 for transport.
 - Responses can include either text content or image content blocks.
@@ -266,12 +202,7 @@ class ImageContent {
 }
 ```
 
-**Diagram sources**
-- [mcp_server.h:16-47](file://main/mcp_server.h#L16-L47)
-
-**Section sources**
-- [mcp_server.h:16-47](file://main/mcp_server.h#L16-L47)
-
+*Source: [mcp_server.h](../../main/mcp_server.h)*
 ### Application and Transport Integration
 - Application initializes MCP tools during startup and routes incoming JSON to McpServer.
 - Protocol abstraction allows switching between WebSocket and MQTT transports.
@@ -294,17 +225,7 @@ MCP-->>App : "ReplyResult/ReplyError"
 App->>Proto : "SendMcpMessage"
 ```
 
-**Diagram sources**
-- [application.cc:497-634](file://main/application.cc#L497-L634)
-- [protocol.h:44-99](file://main/protocols/protocol.h#L44-L99)
-- [websocket_protocol.h:13-35](file://main/protocols/websocket_protocol.h#L13-L35)
-
-**Section sources**
-- [application.cc:111-115](file://main/application.cc#L111-L115)
-- [application.cc:589-634](file://main/application.cc#L589-L634)
-- [protocol.h:44-99](file://main/protocols/protocol.h#L44-L99)
-- [websocket_protocol.h:13-35](file://main/protocols/websocket_protocol.h#L13-L35)
-
+*Source: [application.cc](../../main/application.cc), [protocol.h](../../main/protocols/protocol.h), [websocket_protocol.h](../../main/protocols/websocket_protocol.h)*
 ### Tool Registration Patterns
 - Common tools: Added once during application initialization.
 - User-only tools: Intended for human operators, hidden from AI audiences.
@@ -325,17 +246,7 @@ MCP-->>Board : "Registered"
 Note over MCP,Tool : "Tools are serialized for discovery"
 ```
 
-**Diagram sources**
-- [press_to_talk_mcp_tool.cc:10-29](file://main/boards/common/press_to_talk_mcp_tool.cc#L10-L29)
-- [lulu-esp32s3.cc:347-373](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L347-L373)
-- [mcp_server.cc:331-339](file://main/mcp_server.cc#L331-L339)
-
-**Section sources**
-- [press_to_talk_mcp_tool.h:8-29](file://main/boards/common/press_to_talk_mcp_tool.h#L8-L29)
-- [press_to_talk_mcp_tool.cc:10-57](file://main/boards/common/press_to_talk_mcp_tool.cc#L10-L57)
-- [lulu-esp32s3.cc:347-373](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L347-L373)
-- [mcp_server.cc:331-339](file://main/mcp_server.cc#L331-L339)
-
+*Source: [press_to_talk_mcp_tool.cc](../../main/boards/common/press_to_talk_mcp_tool.cc), [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [mcp_server.cc](../../main/mcp_server.cc)*
 ## Dependency Analysis
 - McpServer depends on:
   - cJSON for JSON parsing and serialization
@@ -355,19 +266,7 @@ APP --> PROTO["Protocol"]
 PROTO --> WS["WebsocketProtocol"]
 ```
 
-**Diagram sources**
-- [mcp_server.cc:1-20](file://main/mcp_server.cc#L1-L20)
-- [mcp_server.h:14-14](file://main/mcp_server.h#L14-L14)
-- [application.cc:1-11](file://main/application.cc#L1-L11)
-- [protocol.h:44-99](file://main/protocols/protocol.h#L44-L99)
-- [websocket_protocol.h:13-35](file://main/protocols/websocket_protocol.h#L13-L35)
-
-**Section sources**
-- [mcp_server.cc:1-20](file://main/mcp_server.cc#L1-L20)
-- [application.cc:1-11](file://main/application.cc#L1-L11)
-- [protocol.h:44-99](file://main/protocols/protocol.h#L44-L99)
-- [websocket_protocol.h:13-35](file://main/protocols/websocket_protocol.h#L13-L35)
-
+*Source: [mcp_server.cc](../../main/mcp_server.cc), [mcp_server.h](../../main/mcp_server.h), [application.cc](../../main/application.cc), [protocol.h](../../main/protocols/protocol.h), [websocket_protocol.h](../../main/protocols/websocket_protocol.h)*
 ## Performance Considerations
 - Payload size limiting in tools/list prevents oversized responses.
 - Long-running operations temporarily lower task priority to minimize audio pipeline stalls.
@@ -378,11 +277,6 @@ Recommendations:
 - Keep tool argument lists minimal and strongly typed.
 - Avoid blocking operations inside tool callbacks; schedule heavy work via Application::Schedule.
 - Use integer ranges to constrain unsafe inputs early.
-
-**Section sources**
-- [mcp_server.cc:472-526](file://main/mcp_server.cc#L472-L526)
-- [mcp_server.cc:114-131](file://main/mcp_server.cc#L114-L131)
-- [application.cc:256-263](file://main/application.cc#L256-L263)
 
 ## Troubleshooting Guide
 Common issues and resolutions:
@@ -398,11 +292,6 @@ Operational tips:
 - For camera operations, ensure adequate task priority adjustments.
 - Validate transport connectivity before invoking tools requiring network.
 
-**Section sources**
-- [mcp_server.cc:370-453](file://main/mcp_server.cc#L370-L453)
-- [mcp_server.cc:528-580](file://main/mcp_server.cc#L528-L580)
-- [application.cc:589-634](file://main/application.cc#L589-L634)
-
 ## Conclusion
 The MCP framework provides a robust, extensible foundation for secure, validated remote control of embedded devices. Its layered design separates concerns between transport, tooling, and device access, while strong typing and range constraints help prevent misuse. The architecture supports both AI-visible and user-only tools, enabling flexible deployment scenarios.
 
@@ -413,28 +302,26 @@ The MCP framework provides a robust, extensible foundation for secure, validated
 - Command authorization: Tools are explicitly registered; unknown tools are rejected.
 - Audit logging: MCP server logs errors and invalid inputs for diagnostics.
 
-**Section sources**
-- [mcp_server.h:255-262](file://main/mcp_server.h#L255-L262)
-- [mcp_server.cc:534-538](file://main/mcp_server.cc#L534-L538)
-- [mcp_server.cc:344-346](file://main/mcp_server.cc#L344-L346)
-
 ### Extensibility Patterns
 - Add common tools during application initialization.
 - Register user-only tools for privileged operations.
 - Implement custom tools per board to expose device-specific capabilities.
 - Use PropertyList to define strict input schemas.
 
-**Section sources**
-- [application.cc:111-115](file://main/application.cc#L111-L115)
-- [mcp_server.cc:331-339](file://main/mcp_server.cc#L331-L339)
-- [press_to_talk_mcp_tool.cc:10-29](file://main/boards/common/press_to_talk_mcp_tool.cc#L10-L29)
-- [lulu-esp32s3.cc:347-373](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L347-L373)
-
 ### Debugging Capabilities
 - Enable logging in MCP server and Application layers.
 - Inspect JSON-RPC payloads and responses via transport logs.
 - Use Application’s alert and status APIs to surface operational feedback.
 
-**Section sources**
-- [mcp_server.cc:344-346](file://main/mcp_server.cc#L344-L346)
-- [application.cc:636-654](file://main/application.cc#L636-L654)
+## References
+- [mcp_server.h](../../main/mcp_server.h)
+- [mcp_server.cc](../../main/mcp_server.cc)
+- [application.h](../../main/application.h)
+- [application.cc](../../main/application.cc)
+- [main.cc](../../main/main.cc)
+- [protocol.h](../../main/protocols/protocol.h)
+- [websocket_protocol.h](../../main/protocols/websocket_protocol.h)
+- [board.h](../../main/boards/common/board.h)
+- [press_to_talk_mcp_tool.h](../../main/boards/common/press_to_talk_mcp_tool.h)
+- [press_to_talk_mcp_tool.cc](../../main/boards/common/press_to_talk_mcp_tool.cc)
+- [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review]

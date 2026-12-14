@@ -1,19 +1,6 @@
 # IMU Integration and Orientation Tracking
 
-<cite>
-**Referenced Files in This Document**
-- [imu.cc](file://main/boards/lulu-esp32s3/imu.cc)
-- [imu.h](file://main/boards/lulu-esp32s3/imu.h)
-- [config.h](file://main/boards/lulu-esp32s3/config.h)
-- [xgo.cc](file://main/boards/lulu-esp32s3/xgo.cc)
-- [xgo.h](file://main/boards/lulu-esp32s3/xgo.h)
-- [xgo_action.cc](file://main/boards/lulu-esp32s3/xgo_action.cc)
-- [xgo_action.h](file://main/boards/lulu-esp32s3/xgo_action.h)
-- [display.h](file://main/display/display.h)
-- [emote.json](file://main/boards/lulu-esp32s3/emote.json)
-- [main.cc](file://main/main.cc)
-- [application.h](file://main/application.h)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -55,24 +42,7 @@ IMU --> CFG
 XGO --> CFG
 ```
 
-**Diagram sources**
-- [main.cc:14-29](file://main/main.cc#L14-L29)
-- [application.h:42-177](file://main/application.h#L42-L177)
-- [imu.cc:57-129](file://main/boards/lulu-esp32s3/imu.cc#L57-L129)
-- [imu.h:4-18](file://main/boards/lulu-esp32s3/imu.h#L4-L18)
-- [config.h:82-88](file://main/boards/lulu-esp32s3/config.h#L82-L88)
-- [xgo.cc:475-512](file://main/boards/lulu-esp32s3/xgo.cc#L475-L512)
-- [xgo.h:33-73](file://main/boards/lulu-esp32s3/xgo.h#L33-L73)
-- [xgo_action.cc:26-93](file://main/boards/lulu-esp32s3/xgo_action.cc#L26-L93)
-- [xgo_action.h:26-49](file://main/boards/lulu-esp32s3/xgo_action.h#L26-L49)
-- [display.h:28-65](file://main/display/display.h#L28-L65)
-- [emote.json:1-30](file://main/boards/lulu-esp32s3/emote.json#L1-L30)
-
-**Section sources**
-- [main.cc:14-29](file://main/main.cc#L14-L29)
-- [application.h:42-177](file://main/application.h#L42-L177)
-- [config.h:82-88](file://main/boards/lulu-esp32s3/config.h#L82-L88)
-
+*Source: [main.cc](../../../main/main.cc), [application.h](../../../main/application.h), [UNRESOLVED: main/boards/lulu-esp32s3/imu.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/imu.h — review], [UNRESOLVED: main/boards/lulu-esp32s3/config.h — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo.h — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.h — review], [display.h](../../../main/display/display.h), [UNRESOLVED: main/boards/lulu-esp32s3/emote.json — review]*
 ## Core Components
 - IMU driver for ICM42670P: initializes I2C master, probes device, configures power and range, reads acceleration, and computes pitch and roll angles from gravity vector.
 - Servo controller: parses BLE/XGO-style commands, manages motor enable/disable, zero-position calibration, and sends periodic motor commands.
@@ -83,14 +53,6 @@ XGO --> CFG
 Key external references:
 - I2C pins and task intervals are configured in board config.
 - Servo control uses UART with a proprietary framing protocol.
-
-**Section sources**
-- [imu.cc:57-129](file://main/boards/lulu-esp32s3/imu.cc#L57-L129)
-- [imu.cc:132-155](file://main/boards/lulu-esp32s3/imu.cc#L132-L155)
-- [xgo.cc:475-512](file://main/boards/lulu-esp32s3/xgo.cc#L475-L512)
-- [xgo_action.cc:26-93](file://main/boards/lulu-esp32s3/xgo_action.cc#L26-L93)
-- [display.h:33-42](file://main/display/display.h#L33-L42)
-- [emote.json:1-30](file://main/boards/lulu-esp32s3/emote.json#L1-L30)
 
 ## Architecture Overview
 The system integrates IMU orientation with servo motor control and visual feedback:
@@ -116,13 +78,7 @@ XGO->>XGO : "Send UART commands to servos"
 DISP->>DISP : "Set emotion (e.g., calibration)"
 ```
 
-**Diagram sources**
-- [imu.cc:57-129](file://main/boards/lulu-esp32s3/imu.cc#L57-L129)
-- [config.h:82-88](file://main/boards/lulu-esp32s3/config.h#L82-L88)
-- [xgo.cc:475-512](file://main/boards/lulu-esp32s3/xgo.cc#L475-L512)
-- [xgo_action.cc:26-93](file://main/boards/lulu-esp32s3/xgo_action.cc#L26-L93)
-- [display.h:33-42](file://main/display/display.h#L33-L42)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/imu.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/config.h — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.cc — review], [display.h](../../../main/display/display.h)*
 ## Detailed Component Analysis
 
 ### IMU Sensor Configuration and Data Acquisition
@@ -145,15 +101,7 @@ Convert --> Compute["Compute Pitch and Roll from Gravity Vector"]
 Compute --> Export["Export Globals: pitch, roll"]
 ```
 
-**Diagram sources**
-- [imu.cc:57-129](file://main/boards/lulu-esp32s3/imu.cc#L57-L129)
-- [imu.cc:132-155](file://main/boards/lulu-esp32s3/imu.cc#L132-L155)
-
-**Section sources**
-- [imu.cc:57-129](file://main/boards/lulu-esp32s3/imu.cc#L57-L129)
-- [imu.cc:132-155](file://main/boards/lulu-esp32s3/imu.cc#L132-L155)
-- [config.h:82-88](file://main/boards/lulu-esp32s3/config.h#L82-L88)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/imu.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/imu.cc — review]*
 ### Coordinate System and Orientation Tracking
 - The IMU driver computes pitch and roll from the Y and Z axes for pitch, and from X and Z axes for roll, using the gravity vector.
 - These angles reflect head tilt and rotation relative to the device’s local frame.
@@ -167,12 +115,7 @@ PitchCalc --> Output["Export pitch"]
 RollCalc --> Output
 ```
 
-**Diagram sources**
-- [imu.cc:152-154](file://main/boards/lulu-esp32s3/imu.cc#L152-L154)
-
-**Section sources**
-- [imu.cc:152-154](file://main/boards/lulu-esp32s3/imu.cc#L152-L154)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/imu.cc — review]*
 ### Integration with Servo Motors for Head Movement
 - Servo control is driven by BLE/XGO commands and internal logic.
 - The control loop periodically sets desired positions and sends UART packets to servos.
@@ -191,16 +134,7 @@ XGO->>UART : "Send motor commands"
 DISP->>DISP : "Set emotion (e.g., calibration)"
 ```
 
-**Diagram sources**
-- [xgo.cc:475-512](file://main/boards/lulu-esp32s3/xgo.cc#L475-L512)
-- [xgo.cc:410-472](file://main/boards/lulu-esp32s3/xgo.cc#L410-L472)
-- [display.h:33-42](file://main/display/display.h#L33-L42)
-
-**Section sources**
-- [xgo.cc:475-512](file://main/boards/lulu-esp32s3/xgo.cc#L475-L512)
-- [xgo.cc:410-472](file://main/boards/lulu-esp32s3/xgo.cc#L410-L472)
-- [xgo.h:33-73](file://main/boards/lulu-esp32s3/xgo.h#L33-L73)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review], [display.h](../../../main/display/display.h)*
 ### Actions Library and Attention Behaviors
 - Actions define timed sequences that set motor positions for expressive behaviors.
 - Each action uses a time-sliced counter and phase-based math to produce smooth motion.
@@ -216,14 +150,7 @@ Apply --> Loop
 Clear --> Loop
 ```
 
-**Diagram sources**
-- [xgo_action.cc:26-93](file://main/boards/lulu-esp32s3/xgo_action.cc#L26-L93)
-- [xgo_action.cc:149-176](file://main/boards/lulu-esp32s3/xgo_action.cc#L149-L176)
-
-**Section sources**
-- [xgo_action.cc:26-93](file://main/boards/lulu-esp32s3/xgo_action.cc#L26-L93)
-- [xgo_action.h:26-49](file://main/boards/lulu-esp32s3/xgo_action.h#L26-L49)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.cc — review]*
 ### Visual Display Integration for Emotions
 - Display interface exposes emotion setting used during calibration and normal operation.
 - Emote catalog enumerates available animations and their playback characteristics.
@@ -241,14 +168,7 @@ class EmoteCatalog {
 Display --> EmoteCatalog : "uses"
 ```
 
-**Diagram sources**
-- [display.h:28-65](file://main/display/display.h#L28-L65)
-- [emote.json:1-30](file://main/boards/lulu-esp32s3/emote.json#L1-L30)
-
-**Section sources**
-- [display.h:28-65](file://main/display/display.h#L28-L65)
-- [emote.json:1-30](file://main/boards/lulu-esp32s3/emote.json#L1-L30)
-
+*Source: [display.h](../../../main/display/display.h), [UNRESOLVED: main/boards/lulu-esp32s3/emote.json — review]*
 ## Dependency Analysis
 - IMU depends on board configuration for I2C pin mapping and task timing.
 - Servo control depends on UART pin configuration and motor constants.
@@ -266,31 +186,13 @@ APP --> XGO
 APP --> DISP
 ```
 
-**Diagram sources**
-- [config.h:82-88](file://main/boards/lulu-esp32s3/config.h#L82-L88)
-- [xgo.cc:475-512](file://main/boards/lulu-esp32s3/xgo.cc#L475-L512)
-- [xgo_action.cc:26-93](file://main/boards/lulu-esp32s3/xgo_action.cc#L26-L93)
-- [display.h:28-65](file://main/display/display.h#L28-L65)
-- [emote.json:1-30](file://main/boards/lulu-esp32s3/emote.json#L1-L30)
-- [main.cc:14-29](file://main/main.cc#L14-L29)
-- [application.h:42-177](file://main/application.h#L42-L177)
-
-**Section sources**
-- [config.h:82-88](file://main/boards/lulu-esp32s3/config.h#L82-L88)
-- [xgo.cc:475-512](file://main/boards/lulu-esp32s3/xgo.cc#L475-L512)
-- [xgo_action.cc:26-93](file://main/boards/lulu-esp32s3/xgo_action.cc#L26-L93)
-- [display.h:28-65](file://main/display/display.h#L28-L65)
-- [emote.json:1-30](file://main/boards/lulu-esp32s3/emote.json#L1-L30)
-- [main.cc:14-29](file://main/main.cc#L14-L29)
-- [application.h:42-177](file://main/application.h#L42-L177)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/config.h — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.cc — review], [display.h](../../../main/display/display.h), [UNRESOLVED: main/boards/lulu-esp32s3/emote.json — review], [main.cc](../../../main/main.cc), [application.h](../../../main/application.h)*
 ## Performance Considerations
 - IMU sampling interval is governed by the RX task interval defined in board configuration.
 - Servo command rate is controlled by the XGO task interval; tuning affects responsiveness and power consumption.
 - Converting raw acceleration to m/s² and computing trigonometric functions introduces computational overhead; consider moving computations to a lower-priority task if needed.
 - UART throughput and checksum verification add latency; batching commands can reduce overhead.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 Common issues and mitigations:
@@ -300,11 +202,6 @@ Common issues and mitigations:
 - Jittery servo movement: increase the XGO task interval slightly to smooth out UART bursts; apply position smoothing in the control loop.
 - Calibration anomalies: confirm flash erase/write operations succeed; ensure zero positions are within valid ranges before enabling motors.
 - Triple-click gesture not recognized: adjust debouncing thresholds and timing windows; verify GPIO level transitions.
-
-**Section sources**
-- [imu.cc:83-117](file://main/boards/lulu-esp32s3/imu.cc#L83-L117)
-- [xgo.cc:108-125](file://main/boards/lulu-esp32s3/xgo.cc#L108-L125)
-- [xgo.cc:410-472](file://main/boards/lulu-esp32s3/xgo.cc#L410-L472)
 
 ## Conclusion
 The IMU integration provides robust pitch and roll estimation suitable for head movement detection. Combined with servo control and a rich actions library, it enables expressive attention behaviors and visual feedback. While yaw is not currently computed, future enhancements can incorporate gyroscope integration or magnetometer fusion for full 3D orientation tracking.
@@ -318,25 +215,33 @@ The IMU integration provides robust pitch and roll estimation suitable for head 
 - Implement complementary or Kalman filtering to fuse acceleration (gravity), angular rate, and magnetic heading.
 - Use a small buffer of recent samples to compute stable estimates and reduce noise.
 
-[No sources needed since this section provides general guidance]
 
 ### Filtering Algorithms for Noise Reduction
 - Low-pass filters: smooth acceleration and angular rate signals.
 - Median filters: reduce impulse noise in static conditions.
 - Moving average: stabilize estimates over short windows.
 
-[No sources needed since this section provides general guidance]
 
 ### Threshold Detection for Movement Events
 - Define magnitude thresholds for acceleration changes to detect head nodding or shaking.
 - Use hysteresis to avoid chatter around thresholds.
 - Combine with orientation thresholds (e.g., minimum tilt) for gaze-like behaviors.
 
-[No sources needed since this section provides general guidance]
 
 ### Integration with Audio-Triggered Behaviors
 - Use voice detection flags from the application layer to trigger attention behaviors.
 - Map audio events to action selection in the actions library.
 - Synchronize display emotions with audio triggers for coherent feedback.
 
-[No sources needed since this section provides general guidance]
+## References
+- [UNRESOLVED: main/boards/lulu-esp32s3/imu.cc — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/imu.h — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/config.h — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/xgo.h — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.cc — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.h — review]
+- [display.h](../../../main/display/display.h)
+- [UNRESOLVED: main/boards/lulu-esp32s3/emote.json — review]
+- [main.cc](../../../main/main.cc)
+- [application.h](../../../main/application.h)

@@ -1,22 +1,6 @@
 # Asset Management Tools
 
-<cite>
-**Referenced Files in This Document**
-- [README.md](file://scripts/spiffs_assets/README.md)
-- [build.py](file://scripts/spiffs_assets/build.py)
-- [build_all.py](file://scripts/spiffs_assets/build_all.py)
-- [pack_model.py](file://scripts/spiffs_assets/pack_model.py)
-- [spiffs_assets_gen.py](file://scripts/spiffs_assets/spiffs_assets_gen.py)
-- [assets.h](file://main/assets.h)
-- [assets.cc](file://main/assets.cc)
-- [build_default_assets.py](file://scripts/build_default_assets.py)
-- [gen_lang.py](file://scripts/gen_lang.py)
-- [README.md](file://partitions/v2/README.md)
-- [16m.csv](file://partitions/v2/16m.csv)
-- [emote.json](file://main/boards/lulu-esp32s3/emote.json)
-- [layout.json](file://main/boards/lulu-esp32s3/240_240/layout.json)
-- [config.json](file://main/boards/lulu-esp32s3/config.json)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -72,27 +56,7 @@ I --> K
 M --> N
 ```
 
-**Diagram sources**
-- [README.md:1-111](file://scripts/spiffs_assets/README.md#L1-L111)
-- [build.py:1-385](file://scripts/spiffs_assets/build.py#L1-L385)
-- [build_all.py:1-149](file://scripts/spiffs_assets/build_all.py#L1-L149)
-- [pack_model.py:1-124](file://scripts/spiffs_assets/pack_model.py#L1-L124)
-- [spiffs_assets_gen.py:1-648](file://scripts/spiffs_assets/spiffs_assets_gen.py#L1-L648)
-- [build_default_assets.py:1-935](file://scripts/build_default_assets.py#L1-L935)
-- [gen_lang.py:1-187](file://scripts/gen_lang.py#L1-L187)
-- [assets.h:1-90](file://main/assets.h#L1-L90)
-- [assets.cc:1-561](file://main/assets.cc#L1-L561)
-- [README.md:1-107](file://partitions/v2/README.md#L1-L107)
-- [16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
-
-**Section sources**
-- [README.md:1-111](file://scripts/spiffs_assets/README.md#L1-L111)
-- [build.py:1-385](file://scripts/spiffs_assets/build.py#L1-L385)
-- [spiffs_assets_gen.py:1-648](file://scripts/spiffs_assets/spiffs_assets_gen.py#L1-L648)
-- [assets.h:1-90](file://main/assets.h#L1-L90)
-- [assets.cc:1-561](file://main/assets.cc#L1-L561)
-- [README.md:1-107](file://partitions/v2/README.md#L1-L107)
-
+*Source: [UNRESOLVED: scripts/spiffs_assets/README.md — review], [build.py](../../../../tools/spiffs_assets/build.py), [build_all.py](../../../../tools/spiffs_assets/build_all.py), [pack_model.py](../../../../tools/spiffs_assets/pack_model.py), [spiffs_assets_gen.py](../../../../tools/spiffs_assets/spiffs_assets_gen.py), [build_default_assets.py](../../../../tools/build_default_assets.py), [gen_lang.py](../../../../tools/gen_lang.py), [assets.h](../../../../main/assets.h), [assets.cc](../../../../main/assets.cc), [UNRESOLVED: partitions/v2/README.md — review], [16m.csv](../../../../partitions/16m.csv)*
 ## Core Components
 - Asset builder scripts orchestrate resource ingestion, model packaging, and final SPIFFS binary generation.
 - The embedded runtime initializes the assets partition, validates integrity, and exposes assets via memory-mapped access.
@@ -102,12 +66,6 @@ Key responsibilities:
 - Build scripts: collect wakenet/multinet models, fonts, emoji sets, and board-specific assets; generate index.json and config.json; produce assets.bin.
 - Runtime: mmap the assets partition, verify checksum, populate asset registry, and serve assets to UI and audio subsystems.
 - Partitions: define assets partition placement and sizing for different flash capacities.
-
-**Section sources**
-- [build.py:325-385](file://scripts/spiffs_assets/build.py#L325-L385)
-- [spiffs_assets_gen.py:391-462](file://scripts/spiffs_assets/spiffs_assets_gen.py#L391-L462)
-- [assets.cc:130-196](file://main/assets.cc#L130-L196)
-- [README.md:24-107](file://partitions/v2/README.md#L24-L107)
 
 ## Architecture Overview
 The asset pipeline transforms raw resources into a memory-mapped SPIFFS image consumed by the embedded application.
@@ -130,12 +88,7 @@ App->>App : Verify checksum and build asset registry
 App-->>Dev : Serve assets (fonts, emojis, models)
 ```
 
-**Diagram sources**
-- [build.py:325-385](file://scripts/spiffs_assets/build.py#L325-L385)
-- [pack_model.py:41-124](file://scripts/spiffs_assets/pack_model.py#L41-L124)
-- [spiffs_assets_gen.py:534-589](file://scripts/spiffs_assets/spiffs_assets_gen.py#L534-L589)
-- [assets.cc:130-196](file://main/assets.cc#L130-L196)
-
+*Source: [build.py](../../../../tools/spiffs_assets/build.py), [pack_model.py](../../../../tools/spiffs_assets/pack_model.py), [spiffs_assets_gen.py](../../../../tools/spiffs_assets/spiffs_assets_gen.py), [assets.cc](../../../../main/assets.cc)*
 ## Detailed Component Analysis
 
 ### Asset Builder Pipeline
@@ -159,16 +112,7 @@ GenConfig --> PackSPIFFS["spiffs_assets_gen.py<br/>copy + pack + header"]
 PackSPIFFS --> End(["assets.bin ready"])
 ```
 
-**Diagram sources**
-- [build.py:48-381](file://scripts/spiffs_assets/build.py#L48-L381)
-- [pack_model.py:41-124](file://scripts/spiffs_assets/pack_model.py#L41-L124)
-- [spiffs_assets_gen.py:534-589](file://scripts/spiffs_assets/spiffs_assets_gen.py#L534-L589)
-
-**Section sources**
-- [build.py:48-381](file://scripts/spiffs_assets/build.py#L48-L381)
-- [pack_model.py:41-124](file://scripts/spiffs_assets/pack_model.py#L41-L124)
-- [spiffs_assets_gen.py:534-589](file://scripts/spiffs_assets/spiffs_assets_gen.py#L534-L589)
-
+*Source: [build.py](../../../../tools/spiffs_assets/build.py), [pack_model.py](../../../../tools/spiffs_assets/pack_model.py), [spiffs_assets_gen.py](../../../../tools/spiffs_assets/spiffs_assets_gen.py)*
 ### SPIFFS Asset Packing Algorithm
 The packing algorithm merges files into a single binary with a header, a fixed-size asset table, and concatenated data. It computes a checksum over the assembled payload and writes metadata for memory-mapped access.
 
@@ -186,12 +130,7 @@ Compute --> Header["Write header:<br/>files_count + checksum + length"]
 Header --> Output["Write assets.bin<br/>and generate mmap header"]
 ```
 
-**Diagram sources**
-- [spiffs_assets_gen.py:391-462](file://scripts/spiffs_assets/spiffs_assets_gen.py#L391-L462)
-
-**Section sources**
-- [spiffs_assets_gen.py:391-462](file://scripts/spiffs_assets/spiffs_assets_gen.py#L391-L462)
-
+*Source: [spiffs_assets_gen.py](../../../../tools/spiffs_assets/spiffs_assets_gen.py)*
 ### Memory-Mapped Access Pattern
 The embedded runtime maps the assets partition and validates integrity before exposing assets by name.
 
@@ -212,12 +151,7 @@ App->>Reg : Populate registry (name->(size, offset))
 App-->>Caller : GetAssetData(name) returns ptr,size
 ```
 
-**Diagram sources**
-- [assets.cc:130-196](file://main/assets.cc#L130-L196)
-
-**Section sources**
-- [assets.cc:130-196](file://main/assets.cc#L130-L196)
-
+*Source: [assets.cc](../../../../main/assets.cc)*
 ### Model Packaging System (Wakenet/Multinet)
 The model packaging system aggregates multiple model files into a single binary with structured metadata for indexing and loading.
 
@@ -230,24 +164,13 @@ PackMeta --> Concat["Concatenate all model data"]
 Concat --> WriteBin["Write srmodels.bin"]
 ```
 
-**Diagram sources**
-- [pack_model.py:41-124](file://scripts/spiffs_assets/pack_model.py#L41-L124)
-
-**Section sources**
-- [pack_model.py:41-124](file://scripts/spiffs_assets/pack_model.py#L41-L124)
-- [build_default_assets.py:58-203](file://scripts/build_default_assets.py#L58-L203)
-
+*Source: [pack_model.py](../../../../tools/spiffs_assets/pack_model.py)*
 ### Board-Specific Asset Processing
 Board configurations drive which assets are included and how they are presented (emojis, icons, layout).
 
 - Emoji definitions are read from emote.json and copied into assets with optional properties (loop, fps).
 - Layout definitions from layout.json are included for UI composition.
 - Icons and special assets are collected from the board’s resource directory.
-
-**Section sources**
-- [build.py:116-262](file://scripts/spiffs_assets/build.py#L116-L262)
-- [emote.json:1-30](file://main/boards/lulu-esp32s3/emote.json#L1-L30)
-- [layout.json:1-85](file://main/boards/lulu-esp32s3/240_240/layout.json#L1-L85)
 
 ### Language Resource Generation
 Language assets are merged with fallbacks and compiled into headers for fast access.
@@ -260,12 +183,7 @@ MergeStrings --> CollectSounds["Collect sound files (user + common)"]
 CollectSounds --> Generate["Generate lang_config.h<br/>with strings and sound views"]
 ```
 
-**Diagram sources**
-- [gen_lang.py:32-175](file://scripts/gen_lang.py#L32-L175)
-
-**Section sources**
-- [gen_lang.py:32-175](file://scripts/gen_lang.py#L32-L175)
-
+*Source: [gen_lang.py](../../../../tools/gen_lang.py)*
 ### OTA Asset Updates and Rollback
 The runtime supports downloading new assets over HTTP, erasing sectors as needed, writing new content, and reinitializing the partition.
 
@@ -285,12 +203,7 @@ MMap-->>App : Validated registry
 App-->>Caller : Assets ready
 ```
 
-**Diagram sources**
-- [assets.cc:426-560](file://main/assets.cc#L426-L560)
-
-**Section sources**
-- [assets.cc:426-560](file://main/assets.cc#L426-L560)
-
+*Source: [assets.cc](../../../../main/assets.cc)*
 ## Dependency Analysis
 The asset system integrates build-time scripts with runtime components and partition definitions.
 
@@ -306,31 +219,13 @@ PartV2["partitions/v2/README.md"] --> PartCSV["partitions/v2/16m.csv"]
 AssetsCC --> PartV2
 ```
 
-**Diagram sources**
-- [build.py:1-385](file://scripts/spiffs_assets/build.py#L1-L385)
-- [pack_model.py:1-124](file://scripts/spiffs_assets/pack_model.py#L1-L124)
-- [spiffs_assets_gen.py:1-648](file://scripts/spiffs_assets/spiffs_assets_gen.py#L1-L648)
-- [build_all.py:1-149](file://scripts/spiffs_assets/build_all.py#L1-L149)
-- [build_default_assets.py:1-935](file://scripts/build_default_assets.py#L1-L935)
-- [gen_lang.py:1-187](file://scripts/gen_lang.py#L1-L187)
-- [assets.h:1-90](file://main/assets.h#L1-L90)
-- [assets.cc:1-561](file://main/assets.cc#L1-L561)
-- [README.md:1-107](file://partitions/v2/README.md#L1-L107)
-- [16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
-
-**Section sources**
-- [build.py:1-385](file://scripts/spiffs_assets/build.py#L1-L385)
-- [spiffs_assets_gen.py:1-648](file://scripts/spiffs_assets/spiffs_assets_gen.py#L1-L648)
-- [assets.cc:1-561](file://main/assets.cc#L1-L561)
-- [README.md:1-107](file://partitions/v2/README.md#L1-L107)
-
+*Source: [build.py](../../../../tools/spiffs_assets/build.py), [pack_model.py](../../../../tools/spiffs_assets/pack_model.py), [spiffs_assets_gen.py](../../../../tools/spiffs_assets/spiffs_assets_gen.py), [build_all.py](../../../../tools/spiffs_assets/build_all.py), [build_default_assets.py](../../../../tools/build_default_assets.py), [gen_lang.py](../../../../tools/gen_lang.py), [assets.h](../../../../main/assets.h), [assets.cc](../../../../main/assets.cc), [UNRESOLVED: partitions/v2/README.md — review], [16m.csv](../../../../partitions/16m.csv)*
 ## Performance Considerations
 - SPIFFS packing: The packing algorithm writes a fixed-width asset table followed by concatenated data, enabling O(1) random access by name after initial parsing.
 - Memory mapping: The runtime validates the entire payload with a checksum and constructs a name-to-offset map, minimizing repeated IO.
 - Image optimization: The SPIFFS generator supports splitting images and converting to compressed formats (e.g., QOI/SIMG) to reduce storage footprint.
 - OTA streaming: Downloads are streamed with sector-wise erase/write to minimize RAM usage and improve resilience.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 Common issues and resolutions:
@@ -338,10 +233,6 @@ Common issues and resolutions:
 - Asset checksum mismatch: The runtime recalculates the checksum and compares against stored value; mismatches indicate corruption or partial writes.
 - Missing assets: Ensure index.json references are correct and assets are present in the built assets directory before packaging.
 - OTA failures: Verify network connectivity, partition availability, and sufficient free sectors prior to writing.
-
-**Section sources**
-- [spiffs_assets_gen.py:597-601](file://scripts/spiffs_assets/spiffs_assets_gen.py#L597-L601)
-- [assets.cc:169-172](file://main/assets.cc#L169-L172)
 
 ## Conclusion
 The asset management system provides a robust pipeline for building, validating, and deploying embedded assets. It leverages SPIFFS packaging, memory-mapped access, and OTA updates to deliver flexible, scalable asset delivery for speech recognition models and UI resources.
@@ -355,21 +246,37 @@ The asset management system provides a robust pipeline for building, validating,
 - Adding a new asset type
   - Extend the builder to include new directories or files in the assets directory and update index.json accordingly.
   - Ensure the runtime can locate and parse the new asset type (e.g., register handlers for new keys in index.json).
-  - Reference: [build.py:264-291](file://scripts/spiffs_assets/build.py#L264-L291), [assets.cc:214-356](file://main/assets.cc#L214-L356)
+  - Reference: [build.py](../../../../tools/spiffs_assets/build.py), [assets.cc](../../../../main/assets.cc)
 
 - Configuring asset priorities
   - Adjust the order of processing in the builder to influence inclusion and naming precedence.
-  - Reference: [build.py:351-363](file://scripts/spiffs_assets/build.py#L351-L363)
+  - Reference: [build.py](../../../../tools/spiffs_assets/build.py)
 
 - Optimizing storage utilization
   - Enable image compression and splitting where supported by the SPIFFS generator.
-  - Reference: [spiffs_assets_gen.py:565-577](file://scripts/spiffs_assets/spiffs_assets_gen.py#L565-L577)
+  - Reference: [spiffs_assets_gen.py](../../../../tools/spiffs_assets/spiffs_assets_gen.py)
 
 - Asset versioning and OTA updates
   - Use index.json versioning and runtime checks to manage compatibility.
   - Download and apply assets via HTTP with sector-wise erase and write.
-  - Reference: [assets.cc:426-560](file://main/assets.cc#L426-L560), [assets.cc:228-234](file://main/assets.cc#L228-L234)
+  - Reference: [assets.cc](../../../../main/assets.cc), [assets.cc](../../../../main/assets.cc)
 
 - Partition sizing for assets
   - Choose appropriate partition tables for target flash sizes and device families.
-  - Reference: [README.md:42-107](file://partitions/v2/README.md#L42-L107), [16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
+  - Reference: [UNRESOLVED: partitions/v2/README.md — review], [16m.csv](../../../../partitions/16m.csv)
+
+## References
+- [UNRESOLVED: scripts/spiffs_assets/README.md — review]
+- [build.py](../../../../tools/spiffs_assets/build.py)
+- [build_all.py](../../../../tools/spiffs_assets/build_all.py)
+- [pack_model.py](../../../../tools/spiffs_assets/pack_model.py)
+- [spiffs_assets_gen.py](../../../../tools/spiffs_assets/spiffs_assets_gen.py)
+- [assets.h](../../../../main/assets.h)
+- [assets.cc](../../../../main/assets.cc)
+- [build_default_assets.py](../../../../tools/build_default_assets.py)
+- [gen_lang.py](../../../../tools/gen_lang.py)
+- [UNRESOLVED: partitions/v2/README.md — review]
+- [16m.csv](../../../../partitions/16m.csv)
+- [UNRESOLVED: main/boards/lulu-esp32s3/emote.json — review]
+- [layout.json](../../../../main/boards/puppy/240_240/layout.json)
+- [config.json](../../../../main/boards/puppy/config.json)

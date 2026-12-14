@@ -1,22 +1,6 @@
 # Theme System and Styling
 
-<cite>
-**Referenced Files in This Document**
-- [lvgl_theme.h](file://main/display/lvgl_display/lvgl_theme.h)
-- [lvgl_theme.cc](file://main/display/lvgl_display/lvgl_theme.cc)
-- [lvgl_display.h](file://main/display/lvgl_display/lvgl_display.h)
-- [lvgl_display.cc](file://main/display/lvgl_display/lvgl_display.cc)
-- [emoji_collection.h](file://main/display/lvgl_display/emoji_collection.h)
-- [emoji_collection.cc](file://main/display/lvgl_display/emoji_collection.cc)
-- [lvgl_font.h](file://main/display/lvgl_display/lvgl_font.h)
-- [lvgl_font.cc](file://main/display/lvgl_display/lvgl_font.cc)
-- [lvgl_image.h](file://main/display/lvgl_display/lvgl_image.h)
-- [lvgl_image.cc](file://main/display/lvgl_display/lvgl_image.cc)
-- [lv_theme.c](file://managed_components/lvgl__lvgl/src/themes/lv_theme.c)
-- [lv_theme_default.c](file://managed_components/lvgl__lvgl/src/themes/default/lv_theme_default.c)
-- [lv_theme_mono.c](file://managed_components/lvgl__lvgl/src/themes/mono/lv_theme_mono.c)
-- [lv_theme_simple.c](file://managed_components/lvgl__lvgl/src/themes/simple/lv_theme_simple.c)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -72,22 +56,7 @@ THEME_BASE --> THEME_MONO
 THEME_BASE --> THEME_SIMPLE
 ```
 
-**Diagram sources**
-- [lvgl_theme.h:14-94](file://main/display/lvgl_display/lvgl_theme.h#L14-L94)
-- [lvgl_theme.cc:1-31](file://main/display/lvgl_display/lvgl_theme.cc#L1-L31)
-- [lv_theme.c](file://managed_components/lvgl__lvgl/src/themes/lv_theme.c)
-- [lv_theme_default.c](file://managed_components/lvgl__lvgl/src/themes/default/lv_theme_default.c)
-- [lv_theme_mono.c](file://managed_components/lvgl__lvgl/src/themes/mono/lv_theme_mono.c)
-- [lv_theme_simple.c](file://managed_components/lvgl__lvgl/src/themes/simple/lv_theme_simple.c)
-
-**Section sources**
-- [lvgl_theme.h:1-95](file://main/display/lvgl_display/lvgl_theme.h#L1-L95)
-- [lvgl_theme.cc:1-31](file://main/display/lvgl_display/lvgl_theme.cc#L1-L31)
-- [lv_theme.c](file://managed_components/lvgl__lvgl/src/themes/lv_theme.c)
-- [lv_theme_default.c](file://managed_components/lvgl__lvgl/src/themes/default/lv_theme_default.c)
-- [lv_theme_mono.c](file://managed_components/lvgl__lvgl/src/themes/mono/lv_theme_mono.c)
-- [lv_theme_simple.c:1-95](file://main/display/lvgl_display/lvgl_theme.h#L1-L95)
-
+*Source: [lvgl_theme.h](../../../main/display/lvgl_display/lvgl_theme.h), [lvgl_theme.cc](../../../main/display/lvgl_display/lvgl_theme.cc), [UNRESOLVED: managed_components/lvgl__lvgl/src/themes/lv_theme.c — review], [UNRESOLVED: managed_components/lvgl__lvgl/src/themes/default/lv_theme_default.c — review], [UNRESOLVED: managed_components/lvgl__lvgl/src/themes/mono/lv_theme_mono.c — review], [UNRESOLVED: managed_components/lvgl__lvgl/src/themes/simple/lv_theme_simple.c — review]*
 ## Core Components
 This section documents the embedded theme classes and their responsibilities, along with LVGL theme integration points.
 
@@ -104,13 +73,6 @@ Key embedded theme properties include:
 
 LVGL theme integration:
 - LVGL base theme hooks and built-in themes provide widget-level styling defaults. The embedded theme augments or overrides these defaults via the display integration layer.
-
-**Section sources**
-- [lvgl_theme.h:14-94](file://main/display/lvgl_display/lvgl_theme.h#L14-L94)
-- [lvgl_theme.cc:1-31](file://main/display/lvgl_display/lvgl_theme.cc#L1-L31)
-- [lvgl_display.h](file://main/display/lvgl_display/lvgl_display.h)
-- [lvgl_display.cc](file://main/display/lvgl_display/lvgl_display.cc)
-- [lv_theme.c](file://managed_components/lvgl__lvgl/src/themes/lv_theme.c)
 
 ## Architecture Overview
 The embedded theme system composes theme properties into LVGL widget styles. The manager resolves the active theme by name, while the display layer applies fonts, colors, and assets to LVGL objects.
@@ -164,18 +126,7 @@ LvglTheme --> EmojiCollection : "uses"
 LvglDisplay --> LvglTheme : "applies"
 ```
 
-**Diagram sources**
-- [lvgl_theme.h:14-94](file://main/display/lvgl_display/lvgl_theme.h#L14-L94)
-- [lvgl_theme.cc:1-31](file://main/display/lvgl_display/lvgl_theme.cc#L1-L31)
-- [lvgl_font.h](file://main/display/lvgl_display/lvgl_font.h)
-- [lvgl_font.cc](file://main/display/lvgl_display/lvgl_font.cc)
-- [lvgl_image.h](file://main/display/lvgl_display/lvgl_image.h)
-- [lvgl_image.cc](file://main/display/lvgl_display/lvgl_image.cc)
-- [emoji_collection.h](file://main/display/lvgl_display/emoji_collection.h)
-- [emoji_collection.cc](file://main/display/lvgl_display/emoji_collection.cc)
-- [lvgl_display.h](file://main/display/lvgl_display/lvgl_display.h)
-- [lvgl_display.cc](file://main/display/lvgl_display/lvgl_display.cc)
-
+*Source: [lvgl_theme.h](../../../main/display/lvgl_display/lvgl_theme.h), [lvgl_theme.cc](../../../main/display/lvgl_display/lvgl_theme.cc), [lvgl_font.h](../../../main/display/lvgl_display/lvgl_font.h), [lvgl_font.cc](../../../main/display/lvgl_display/lvgl_font.cc), [lvgl_image.h](../../../main/display/lvgl_display/lvgl_image.h), [lvgl_image.cc](../../../main/display/lvgl_display/lvgl_image.cc), [emoji_collection.h](../../../main/display/lvgl_display/emoji_collection.h), [emoji_collection.cc](../../../main/display/lvgl_display/emoji_collection.cc), [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h), [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc)*
 ## Detailed Component Analysis
 
 ### Embedded Theme Classes
@@ -186,10 +137,6 @@ Implementation highlights:
 - Property getters/setters enable decoupled access to theme values.
 - Color parsing supports standard hex notation for theme authoring.
 - Manager ensures single-instance access and safe registration/lookup.
-
-**Section sources**
-- [lvgl_theme.h:14-94](file://main/display/lvgl_display/lvgl_theme.h#L14-L94)
-- [lvgl_theme.cc:1-31](file://main/display/lvgl_display/lvgl_theme.cc#L1-L31)
 
 ### LVGL Theme Integration
 LVGL provides built-in theme modules that define widget-level styles. The embedded theme augments these defaults by applying theme properties during widget rendering.
@@ -218,19 +165,7 @@ Display->>LVGL : set styles (colors, fonts, images)
 LVGL-->>App : rendered widgets with theme
 ```
 
-**Diagram sources**
-- [lvgl_theme.h:14-94](file://main/display/lvgl_display/lvgl_theme.h#L14-L94)
-- [lvgl_theme.cc:1-31](file://main/display/lvgl_display/lvgl_theme.cc#L1-L31)
-- [lvgl_display.h](file://main/display/lvgl_display/lvgl_display.h)
-- [lvgl_display.cc](file://main/display/lvgl_display/lvgl_display.cc)
-- [lv_theme.c](file://managed_components/lvgl__lvgl/src/themes/lv_theme.c)
-
-**Section sources**
-- [lv_theme.c](file://managed_components/lvgl__lvgl/src/themes/lv_theme.c)
-- [lv_theme_default.c](file://managed_components/lvgl__lvgl/src/themes/default/lv_theme_default.c)
-- [lv_theme_mono.c](file://managed_components/lvgl__lvgl/src/themes/mono/lv_theme_mono.c)
-- [lv_theme_simple.c](file://managed_components/lvgl__lvgl/src/themes/simple/lv_theme_simple.c)
-
+*Source: [lvgl_theme.h](../../../main/display/lvgl_display/lvgl_theme.h), [lvgl_theme.cc](../../../main/display/lvgl_display/lvgl_theme.cc), [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h), [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc), [UNRESOLVED: managed_components/lvgl__lvgl/src/themes/lv_theme.c — review]*
 ### Typography and Assets
 Typography and assets are encapsulated in dedicated classes:
 - LvglFont: loads and manages font metrics and sizes.
@@ -238,14 +173,6 @@ Typography and assets are encapsulated in dedicated classes:
 - EmojiCollection: provides access to emoji assets used by themed UI.
 
 These abstractions allow themes to remain portable across different hardware configurations and asset pipelines.
-
-**Section sources**
-- [lvgl_font.h](file://main/display/lvgl_display/lvgl_font.h)
-- [lvgl_font.cc](file://main/display/lvgl_display/lvgl_font.cc)
-- [lvgl_image.h](file://main/display/lvgl_display/lvgl_image.h)
-- [lvgl_image.cc](file://main/display/lvgl_display/lvgl_image.cc)
-- [emoji_collection.h](file://main/display/lvgl_display/emoji_collection.h)
-- [emoji_collection.cc](file://main/display/lvgl_display/emoji_collection.cc)
 
 ### Runtime Theme Switching
 Runtime switching is supported by:
@@ -266,14 +193,7 @@ Fallback --> Render
 Render --> End(["Theme applied"])
 ```
 
-**Diagram sources**
-- [lvgl_theme.h:14-94](file://main/display/lvgl_display/lvgl_theme.h#L14-L94)
-- [lvgl_theme.cc:1-31](file://main/display/lvgl_display/lvgl_theme.cc#L1-L31)
-
-**Section sources**
-- [lvgl_theme.h:14-94](file://main/display/lvgl_display/lvgl_theme.h#L14-L94)
-- [lvgl_theme.cc:1-31](file://main/display/lvgl_display/lvgl_theme.cc#L1-L31)
-
+*Source: [lvgl_theme.h](../../../main/display/lvgl_display/lvgl_theme.h), [lvgl_theme.cc](../../../main/display/lvgl_display/lvgl_theme.cc)*
 ## Dependency Analysis
 The embedded theme system depends on LVGL’s theme hooks and built-in themes. The display layer bridges theme properties to LVGL widget rendering.
 
@@ -288,30 +208,13 @@ LV_THEME_C --> LV_THEME_MONO["lv_theme_mono.c"]
 LV_THEME_C --> LV_THEME_SIMPLE["lv_theme_simple.c"]
 ```
 
-**Diagram sources**
-- [lvgl_theme.h:1-95](file://main/display/lvgl_display/lvgl_theme.h#L1-L95)
-- [lvgl_theme.cc:1-31](file://main/display/lvgl_display/lvgl_theme.cc#L1-L31)
-- [lvgl_display.h](file://main/display/lvgl_display/lvgl_display.h)
-- [lvgl_display.cc](file://main/display/lvgl_display/lvgl_display.cc)
-- [lv_theme.c](file://managed_components/lvgl__lvgl/src/themes/lv_theme.c)
-- [lv_theme_default.c](file://managed_components/lvgl__lvgl/src/themes/default/lv_theme_default.c)
-- [lv_theme_mono.c](file://managed_components/lvgl__lvgl/src/themes/mono/lv_theme_mono.c)
-- [lv_theme_simple.c](file://managed_components/lvgl__lvgl/src/themes/simple/lv_theme_simple.c)
-
-**Section sources**
-- [lvgl_theme.h:1-95](file://main/display/lvgl_display/lvgl_theme.h#L1-L95)
-- [lvgl_theme.cc:1-31](file://main/display/lvgl_display/lvgl_theme.cc#L1-L31)
-- [lvgl_display.h](file://main/display/lvgl_display/lvgl_display.h)
-- [lvgl_display.cc](file://main/display/lvgl_display/lvgl_display.cc)
-- [lv_theme.c](file://managed_components/lvgl__lvgl/src/themes/lv_theme.c)
-
+*Source: [lvgl_theme.h](../../../main/display/lvgl_display/lvgl_theme.h), [lvgl_theme.cc](../../../main/display/lvgl_display/lvgl_theme.cc), [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h), [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc), [UNRESOLVED: managed_components/lvgl__lvgl/src/themes/lv_theme.c — review], [UNRESOLVED: managed_components/lvgl__lvgl/src/themes/default/lv_theme_default.c — review], [UNRESOLVED: managed_components/lvgl__lvgl/src/themes/mono/lv_theme_mono.c — review], [UNRESOLVED: managed_components/lvgl__lvgl/src/themes/simple/lv_theme_simple.c — review]*
 ## Performance Considerations
 - Memory usage: Fonts, images, and emoji collections should be loaded once and reused across widgets to minimize memory footprint. Consider asset compression and caching strategies appropriate for embedded targets.
 - Rendering efficiency: Prefer theme property reuse (e.g., shared fonts and colors) to reduce style recalculations. Batch widget updates when switching themes to avoid flicker and redundant redraws.
 - Theme switching cost: Keep theme switching lightweight by updating only changed properties and deferring expensive operations until necessary.
 - Responsive design: Use the spacing scale consistently to adapt layouts across different screen sizes and orientations. Maintain readable typography by scaling fonts proportionally.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 Common issues and resolutions:
@@ -320,9 +223,21 @@ Common issues and resolutions:
 - Missing assets: Confirm font, image, and emoji assets are loaded and accessible before applying them in the theme.
 - Widget style inconsistencies: Re-apply theme after switching to ensure all widgets reflect the new style.
 
-**Section sources**
-- [lvgl_theme.cc:1-31](file://main/display/lvgl_display/lvgl_theme.cc#L1-L31)
-- [lvgl_theme.h:14-94](file://main/display/lvgl_display/lvgl_theme.h#L14-L94)
-
 ## Conclusion
 The embedded theme system combines a flexible property-driven theme model with LVGL’s built-in theme infrastructure to deliver consistent, customizable styling across devices. By centralizing theme properties, managing assets through dedicated classes, and integrating with LVGL’s theme hooks, the system supports runtime theme switching and scalable customization. For web-based styling, adopt a similar property-first approach with CSS-in-JS or modular SCSS to mirror embedded theme semantics and maintain cross-interface consistency.
+
+## References
+- [lvgl_theme.h](../../../main/display/lvgl_display/lvgl_theme.h)
+- [lvgl_theme.cc](../../../main/display/lvgl_display/lvgl_theme.cc)
+- [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h)
+- [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc)
+- [emoji_collection.h](../../../main/display/lvgl_display/emoji_collection.h)
+- [emoji_collection.cc](../../../main/display/lvgl_display/emoji_collection.cc)
+- [lvgl_font.h](../../../main/display/lvgl_display/lvgl_font.h)
+- [lvgl_font.cc](../../../main/display/lvgl_display/lvgl_font.cc)
+- [lvgl_image.h](../../../main/display/lvgl_display/lvgl_image.h)
+- [lvgl_image.cc](../../../main/display/lvgl_display/lvgl_image.cc)
+- [UNRESOLVED: managed_components/lvgl__lvgl/src/themes/lv_theme.c — review]
+- [UNRESOLVED: managed_components/lvgl__lvgl/src/themes/default/lv_theme_default.c — review]
+- [UNRESOLVED: managed_components/lvgl__lvgl/src/themes/mono/lv_theme_mono.c — review]
+- [UNRESOLVED: managed_components/lvgl__lvgl/src/themes/simple/lv_theme_simple.c — review]

@@ -1,20 +1,6 @@
 # Testing Framework
 
-<cite>
-**Referenced Files in This Document**
-- [main.c](file://test_firmware/main/main.c)
-- [test_hw.c](file://test_firmware/main/test_hw.c)
-- [lcd_ui.c](file://test_firmware/main/lcd_ui.c)
-- [test_defs.h](file://test_firmware/main/test_defs.h)
-- [config.h](file://test_firmware/main/config.h)
-- [CMakeLists.txt](file://test_firmware/CMakeLists.txt)
-- [sdkconfig.defaults](file://test_firmware/sdkconfig.defaults)
-- [gen_test_bin.py](file://test_firmware/scripts/gen_test_bin.py)
-- [README.md](file://README.md)
-- [RIG-Puppy-TestList.md](file://docs/RIG-Puppy-TestList.md)
-- [main.cc](file://main/main.cc)
-- [application.cc](file://main/application.cc)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -62,21 +48,7 @@ G --> A
 H --> F
 ```
 
-**Diagram sources**
-- [main.c:166-210](file://test_firmware/main/main.c#L166-L210)
-- [test_hw.c:1-1119](file://test_firmware/main/test_hw.c#L1-L1119)
-- [lcd_ui.c:48-107](file://test_firmware/main/lcd_ui.c#L48-L107)
-- [test_defs.h:9-56](file://test_firmware/main/test_defs.h#L9-L56)
-- [config.h:1-66](file://test_firmware/main/config.h#L1-L66)
-- [CMakeLists.txt:1-8](file://test_firmware/CMakeLists.txt#L1-L8)
-- [sdkconfig.defaults:1-26](file://test_firmware/sdkconfig.defaults#L1-L26)
-- [gen_test_bin.py:1-161](file://test_firmware/scripts/gen_test_bin.py#L1-L161)
-
-**Section sources**
-- [main.c:166-210](file://test_firmware/main/main.c#L166-L210)
-- [CMakeLists.txt:1-8](file://test_firmware/CMakeLists.txt#L1-L8)
-- [sdkconfig.defaults:1-26](file://test_firmware/sdkconfig.defaults#L1-L26)
-
+*Source: [UNRESOLVED: test_firmware/main/main.c — review], [UNRESOLVED: test_firmware/main/test_hw.c — review], [UNRESOLVED: test_firmware/main/lcd_ui.c — review], [UNRESOLVED: test_firmware/main/test_defs.h — review], [UNRESOLVED: test_firmware/main/config.h — review], [UNRESOLVED: test_firmware/CMakeLists.txt — review], [UNRESOLVED: test_firmware/sdkconfig.defaults — review], [UNRESOLVED: test_firmware/scripts/gen_test_bin.py — review]*
 ## Core Components
 - Test runner and menu
   - Initializes NVS, network, and LCD
@@ -92,14 +64,6 @@ H --> F
 - Build and packaging
   - ESP-IDF project targeting ESP32-S3
   - Packaging script generates manifest and flash scripts for distribution
-
-**Section sources**
-- [main.c:24-113](file://test_firmware/main/main.c#L24-L113)
-- [test_hw.c:36-1119](file://test_firmware/main/test_hw.c#L36-L1119)
-- [lcd_ui.c:48-340](file://test_firmware/main/lcd_ui.c#L48-L340)
-- [test_defs.h:9-56](file://test_firmware/main/test_defs.h#L9-L56)
-- [config.h:1-66](file://test_firmware/main/config.h#L1-L66)
-- [gen_test_bin.py:24-161](file://test_firmware/scripts/gen_test_bin.py#L24-L161)
 
 ## Architecture Overview
 The test firmware is a standalone FreeRTOS application that:
@@ -133,11 +97,7 @@ R-->>S : "print report"
 end
 ```
 
-**Diagram sources**
-- [main.c:166-210](file://test_firmware/main/main.c#L166-L210)
-- [test_hw.c:57-86](file://test_firmware/main/test_hw.c#L57-L86)
-- [lcd_ui.c:246-319](file://test_firmware/main/lcd_ui.c#L246-L319)
-
+*Source: [UNRESOLVED: test_firmware/main/main.c — review], [UNRESOLVED: test_firmware/main/test_hw.c — review], [UNRESOLVED: test_firmware/main/lcd_ui.c — review]*
 ## Detailed Component Analysis
 
 ### Test Runner and Menu
@@ -161,15 +121,7 @@ Loop --> |Print report| Report["print_report()"]
 Report --> Loop
 ```
 
-**Diagram sources**
-- [main.c:166-210](file://test_firmware/main/main.c#L166-L210)
-- [main.c:57-86](file://test_firmware/main/main.c#L57-L86)
-- [main.c:91-113](file://test_firmware/main/main.c#L91-L113)
-
-**Section sources**
-- [main.c:166-210](file://test_firmware/main/main.c#L166-L210)
-- [main.c:24-52](file://test_firmware/main/main.c#L24-L52)
-
+*Source: [UNRESOLVED: test_firmware/main/main.c — review], [UNRESOLVED: test_firmware/main/main.c — review], [UNRESOLVED: test_firmware/main/main.c — review]*
 ### LCD UI Driver
 - SPI bus initialization and GC9A01 panel setup
 - Double-buffered drawing for DMA-safe transfers
@@ -199,15 +151,7 @@ class GC9A01_Panel {
 LCD_UI --> GC9A01_Panel : "uses"
 ```
 
-**Diagram sources**
-- [lcd_ui.c:48-107](file://test_firmware/main/lcd_ui.c#L48-L107)
-- [lcd_ui.c:246-340](file://test_firmware/main/lcd_ui.c#L246-L340)
-
-**Section sources**
-- [lcd_ui.c:48-107](file://test_firmware/main/lcd_ui.c#L48-L107)
-- [lcd_ui.c:112-180](file://test_firmware/main/lcd_ui.c#L112-L180)
-- [lcd_ui.c:246-340](file://test_firmware/main/lcd_ui.c#L246-L340)
-
+*Source: [UNRESOLVED: test_firmware/main/lcd_ui.c — review], [UNRESOLVED: test_firmware/main/lcd_ui.c — review]*
 ### Test Suite: Audio Processing
 - Microphone + VAD test
   - Initializes I2S RX/TX channels
@@ -237,15 +181,7 @@ T->>RX : "cleanup"
 T->>TX : "cleanup"
 ```
 
-**Diagram sources**
-- [test_hw.c:344-580](file://test_firmware/main/test_hw.c#L344-L580)
-- [test_hw.c:129-208](file://test_firmware/main/test_hw.c#L129-L208)
-- [test_hw.c:268-292](file://test_firmware/main/test_hw.c#L268-L292)
-
-**Section sources**
-- [test_hw.c:344-580](file://test_firmware/main/test_hw.c#L344-L580)
-- [test_hw.c:585-669](file://test_firmware/main/test_hw.c#L585-L669)
-
+*Source: [UNRESOLVED: test_firmware/main/test_hw.c — review], [UNRESOLVED: test_firmware/main/test_hw.c — review], [UNRESOLVED: test_firmware/main/test_hw.c — review]*
 ### Test Suite: Display Functionality
 - LCD test fills the screen with red, green, blue, and white colors in sequence
 - Camera test initializes OV2640, captures a frame, displays it on the LCD, converts to JPEG, and streams base64 image data via serial
@@ -261,14 +197,7 @@ T->>L : "fill WHITE"
 T-->>T : "set detail + PASS"
 ```
 
-**Diagram sources**
-- [test_hw.c:97-118](file://test_firmware/main/test_hw.c#L97-L118)
-- [lcd_ui.c:112-126](file://test_firmware/main/lcd_ui.c#L112-L126)
-
-**Section sources**
-- [test_hw.c:97-118](file://test_firmware/main/test_hw.c#L97-L118)
-- [test_hw.c:713-817](file://test_firmware/main/test_hw.c#L713-L817)
-
+*Source: [UNRESOLVED: test_firmware/main/test_hw.c — review], [UNRESOLVED: test_firmware/main/lcd_ui.c — review]*
 ### Test Suite: Sensor Integration
 - IMU test probes I2C address, reads WHO_AM_I, and verifies accelerometer data
 
@@ -285,12 +214,7 @@ Verify --> |Yes| Pass["set PASS + detail"]
 Verify --> |No| Fail
 ```
 
-**Diagram sources**
-- [test_hw.c:822-882](file://test_firmware/main/test_hw.c#L822-L882)
-
-**Section sources**
-- [test_hw.c:822-882](file://test_firmware/main/test_hw.c#L822-L882)
-
+*Source: [UNRESOLVED: test_firmware/main/test_hw.c — review]*
 ### Test Suite: Communication Modules
 - Servo UART test configures XGO UART, enables servos, moves each servo ±range, and disables them
 - WiFi scan test initializes station mode, starts an active scan, and reports AP count
@@ -309,22 +233,11 @@ T->>U : "disable servos"
 T-->>T : "set detail + PASS"
 ```
 
-**Diagram sources**
-- [test_hw.c:928-1001](file://test_firmware/main/test_hw.c#L928-L1001)
-
-**Section sources**
-- [test_hw.c:928-1001](file://test_firmware/main/test_hw.c#L928-L1001)
-- [test_hw.c:1072-1118](file://test_firmware/main/test_hw.c#L1072-L1118)
-
+*Source: [UNRESOLVED: test_firmware/main/test_hw.c — review]*
 ### Test Suite: Other Hardware
 - Laser test toggles GPIO high/low for 500 ms each
 - Button test waits for GPIO0 press within 5 seconds
 - PSRAM test allocates 1MB from SPIRAM, writes a pattern, reads back, and validates
-
-**Section sources**
-- [test_hw.c:1006-1032](file://test_firmware/main/test_hw.c#L1006-L1032)
-- [test_hw.c:1037-1067](file://test_firmware/main/test_hw.c#L1037-L1067)
-- [test_hw.c:58-92](file://test_firmware/main/test_hw.c#L58-L92)
 
 ### Writing Custom Test Cases
 - Define a new function with signature matching the test function typedef
@@ -339,19 +252,10 @@ Example steps:
 - Update test_items and test_funcs arrays
 - Use lcd_ui_update_item for live feedback
 
-**Section sources**
-- [test_defs.h:38-52](file://test_firmware/main/test_defs.h#L38-L52)
-- [main.c:24-52](file://test_firmware/main/main.c#L24-L52)
-- [main.c:57-74](file://test_firmware/main/main.c#L57-L74)
-
 ### Interpreting Test Results
 - Each test sets one of the result codes: not run, running, pass, fail
 - The detail field carries a concise message for the report
 - The report aggregates PASS/FAIL/NOT RUN totals and prints a summary table
-
-**Section sources**
-- [test_defs.h:9-15](file://test_firmware/main/test_defs.h#L9-L15)
-- [main.c:91-113](file://test_firmware/main/main.c#L91-L113)
 
 ### Automated Test Sequences and CI/CD Integration
 - Build and packaging
@@ -361,11 +265,6 @@ Example steps:
   - Use the packaging script to produce a flashable bundle
   - Automate flashing via CLI or web tools using the generated manifest
   - Capture serial output to parse PASS/FAIL and generate machine-readable reports
-
-**Section sources**
-- [CMakeLists.txt:1-8](file://test_firmware/CMakeLists.txt#L1-L8)
-- [sdkconfig.defaults:1-26](file://test_firmware/sdkconfig.defaults#L1-L26)
-- [gen_test_bin.py:24-161](file://test_firmware/scripts/gen_test_bin.py#L24-L161)
 
 ## Dependency Analysis
 The test firmware depends on ESP-IDF drivers and the LCD UI module. The test runner depends on the test function table and LCD UI for updates.
@@ -383,20 +282,7 @@ Build["CMakeLists.txt"] --> Main
 SDK["sdkconfig.defaults"] --> Main
 ```
 
-**Diagram sources**
-- [main.c:166-210](file://test_firmware/main/main.c#L166-L210)
-- [test_hw.c:1-1119](file://test_firmware/main/test_hw.c#L1-L1119)
-- [lcd_ui.c:48-107](file://test_firmware/main/lcd_ui.c#L48-L107)
-- [test_defs.h:9-56](file://test_firmware/main/test_defs.h#L9-L56)
-- [config.h:1-66](file://test_firmware/main/config.h#L1-L66)
-- [CMakeLists.txt:1-8](file://test_firmware/CMakeLists.txt#L1-L8)
-- [sdkconfig.defaults:1-26](file://test_firmware/sdkconfig.defaults#L1-L26)
-
-**Section sources**
-- [main.c:166-210](file://test_firmware/main/main.c#L166-L210)
-- [test_hw.c:1-1119](file://test_firmware/main/test_hw.c#L1-L1119)
-- [lcd_ui.c:48-107](file://test_firmware/main/lcd_ui.c#L48-L107)
-
+*Source: [UNRESOLVED: test_firmware/main/main.c — review], [UNRESOLVED: test_firmware/main/test_hw.c — review], [UNRESOLVED: test_firmware/main/lcd_ui.c — review], [UNRESOLVED: test_firmware/main/test_defs.h — review], [UNRESOLVED: test_firmware/main/config.h — review], [UNRESOLVED: test_firmware/CMakeLists.txt — review], [UNRESOLVED: test_firmware/sdkconfig.defaults — review]*
 ## Performance Considerations
 - Memory allocation
   - PSRAM allocation is validated for correctness; ensure similar patterns for memory-intensive tests
@@ -407,7 +293,6 @@ SDK["sdkconfig.defaults"] --> Main
 - WiFi scanning
   - Active scans consume more power; limit scan duration and frequency in production tests
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 - NVS initialization failures
@@ -420,13 +305,6 @@ SDK["sdkconfig.defaults"] --> Main
   - Frame buffer allocation and JPEG conversion failures require PSRAM availability and correct frame size
 - UART tests
   - Ensure correct baud rate and pin configuration; verify device enable signals
-
-**Section sources**
-- [main.c:168-175](file://test_firmware/main/main.c#L168-L175)
-- [lcd_ui.c:48-107](file://test_firmware/main/lcd_ui.c#L48-L107)
-- [test_hw.c:842-848](file://test_firmware/main/test_hw.c#L842-L848)
-- [test_hw.c:748-754](file://test_firmware/main/test_hw.c#L748-L754)
-- [test_hw.c:938-943](file://test_firmware/main/test_hw.c#L938-L943)
 
 ## Conclusion
 The hardware testing framework provides a robust, menu-driven, and LCD-assisted validation suite for RIG-Puppy modules. It supports audio processing, display, sensors, actuators, and communication interfaces. The modular design allows easy addition of new tests, and the packaging pipeline simplifies distribution and flashing. Integrating these tests into CI/CD enables automated quality assurance and regression detection.
@@ -448,25 +326,26 @@ The hardware testing framework provides a robust, menu-driven, and LCD-assisted 
 - Button
 - WiFi Scan
 
-**Section sources**
-- [main.c:24-52](file://test_firmware/main/main.c#L24-L52)
-- [test_hw.c:36-1119](file://test_firmware/main/test_hw.c#L36-L1119)
-
 ### Appendix B: Example Integration into CI/CD
 - Build the test firmware using ESP-IDF
 - Package the firmware using the provided script to generate manifest and flash scripts
 - Flash via CLI or web tools
 - Monitor serial output to parse PASS/FAIL and generate reports
 
-**Section sources**
-- [CMakeLists.txt:1-8](file://test_firmware/CMakeLists.txt#L1-L8)
-- [gen_test_bin.py:115-161](file://test_firmware/scripts/gen_test_bin.py#L115-L161)
-
 ### Appendix C: Relationship to Main Application
 - The main application demonstrates runtime behavior and state transitions; the test firmware focuses on hardware verification
 - Both share common drivers and configurations for audio, display, and sensors
 
-**Section sources**
-- [main.cc:14-29](file://main/main.cc#L14-L29)
-- [application.cc:62-178](file://main/application.cc#L62-L178)
-- [README.md:1-214](file://README.md#L1-L214)
+## References
+- [UNRESOLVED: test_firmware/main/main.c — review]
+- [UNRESOLVED: test_firmware/main/test_hw.c — review]
+- [UNRESOLVED: test_firmware/main/lcd_ui.c — review]
+- [UNRESOLVED: test_firmware/main/test_defs.h — review]
+- [UNRESOLVED: test_firmware/main/config.h — review]
+- [UNRESOLVED: test_firmware/CMakeLists.txt — review]
+- [UNRESOLVED: test_firmware/sdkconfig.defaults — review]
+- [UNRESOLVED: test_firmware/scripts/gen_test_bin.py — review]
+- [README.md](../../../README.md)
+- [UNRESOLVED: docs/RIG-Puppy-TestList.md — review]
+- [main.cc](../../../main/main.cc)
+- [application.cc](../../../main/application.cc)

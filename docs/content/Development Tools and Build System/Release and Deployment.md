@@ -1,19 +1,6 @@
 # Release and Deployment
 
-<cite>
-**Referenced Files in This Document**
-- [release.py](file://scripts/release.py)
-- [gen_bin_package.py](file://scripts/gen_bin_package.py)
-- [versions.py](file://scripts/versions.py)
-- [ota.h](file://main/ota.h)
-- [ota.cc](file://main/ota.cc)
-- [CMakeLists.txt](file://CMakeLists.txt)
-- [main/CMakeLists.txt](file://main/CMakeLists.txt)
-- [system_info.h](file://main/system_info.h)
-- [application.h](file://main/application.h)
-- [16m.csv](file://partitions/v2/16m.csv)
-- [lulu-esp32s3/config.json](file://main/boards/lulu-esp32s3/config.json)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -73,32 +60,7 @@ V2 --> P1
 V2 --> B1
 ```
 
-**Diagram sources**
-- [release.py:1-360](file://scripts/release.py#L1-L360)
-- [gen_bin_package.py:1-177](file://scripts/gen_bin_package.py#L1-L177)
-- [versions.py:1-250](file://scripts/versions.py#L1-L250)
-- [ota.h:1-59](file://main/ota.h#L1-L59)
-- [ota.cc:1-493](file://main/ota.cc#L1-L493)
-- [system_info.h:1-25](file://main/system_info.h#L1-L25)
-- [application.h:1-195](file://main/application.h#L1-L195)
-- [CMakeLists.txt:1-14](file://CMakeLists.txt#L1-L14)
-- [main/CMakeLists.txt:1-1121](file://main/CMakeLists.txt#L1-L1121)
-- [16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
-- [lulu-esp32s3/config.json:1-8](file://main/boards/lulu-esp32s3/config.json#L1-L8)
-
-**Section sources**
-- [release.py:1-360](file://scripts/release.py#L1-L360)
-- [gen_bin_package.py:1-177](file://scripts/gen_bin_package.py#L1-L177)
-- [versions.py:1-250](file://scripts/versions.py#L1-L250)
-- [ota.h:1-59](file://main/ota.h#L1-L59)
-- [ota.cc:1-493](file://main/ota.cc#L1-L493)
-- [system_info.h:1-25](file://main/system_info.h#L1-L25)
-- [application.h:1-195](file://main/application.h#L1-L195)
-- [CMakeLists.txt:1-14](file://CMakeLists.txt#L1-L14)
-- [main/CMakeLists.txt:1-1121](file://main/CMakeLists.txt#L1-L1121)
-- [16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
-- [lulu-esp32s3/config.json:1-8](file://main/boards/lulu-esp32s3/config.json#L1-L8)
-
+*Source: [UNRESOLVED: scripts/release.py — review], [gen_bin_package.py](../../../tools/gen_bin_package.py), [UNRESOLVED: scripts/versions.py — review], [ota.h](../../../main/ota.h), [ota.cc](../../../main/ota.cc), [system_info.h](../../../main/system_info.h), [application.h](../../../main/application.h), [CMakeLists.txt](../../../CMakeLists.txt), [CMakeLists.txt](../../../main/CMakeLists.txt), [16m.csv](../../../partitions/16m.csv), [config.json](../../../main/boards/puppy/config.json)*
 ## Core Components
 - Release packaging and board variant orchestration
 - Binary packaging and manifest generation
@@ -113,15 +75,6 @@ Key responsibilities:
 - scripts/versions.py: Reads merged binaries, extracts app metadata, uploads to OSS, and posts to a server.
 - partitions/v2/16m.csv: Defines dual-app OTA partitions for safe rollback.
 - CMakeLists.txt and main/CMakeLists.txt: Provide project version and board selection logic.
-
-**Section sources**
-- [release.py:219-297](file://scripts/release.py#L219-L297)
-- [gen_bin_package.py:51-116](file://scripts/gen_bin_package.py#L51-L116)
-- [ota.cc:77-244](file://main/ota.cc#L77-L244)
-- [versions.py:98-159](file://scripts/versions.py#L98-L159)
-- [16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
-- [CMakeLists.txt:12-12](file://CMakeLists.txt#L12-L12)
-- [main/CMakeLists.txt:88-726](file://main/CMakeLists.txt#L88-L726)
 
 ## Architecture Overview
 The release pipeline integrates local build automation with remote distribution and device-side OTA.
@@ -152,14 +105,7 @@ FW->>FW : Activate (optional) and Upgrade
 FW->>FW : MarkValid to confirm rollback safety
 ```
 
-**Diagram sources**
-- [release.py:219-297](file://scripts/release.py#L219-L297)
-- [gen_bin_package.py:140-176](file://scripts/gen_bin_package.py#L140-L176)
-- [versions.py:223-246](file://scripts/versions.py#L223-L246)
-- [ota.cc:77-244](file://main/ota.cc#L77-L244)
-- [ota.cc:267-387](file://main/ota.cc#L267-L387)
-- [ota.cc:247-265](file://main/ota.cc#L247-L265)
-
+*Source: [UNRESOLVED: scripts/release.py — review], [gen_bin_package.py](../../../tools/gen_bin_package.py), [UNRESOLVED: scripts/versions.py — review], [ota.cc](../../../main/ota.cc), [ota.cc](../../../main/ota.cc), [ota.cc](../../../main/ota.cc)*
 ## Detailed Component Analysis
 
 ### Firmware Packaging and Version Control
@@ -181,18 +127,7 @@ ZipArt --> NextBoard["Next board"]
 NextBoard --> |Done| End(["End"])
 ```
 
-**Diagram sources**
-- [release.py:32-38](file://scripts/release.py#L32-L38)
-- [release.py:73-138](file://scripts/release.py#L73-L138)
-- [release.py:219-297](file://scripts/release.py#L219-L297)
-- [CMakeLists.txt:12-12](file://CMakeLists.txt#L12-L12)
-
-**Section sources**
-- [release.py:32-38](file://scripts/release.py#L32-L38)
-- [release.py:73-138](file://scripts/release.py#L73-L138)
-- [release.py:219-297](file://scripts/release.py#L219-L297)
-- [CMakeLists.txt:12-12](file://CMakeLists.txt#L12-L12)
-
+*Source: [UNRESOLVED: scripts/release.py — review], [UNRESOLVED: scripts/release.py — review], [UNRESOLVED: scripts/release.py — review], [CMakeLists.txt](../../../CMakeLists.txt)*
 ### Binary Packaging and Manifest Generation
 - The packaging script copies partition images and generates three manifests:
   - Full flash: bootloader + partition table + app + assets
@@ -209,14 +144,7 @@ D --> E["Generate manifest_assets.json (assets-only)"]
 E --> F["Print summary and output path"]
 ```
 
-**Diagram sources**
-- [gen_bin_package.py:51-116](file://scripts/gen_bin_package.py#L51-L116)
-- [gen_bin_package.py:140-176](file://scripts/gen_bin_package.py#L140-L176)
-
-**Section sources**
-- [gen_bin_package.py:51-116](file://scripts/gen_bin_package.py#L51-L116)
-- [gen_bin_package.py:140-176](file://scripts/gen_bin_package.py#L140-L176)
-
+*Source: [gen_bin_package.py](../../../tools/gen_bin_package.py), [gen_bin_package.py](../../../tools/gen_bin_package.py)*
 ### OTA Update Mechanism
 - Version checking: The device queries a server endpoint for firmware metadata, parses JSON, and decides whether to upgrade.
 - Activation: Optional activation flow supports device attestation using HMAC when serial number is present.
@@ -248,18 +176,7 @@ OTA-->>App : No action
 end
 ```
 
-**Diagram sources**
-- [ota.cc:77-244](file://main/ota.cc#L77-L244)
-- [ota.cc:267-387](file://main/ota.cc#L267-L387)
-- [ota.cc:458-492](file://main/ota.cc#L458-L492)
-
-**Section sources**
-- [ota.h:10-56](file://main/ota.h#L10-L56)
-- [ota.cc:77-244](file://main/ota.cc#L77-L244)
-- [ota.cc:267-387](file://main/ota.cc#L267-L387)
-- [ota.cc:458-492](file://main/ota.cc#L458-L492)
-- [application.h:108-108](file://main/application.h#L108-L108)
-
+*Source: [ota.cc](../../../main/ota.cc), [ota.cc](../../../main/ota.cc), [ota.cc](../../../main/ota.cc)*
 ### Artifact Management and Distribution
 - Artifact extraction: scripts/versions.py reads merged binaries, extracts app metadata, and generates info.json.
 - Upload: Artifacts are uploaded to OSS with a firmware URL embedded in info.json.
@@ -275,16 +192,7 @@ Upload --> Post["POST info.json to Versions Server"]
 Post --> Done["Ready for OTA clients"]
 ```
 
-**Diagram sources**
-- [versions.py:223-246](file://scripts/versions.py#L223-L246)
-- [versions.py:98-159](file://scripts/versions.py#L98-L159)
-
-**Section sources**
-- [versions.py:98-159](file://scripts/versions.py#L98-L159)
-- [versions.py:168-178](file://scripts/versions.py#L168-L178)
-- [versions.py:179-222](file://scripts/versions.py#L179-L222)
-- [versions.py:223-246](file://scripts/versions.py#L223-L246)
-
+*Source: [UNRESOLVED: scripts/versions.py — review], [UNRESOLVED: scripts/versions.py — review]*
 ### Partition Layout and Rollback Safety
 - Dual-app partitions enable rollback: the device boots from one OTA slot and installs to the other, marking the new image as bootable upon success.
 - The partition table defines two app slots and a shared assets partition.
@@ -302,13 +210,7 @@ O1 -.->|Boot From| Boot
 O2 -.->|Boot From| Boot
 ```
 
-**Diagram sources**
-- [16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
-
-**Section sources**
-- [16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
-- [ota.cc:247-265](file://main/ota.cc#L247-L265)
-
+*Source: [16m.csv](../../../partitions/16m.csv)*
 ### Version Control and Board Variants
 - Board selection and configuration are driven by CMake logic and board-specific config.json files.
 - scripts/release.py validates board types against CMake definitions and collects variants for packaging.
@@ -322,17 +224,7 @@ C --> E["Build with sdkconfig_append and auto-select rules"]
 E --> F["merge-bin and zip"]
 ```
 
-**Diagram sources**
-- [main/CMakeLists.txt:88-726](file://main/CMakeLists.txt#L88-L726)
-- [release.py:142-161](file://scripts/release.py#L142-L161)
-- [release.py:219-297](file://scripts/release.py#L219-L297)
-
-**Section sources**
-- [main/CMakeLists.txt:88-726](file://main/CMakeLists.txt#L88-L726)
-- [release.py:142-161](file://scripts/release.py#L142-L161)
-- [release.py:219-297](file://scripts/release.py#L219-L297)
-- [lulu-esp32s3/config.json:1-8](file://main/boards/lulu-esp32s3/config.json#L1-L8)
-
+*Source: [CMakeLists.txt](../../../main/CMakeLists.txt), [UNRESOLVED: scripts/release.py — review], [UNRESOLVED: scripts/release.py — review]*
 ## Dependency Analysis
 - scripts/release.py depends on ESP-IDF tooling and board config files to orchestrate builds and packaging.
 - scripts/gen_bin_package.py depends on build outputs and writes deterministic manifests for distribution.
@@ -350,31 +242,13 @@ APP["main/application.h"] --> OTA
 SYS["main/system_info.h"] --> OTA
 ```
 
-**Diagram sources**
-- [release.py:219-297](file://scripts/release.py#L219-L297)
-- [gen_bin_package.py:140-176](file://scripts/gen_bin_package.py#L140-L176)
-- [versions.py:168-178](file://scripts/versions.py#L168-L178)
-- [ota.cc:267-387](file://main/ota.cc#L267-L387)
-- [application.h:143-143](file://main/application.h#L143-L143)
-- [system_info.h:1-25](file://main/system_info.h#L1-L25)
-- [16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
-
-**Section sources**
-- [release.py:219-297](file://scripts/release.py#L219-L297)
-- [gen_bin_package.py:140-176](file://scripts/gen_bin_package.py#L140-L176)
-- [versions.py:168-178](file://scripts/versions.py#L168-L178)
-- [ota.cc:267-387](file://main/ota.cc#L267-L387)
-- [application.h:143-143](file://main/application.h#L143-L143)
-- [system_info.h:1-25](file://main/system_info.h#L1-L25)
-- [16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
-
+*Source: [UNRESOLVED: scripts/release.py — review], [gen_bin_package.py](../../../tools/gen_bin_package.py), [UNRESOLVED: scripts/versions.py — review], [ota.cc](../../../main/ota.cc), [application.h](../../../main/application.h), [system_info.h](../../../main/system_info.h), [16m.csv](../../../partitions/16m.csv)*
 ## Performance Considerations
 - OTA streaming: Firmware is downloaded in chunks and written sequentially to minimize memory footprint.
 - Progress reporting: Periodic progress and throughput logging aid monitoring during upgrades.
 - Partition alignment: Using predefined offsets and page sizes ensures efficient flash writes.
 - Manifest-based updates: App-only and assets-only manifests reduce bandwidth and improve reliability for partial updates.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 Common issues and remedies:
@@ -383,13 +257,6 @@ Common issues and remedies:
 - OTA validation errors: Confirm firmware image integrity and that the OTA partition is correctly sized in the partition table.
 - Activation failures: Check activation challenge/response and HMAC availability on the device.
 - Distribution registration: Ensure OSS credentials and versions server token are configured; review server responses for upload errors.
-
-**Section sources**
-- [release.py:337-354](file://scripts/release.py#L337-L354)
-- [CMakeLists.txt:12-12](file://CMakeLists.txt#L12-L12)
-- [ota.cc:371-377](file://main/ota.cc#L371-L377)
-- [16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
-- [versions.py:187-221](file://scripts/versions.py#L187-L221)
 
 ## Conclusion
 The repository provides a robust, script-driven release pipeline with strong OTA capabilities:
@@ -418,4 +285,15 @@ Adopting staged rollouts, emergency update procedures, and continuous monitoring
   - Track OTA progress callbacks and device-reported metrics from system_info.
   - Aggregate server logs and device telemetry for anomaly detection.
 
-[No sources needed since this section provides general guidance]
+## References
+- [UNRESOLVED: scripts/release.py — review]
+- [gen_bin_package.py](../../../tools/gen_bin_package.py)
+- [UNRESOLVED: scripts/versions.py — review]
+- [ota.h](../../../main/ota.h)
+- [ota.cc](../../../main/ota.cc)
+- [CMakeLists.txt](../../../CMakeLists.txt)
+- [CMakeLists.txt](../../../main/CMakeLists.txt)
+- [system_info.h](../../../main/system_info.h)
+- [application.h](../../../main/application.h)
+- [16m.csv](../../../partitions/16m.csv)
+- [config.json](../../../main/boards/puppy/config.json)

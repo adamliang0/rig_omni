@@ -1,16 +1,6 @@
 # Device Management
 
-<cite>
-**Referenced Files in This Document**
-- [application.h](file://main/application.h)
-- [device_state_machine.h](file://main/device_state_machine.h)
-- [device_state.h](file://main/device_state.h)
-- [board.h](file://main/boards/common/board.h)
-- [blufi.h](file://main/boards/common/blufi.h)
-- [lulu-esp32s3.cc](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc)
-- [mqtt_protocol.h](file://main/protocols/mqtt_protocol.h)
-- [websocket_protocol.h](file://main/protocols/websocket_protocol.h)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -75,26 +65,7 @@ FE_DeviceList --> FE_Services
 FE_Services --> FE_Utils
 ```
 
-**Diagram sources**
-- [application.h:42-177](file://main/application.h#L42-L177)
-- [device_state_machine.h:17-81](file://main/device_state_machine.h#L17-L81)
-- [device_state.h:4-16](file://main/device_state.h#L4-L16)
-- [board.h:52-93](file://main/boards/common/board.h#L52-L93)
-- [blufi.h:16-147](file://main/boards/common/blufi.h#L16-L147)
-- [lulu-esp32s3.cc:37-778](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L37-L778)
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-
-**Section sources**
-- [application.h:42-177](file://main/application.h#L42-L177)
-- [device_state_machine.h:17-81](file://main/device_state_machine.h#L17-L81)
-- [device_state.h:4-16](file://main/device_state.h#L4-L16)
-- [board.h:52-93](file://main/boards/common/board.h#L52-L93)
-- [blufi.h:16-147](file://main/boards/common/blufi.h#L16-L147)
-- [lulu-esp32s3.cc:37-778](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L37-L778)
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-
+*Source: [application.h](../../../main/application.h), [device_state_machine.h](../../../main/device_state_machine.h), [device_state.h](../../../main/device_state.h), [board.h](../../../main/boards/common/board.h), [blufi.h](../../../main/boards/common/blufi.h), [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [mqtt_protocol.h](../../../main/protocols/mqtt_protocol.h), [websocket_protocol.h](../../../main/protocols/websocket_protocol.h)*
 ## Core Components
 - Application: Central runtime that initializes subsystems, manages the event loop, and controls protocol selection and state transitions.
 - DeviceStateMachine: Enforces valid state transitions and notifies observers of state changes.
@@ -107,14 +78,6 @@ Key responsibilities:
 - Agent selection: Chooses between MQTT or WebSocket based on device capability and user preference.
 - Real-time status updates: Device status JSON includes network, battery, and board-specific metrics.
 - Lifecycle management: Handles transitions from starting, Wi-Fi configuring, connecting, listening, speaking, upgrading, activating, audio testing, to fatal error.
-
-**Section sources**
-- [application.h:42-177](file://main/application.h#L42-L177)
-- [device_state_machine.h:17-81](file://main/device_state_machine.h#L17-L81)
-- [board.h:52-93](file://main/boards/common/board.h#L52-L93)
-- [blufi.h:16-147](file://main/boards/common/blufi.h#L16-L147)
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
 
 ## Architecture Overview
 The system integrates a state-driven embedded runtime with protocol-aware transports and a board abstraction layer. Provisioning occurs over Bluetooth LE (BluFi), after which the device connects to Wi-Fi and selects a transport protocol. The board exposes device status JSON for real-time monitoring.
@@ -138,13 +101,7 @@ Proto-->>App : "Transport ready"
 App-->>FE : "Device status JSON update"
 ```
 
-**Diagram sources**
-- [application.h:57-127](file://main/application.h#L57-L127)
-- [board.h:80-88](file://main/boards/common/board.h#L80-L88)
-- [blufi.h:36-42](file://main/boards/common/blufi.h#L36-L42)
-- [mqtt_protocol.h:31-35](file://main/protocols/mqtt_protocol.h#L31-L35)
-- [websocket_protocol.h:18-22](file://main/protocols/websocket_protocol.h#L18-L22)
-
+*Source: [application.h](../../../main/application.h), [board.h](../../../main/boards/common/board.h), [blufi.h](../../../main/boards/common/blufi.h), [mqtt_protocol.h](../../../main/protocols/mqtt_protocol.h), [websocket_protocol.h](../../../main/protocols/websocket_protocol.h)*
 ## Detailed Component Analysis
 
 ### Device Discovery and Registration (Wi-Fi Provisioning)
@@ -168,15 +125,7 @@ Apply --> Connect["Connect to Wi-Fi"]
 Connect --> Done(["Provisioning Complete"])
 ```
 
-**Diagram sources**
-- [blufi.h:36-42](file://main/boards/common/blufi.h#L36-L42)
-- [blufi.h:87-90](file://main/boards/common/blufi.h#L87-L90)
-- [lulu-esp32s3.cc:721-733](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L721-L733)
-
-**Section sources**
-- [blufi.h:16-147](file://main/boards/common/blufi.h#L16-L147)
-- [lulu-esp32s3.cc:721-733](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L721-L733)
-
+*Source: [blufi.h](../../../main/boards/common/blufi.h), [blufi.h](../../../main/boards/common/blufi.h), [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review]*
 ### Agent Selection and Transport Protocol
 - Agent selection page allows choosing between MQTT and WebSocket.
 - Application initializes the selected protocol after network connection.
@@ -209,15 +158,7 @@ Protocol <|-- MqttProtocol
 Protocol <|-- WebsocketProtocol
 ```
 
-**Diagram sources**
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-
-**Section sources**
-- [application.h:171-172](file://main/application.h#L171-L172)
-- [mqtt_protocol.h:31-35](file://main/protocols/mqtt_protocol.h#L31-L35)
-- [websocket_protocol.h:18-22](file://main/protocols/websocket_protocol.h#L18-L22)
-
+*Source: [mqtt_protocol.h](../../../main/protocols/mqtt_protocol.h), [websocket_protocol.h](../../../main/protocols/websocket_protocol.h)*
 ### Device Listing Interface and Status Updates
 - Device status JSON is generated by the board and includes network, battery, and board-specific metrics.
 - Real-time updates occur during state transitions and network events.
@@ -234,16 +175,7 @@ App-->>UI : "Push status updates"
 UI-->>UI : "Render device list and status"
 ```
 
-**Diagram sources**
-- [board.h:87-88](file://main/boards/common/board.h#L87-L88)
-- [lulu-esp32s3.cc:684-706](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L684-L706)
-- [application.h:83-84](file://main/application.h#L83-L84)
-
-**Section sources**
-- [board.h:87-88](file://main/boards/common/board.h#L87-L88)
-- [lulu-esp32s3.cc:684-706](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L684-L706)
-- [application.h:83-84](file://main/application.h#L83-L84)
-
+*Source: [board.h](../../../main/boards/common/board.h), [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [application.h](../../../main/application.h)*
 ### Device Lifecycle Management
 - States include unknown, starting, Wi-Fi configuring, idle, connecting, listening, speaking, upgrading, activating, audio testing, and fatal error.
 - StateMachine validates transitions and notifies listeners.
@@ -269,16 +201,7 @@ Idle --> FatalError : "critical failure"
 WifiConfiguring --> FatalError : "provisioning error"
 ```
 
-**Diagram sources**
-- [device_state.h:4-16](file://main/device_state.h#L4-L16)
-- [device_state_machine.h:36-41](file://main/device_state_machine.h#L36-L41)
-- [application.h:154-162](file://main/application.h#L154-L162)
-
-**Section sources**
-- [device_state.h:4-16](file://main/device_state.h#L4-L16)
-- [device_state_machine.h:17-81](file://main/device_state_machine.h#L17-L81)
-- [application.h:154-162](file://main/application.h#L154-L162)
-
+*Source: [device_state.h](../../../main/device_state.h), [device_state_machine.h](../../../main/device_state_machine.h), [application.h](../../../main/application.h)*
 ### Extending Device Support and Adding New Device Types
 - Implement a new board class inheriting from the board abstraction and register it via the board factory macro.
 - Provide overrides for hardware-specific capabilities (display, camera, audio codec, power save, etc.).
@@ -289,25 +212,15 @@ Implementation steps:
 - Register the board via the provided macro.
 - Ensure Wi-Fi provisioning and status JSON generation are aligned with the new hardware.
 
-**Section sources**
-- [board.h:52-93](file://main/boards/common/board.h#L52-L93)
-- [lulu-esp32s3.cc:775-778](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L775-L778)
-
 ### Implementing Custom Device Configuration Screens
 - Use the agent selection and device add wizards to collect configuration inputs.
 - Persist configuration via board APIs and trigger provisioning or transport initialization accordingly.
 - Surface real-time feedback using device status JSON and alerts.
 
-[No sources needed since this section provides general guidance]
 
 ### Integrating Embedded Communication Protocols
 - MQTT and WebSocket protocols encapsulate transport-specific logic, including hello messages and audio channel management.
 - Application initializes the chosen protocol after network connectivity.
-
-**Section sources**
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-- [application.h:171-172](file://main/application.h#L171-L172)
 
 ## Dependency Analysis
 The embedded system exhibits clear separation of concerns:
@@ -326,29 +239,13 @@ Proto --> Mqtt["MQTT"]
 Proto --> WS["WebSocket"]
 ```
 
-**Diagram sources**
-- [application.h:135-136](file://main/application.h#L135-L136)
-- [device_state_machine.h:67-68](file://main/device_state_machine.h#L67-L68)
-- [board.h:52-93](file://main/boards/common/board.h#L52-L93)
-- [blufi.h:16-147](file://main/boards/common/blufi.h#L16-L147)
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-
-**Section sources**
-- [application.h:135-136](file://main/application.h#L135-L136)
-- [device_state_machine.h:67-68](file://main/device_state_machine.h#L67-L68)
-- [board.h:52-93](file://main/boards/common/board.h#L52-L93)
-- [blufi.h:16-147](file://main/boards/common/blufi.h#L16-L147)
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-
+*Source: [application.h](../../../main/application.h), [device_state_machine.h](../../../main/device_state_machine.h), [board.h](../../../main/boards/common/board.h), [blufi.h](../../../main/boards/common/blufi.h), [mqtt_protocol.h](../../../main/protocols/mqtt_protocol.h), [websocket_protocol.h](../../../main/protocols/websocket_protocol.h)*
 ## Performance Considerations
 - Minimize blocking operations in the main event loop; schedule heavy tasks to background threads.
 - Use event-driven state transitions to avoid polling and reduce CPU usage.
 - Optimize protocol initialization and audio channel opening/closing to reduce latency.
 - Ensure Wi-Fi provisioning scans are efficient and avoid unnecessary re-scans.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 Common issues and resolutions:
@@ -363,12 +260,6 @@ Common issues and resolutions:
 - Fatal errors:
   - Review state machine transitions and error handling paths.
 
-**Section sources**
-- [blufi.h:57-63](file://main/boards/common/blufi.h#L57-L63)
-- [application.h:158-159](file://main/application.h#L158-L159)
-- [lulu-esp32s3.cc:684-706](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L684-L706)
-- [device_state_machine.h:75-80](file://main/device_state_machine.h#L75-L80)
-
 ## Conclusion
 The device management system combines a robust state machine, board abstraction, and protocol implementations to deliver a reliable device lifecycle. Provisioning via BluFi, transport selection, and real-time status updates form the backbone of the user experience. Extensibility is achieved through board implementations and protocol interfaces, enabling straightforward addition of new device types and custom configuration flows.
 
@@ -378,6 +269,12 @@ The device management system combines a robust state machine, board abstraction,
 - Device states and transitions are defined centrally for consistency across the system.
 - Board implementations centralize hardware-specific behavior and expose a unified status interface.
 
-**Section sources**
-- [device_state.h:4-16](file://main/device_state.h#L4-L16)
-- [board.h:87-88](file://main/boards/common/board.h#L87-L88)
+## References
+- [application.h](../../../main/application.h)
+- [device_state_machine.h](../../../main/device_state_machine.h)
+- [device_state.h](../../../main/device_state.h)
+- [board.h](../../../main/boards/common/board.h)
+- [blufi.h](../../../main/boards/common/blufi.h)
+- [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review]
+- [mqtt_protocol.h](../../../main/protocols/mqtt_protocol.h)
+- [websocket_protocol.h](../../../main/protocols/websocket_protocol.h)

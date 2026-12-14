@@ -1,15 +1,6 @@
 # Task Management and Threading
 
-<cite>
-**Referenced Files in This Document**
-- [audio_service.h](file://main/audio/audio_service.h)
-- [audio_service.cc](file://main/audio/audio_service.cc)
-- [audio_codec.h](file://main/audio/audio_codec.h)
-- [audio_processor.h](file://main/audio/audio_processor.h)
-- [afe_audio_processor.h](file://main/audio/processors/afe_audio_processor.h)
-- [es8388_audio_codec.h](file://main/audio/codecs/es8388_audio_codec.h)
-- [README.md](file://main/audio/README.md)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -63,18 +54,7 @@ ResIn -.-> T1
 ResOut -.-> T2
 ```
 
-**Diagram sources**
-- [audio_service.cc:263-321](file://main/audio/audio_service.cc#L263-L321)
-- [audio_service.cc:323-358](file://main/audio/audio_service.cc#L323-L358)
-- [audio_service.cc:360-479](file://main/audio/audio_service.cc#L360-L479)
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [audio_codec.h:17-61](file://main/audio/audio_codec.h#L17-L61)
-
-**Section sources**
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [audio_service.cc:125-200](file://main/audio/audio_service.cc#L125-L200)
-- [README.md:14-21](file://main/audio/README.md#L14-L21)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_codec.h](../../../../main/audio/audio_codec.h)*
 ## Core Components
 - AudioService: Central coordinator that initializes audio components, creates tasks, manages queues, and controls runtime modes via event groups.
 - AudioCodec: Hardware abstraction for I2S input/output and volume/gain control.
@@ -87,14 +67,6 @@ Key runtime constants and queues:
 - Event flags for modes: audio testing, wake word detection, audio processor, and playback-not-empty.
 - Queues: encode, send, decode, playback, and testing queues with bounded capacities.
 - Timers: periodic power management timer to disable codec I/O after inactivity.
-
-**Section sources**
-- [audio_service.h:40-77](file://main/audio/audio_service.h#L40-L77)
-- [audio_service.h:162-184](file://main/audio/audio_service.h#L162-L184)
-- [audio_service.cc:112-123](file://main/audio/audio_service.cc#L112-L123)
-- [audio_service.cc:517-537](file://main/audio/audio_service.cc#L517-L537)
-- [audio_service.cc:539-551](file://main/audio/audio_service.cc#L539-L551)
-- [audio_service.cc:553-562](file://main/audio/audio_service.cc#L553-L562)
 
 ## Architecture Overview
 The system uses three FreeRTOS tasks to achieve concurrency:
@@ -132,12 +104,7 @@ AO->>HW : OutputData(pcm)
 end
 ```
 
-**Diagram sources**
-- [audio_service.cc:263-321](file://main/audio/audio_service.cc#L263-L321)
-- [audio_service.cc:360-479](file://main/audio/audio_service.cc#L360-L479)
-- [audio_service.cc:101-110](file://main/audio/audio_service.cc#L101-L110)
-- [audio_service.cc:517-537](file://main/audio/audio_service.cc#L517-L537)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.cc](../../../../main/audio/audio_service.cc)*
 ## Detailed Component Analysis
 
 ### AudioService Task Lifecycle and Coordination
@@ -166,17 +133,7 @@ Signal --> Clear["Clear queues and notify CVs"]
 Clear --> Exit(["Tasks exit and delete"])
 ```
 
-**Diagram sources**
-- [audio_service.cc:125-200](file://main/audio/audio_service.cc#L125-L200)
-- [audio_service.cc:263-321](file://main/audio/audio_service.cc#L263-L321)
-- [audio_service.cc:360-479](file://main/audio/audio_service.cc#L360-L479)
-- [audio_service.cc:202-215](file://main/audio/audio_service.cc#L202-L215)
-
-**Section sources**
-- [audio_service.cc:40-60](file://main/audio/audio_service.cc#L40-L60)
-- [audio_service.cc:125-200](file://main/audio/audio_service.cc#L125-L200)
-- [audio_service.cc:202-215](file://main/audio/audio_service.cc#L202-L215)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.cc](../../../../main/audio/audio_service.cc)*
 ### AudioInputTask
 Responsibilities:
 - Waits on event group bits for audio testing, wake word, or processor modes.
@@ -188,12 +145,6 @@ Threading and synchronization:
 - Uses mutex for input resampler reset and process.
 - Uses condition variable to coordinate with OpusCodecTask for encode queue capacity.
 
-**Section sources**
-- [audio_service.cc:263-321](file://main/audio/audio_service.cc#L263-L321)
-- [audio_service.cc:217-261](file://main/audio/audio_service.cc#L217-L261)
-- [audio_service.cc:598-603](file://main/audio/audio_service.cc#L598-L603)
-- [audio_service.cc:625-630](file://main/audio/audio_service.cc#L625-L630)
-
 ### AudioOutputTask
 Responsibilities:
 - Consumes PCM from playback queue and writes to codec for playback.
@@ -203,10 +154,6 @@ Responsibilities:
 Threading and synchronization:
 - Uses mutex and condition variable to wait for queue items.
 - Uses decoder mutex to guard decoder resets and reconfiguration.
-
-**Section sources**
-- [audio_service.cc:323-358](file://main/audio/audio_service.cc#L323-L358)
-- [audio_service.cc:701-713](file://main/audio/audio_service.cc#L701-L713)
 
 ### OpusCodecTask
 Responsibilities:
@@ -219,10 +166,6 @@ Inter-task communication:
 - Uses shared queues guarded by mutex and condition variables.
 - Uses event bits to signal playback availability.
 
-**Section sources**
-- [audio_service.cc:360-479](file://main/audio/audio_service.cc#L360-L479)
-- [audio_service.cc:481-515](file://main/audio/audio_service.cc#L481-L515)
-
 ### Event-Driven Coordination with FreeRTOS Event Groups
 - Event bits:
   - Audio testing running
@@ -233,25 +176,12 @@ Inter-task communication:
 - OpusCodecTask waits on queue availability and event bits to schedule encode/decode work.
 - Stop sets all bits to force tasks to exit cleanly.
 
-**Section sources**
-- [audio_service.h:51-54](file://main/audio/audio_service.h#L51-L54)
-- [audio_service.cc:263-321](file://main/audio/audio_service.cc#L263-L321)
-- [audio_service.cc:360-479](file://main/audio/audio_service.cc#L360-L479)
-- [audio_service.cc:202-215](file://main/audio/audio_service.cc#L202-L215)
-
 ### Threading Safety and Mutex Usage Patterns
 - audio_queue_mutex_: Guards all queues (encode, decode, playback, send, testing).
 - audio_queue_cv_: Condition variable to block producers/consumers based on queue sizes and service state.
 - decoder_mutex_: Protects Opus decoder open/close/reconfigure and output resampler open/reset.
 - input_resampler_mutex_: Protects input resampler reset and process calls.
 - decoder_mutex_ and input_resampler_mutex_ are held during critical sections to prevent race conditions.
-
-**Section sources**
-- [audio_service.h:176-177](file://main/audio/audio_service.h#L176-L177)
-- [audio_service.cc:398-400](file://main/audio/audio_service.cc#L398-L400)
-- [audio_service.cc:598-603](file://main/audio/audio_service.cc#L598-L603)
-- [audio_service.cc:625-630](file://main/audio/audio_service.cc#L625-L630)
-- [audio_service.cc:485-490](file://main/audio/audio_service.cc#L485-L490)
 
 ### Inter-Task Communication Mechanisms
 - Shared queues:
@@ -263,21 +193,10 @@ Inter-task communication:
 - Condition variables enforce backpressure and prevent starvation.
 - Callbacks from AudioProcessor forward clean PCM to OpusCodecTask.
 
-**Section sources**
-- [audio_service.h:178-182](file://main/audio/audio_service.h#L178-L182)
-- [audio_service.cc:101-110](file://main/audio/audio_service.cc#L101-L110)
-- [audio_service.cc:517-537](file://main/audio/audio_service.cc#L517-L537)
-- [audio_service.cc:539-551](file://main/audio/audio_service.cc#L539-L551)
-- [audio_service.cc:553-562](file://main/audio/audio_service.cc#L553-L562)
-
 ### Resource Cleanup Procedures
 - Stop() stops the power timer, sets event bits to terminate tasks, clears all queues, and notifies condition variables.
 - Destructor closes Opus encoder/decoder, resamplers, and deletes event group.
 - PSRAM stacks are allocated once and reused; tasks are deleted after stopping.
-
-**Section sources**
-- [audio_service.cc:202-215](file://main/audio/audio_service.cc#L202-L215)
-- [audio_service.cc:44-60](file://main/audio/audio_service.cc#L44-L60)
 
 ## Dependency Analysis
 ```mermaid
@@ -337,16 +256,7 @@ AudioService --> WakeWord : "owns"
 AfeAudioProcessor ..|> AudioProcessor
 ```
 
-**Diagram sources**
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [audio_processor.h:11-24](file://main/audio/audio_processor.h#L11-L24)
-- [afe_audio_processor.h:18-51](file://main/audio/processors/afe_audio_processor.h#L18-L51)
-- [audio_codec.h:17-61](file://main/audio/audio_codec.h#L17-L61)
-
-**Section sources**
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [audio_service.cc:730-756](file://main/audio/audio_service.cc#L730-L756)
-
+*Source: [audio_service.h](../../../../main/audio/audio_service.h), [audio_processor.h](../../../../main/audio/audio_processor.h), [afe_audio_processor.h](../../../../main/audio/processors/afe_audio_processor.h), [audio_codec.h](../../../../main/audio/audio_codec.h)*
 ## Performance Considerations
 - Task priorities:
   - AudioInputTask: Priority 8. High enough to keep capture steady; consider raising if audio glitches occur under heavy load.
@@ -365,7 +275,6 @@ AfeAudioProcessor ..|> AudioProcessor
 - Power management:
   - AUDIO_POWER_TIMEOUT_MS balances battery life and startup latency. Lower timeout reduces idle power but increases codec warm-up cost.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 Common symptoms and remedies:
@@ -381,11 +290,14 @@ Common symptoms and remedies:
 - Memory issues:
   - Ensure PSRAM stacks are allocated before task creation. Avoid allocating large buffers on the heap inside tasks.
 
-**Section sources**
-- [audio_service.cc:125-200](file://main/audio/audio_service.cc#L125-L200)
-- [audio_service.cc:582-610](file://main/audio/audio_service.cc#L582-L610)
-- [audio_service.cc:640-650](file://main/audio/audio_service.cc#L640-L650)
-- [audio_service.cc:715-728](file://main/audio/audio_service.cc#L715-L728)
-
 ## Conclusion
 The AudioService employs a robust, event-driven, multi-task architecture with PSRAM-backed stacks and strict queue-based communication. Proper priority assignment, stack sizing, and mutex discipline ensure real-time performance and reliability. Tuning parameters such as task priorities, stack sizes, queue limits, and resampler behavior allows optimization across diverse hardware configurations.
+
+## References
+- [audio_service.h](../../../../main/audio/audio_service.h)
+- [audio_service.cc](../../../../main/audio/audio_service.cc)
+- [audio_codec.h](../../../../main/audio/audio_codec.h)
+- [audio_processor.h](../../../../main/audio/audio_processor.h)
+- [afe_audio_processor.h](../../../../main/audio/processors/afe_audio_processor.h)
+- [es8388_audio_codec.h](../../../../main/audio/codecs/es8388_audio_codec.h)
+- [README.md](../../../../main/audio/README.md)

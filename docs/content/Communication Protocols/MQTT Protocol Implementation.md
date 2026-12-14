@@ -1,19 +1,6 @@
 # MQTT Protocol Implementation
 
-<cite>
-**Referenced Files in This Document**
-- [mqtt_protocol.h](file://main/protocols/mqtt_protocol.h)
-- [mqtt_protocol.cc](file://main/protocols/mqtt_protocol.cc)
-- [protocol.h](file://main/protocols/protocol.h)
-- [protocol.cc](file://main/protocols/protocol.cc)
-- [network_interface.h](file://managed_components/78__esp-ml307/include/network_interface.h)
-- [udp.h](file://managed_components/78__esp-ml307/include/udp.h)
-- [settings.h](file://main/settings.h)
-- [settings.cc](file://main/settings.cc)
-- [application.h](file://main/application.h)
-- [application.cc](file://main/application.cc)
-- [lang_config.h](file://main/assets/lang_config.h)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -56,28 +43,7 @@ MP --> SET
 MP --> LANG
 ```
 
-**Diagram sources**
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-- [mqtt_protocol.cc:59-152](file://main/protocols/mqtt_protocol.cc#L59-L152)
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-- [network_interface.h:11-22](file://managed_components/78__esp-ml307/include/network_interface.h#L11-L22)
-- [udp.h:8-26](file://managed_components/78__esp-ml307/include/udp.h#L8-L26)
-- [application.h:42-177](file://main/application.h#L42-L177)
-- [settings.h:7-26](file://main/settings.h#L7-L26)
-
-**Section sources**
-- [mqtt_protocol.h:1-66](file://main/protocols/mqtt_protocol.h#L1-L66)
-- [mqtt_protocol.cc:1-390](file://main/protocols/mqtt_protocol.cc#L1-L390)
-- [protocol.h:1-99](file://main/protocols/protocol.h#L1-L99)
-- [protocol.cc:1-92](file://main/protocols/protocol.cc#L1-L92)
-- [network_interface.h:1-25](file://managed_components/78__esp-ml307/include/network_interface.h#L1-L25)
-- [udp.h:1-29](file://managed_components/78__esp-ml307/include/udp.h#L1-L29)
-- [application.h:1-195](file://main/application.h#L1-L195)
-- [application.cc:1-482](file://main/application.cc#L1-L482)
-- [settings.h:1-29](file://main/settings.h#L1-L29)
-- [settings.cc:1-109](file://main/settings.cc#L1-L109)
-- [lang_config.h:165-191](file://main/assets/lang_config.h#L165-L191)
-
+*Source: [mqtt_protocol.h](../../../main/protocols/mqtt_protocol.h), [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc), [protocol.h](../../../main/protocols/protocol.h), [UNRESOLVED: managed_components/78__esp-ml307/include/network_interface.h — review], [UNRESOLVED: managed_components/78__esp-ml307/include/udp.h — review], [application.h](../../../main/application.h), [settings.h](../../../main/settings.h)*
 ## Core Components
 - MqttProtocol: Implements MQTT-based audio channel establishment and encrypted UDP streaming. Manages MQTT connection, JSON message parsing, hello/goodbye handshake, AES-CTR encryption, and sequence validation.
 - Protocol: Base class defining event callbacks, session management, and timeout detection.
@@ -91,17 +57,6 @@ Key responsibilities:
 - Hello handshake to negotiate UDP transport, session ID, and crypto material.
 - Encrypted audio streaming with AES-CTR and sequence validation.
 - Timeout detection and error propagation via Protocol base.
-
-**Section sources**
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-- [mqtt_protocol.cc:59-152](file://main/protocols/mqtt_protocol.cc#L59-L152)
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-- [protocol.cc:82-91](file://main/protocols/protocol.cc#L82-L91)
-- [network_interface.h:11-22](file://managed_components/78__esp-ml307/include/network_interface.h#L11-L22)
-- [udp.h:8-26](file://managed_components/78__esp-ml307/include/udp.h#L8-L26)
-- [settings.h:7-26](file://main/settings.h#L7-L26)
-- [settings.cc:21-59](file://main/settings.cc#L21-L59)
-- [application.h:129-177](file://main/application.h#L129-L177)
 
 ## Architecture Overview
 The system uses an event-driven architecture:
@@ -146,14 +101,7 @@ MP->>MQ : Publish(goodbye)
 MP->>App : on_audio_channel_closed()
 ```
 
-**Diagram sources**
-- [mqtt_protocol.cc:59-152](file://main/protocols/mqtt_protocol.cc#L59-L152)
-- [mqtt_protocol.cc:215-295](file://main/protocols/mqtt_protocol.cc#L215-L295)
-- [mqtt_protocol.cc:166-190](file://main/protocols/mqtt_protocol.cc#L166-L190)
-- [network_interface.h:11-22](file://managed_components/78__esp-ml307/include/network_interface.h#L11-L22)
-- [udp.h:8-26](file://managed_components/78__esp-ml307/include/udp.h#L8-L26)
-- [application.h:129-177](file://main/application.h#L129-L177)
-
+*Source: [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc), [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc), [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc), [UNRESOLVED: managed_components/78__esp-ml307/include/network_interface.h — review], [UNRESOLVED: managed_components/78__esp-ml307/include/udp.h — review], [application.h](../../../main/application.h)*
 ## Detailed Component Analysis
 
 ### MqttProtocol Class
@@ -229,17 +177,7 @@ class MqttProtocol {
 MqttProtocol --|> Protocol : "inherits"
 ```
 
-**Diagram sources**
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-
-**Section sources**
-- [mqtt_protocol.h:13-54](file://main/protocols/mqtt_protocol.h#L13-L54)
-- [mqtt_protocol.cc:59-152](file://main/protocols/mqtt_protocol.cc#L59-L152)
-- [mqtt_protocol.cc:215-295](file://main/protocols/mqtt_protocol.cc#L215-L295)
-- [mqtt_protocol.cc:166-190](file://main/protocols/mqtt_protocol.cc#L166-L190)
-- [mqtt_protocol.cc:322-366](file://main/protocols/mqtt_protocol.cc#L322-L366)
-
+*Source: [protocol.h](../../../main/protocols/protocol.h), [mqtt_protocol.h](../../../main/protocols/mqtt_protocol.h)*
 ### Hello/Goodbye Handshake and Session Management
 - Client sends a JSON hello containing transport type, features, and audio parameters.
 - Server responds with hello including session_id, audio_params, and UDP configuration (server, port, key, nonce).
@@ -264,18 +202,7 @@ Broker-->>Client : OnMessage(goodbye) (optional)
 Client->>Client : CloseAudioChannel(false) to avoid echo
 ```
 
-**Diagram sources**
-- [mqtt_protocol.cc:297-320](file://main/protocols/mqtt_protocol.cc#L297-L320)
-- [mqtt_protocol.cc:322-366](file://main/protocols/mqtt_protocol.cc#L322-L366)
-- [mqtt_protocol.cc:113-132](file://main/protocols/mqtt_protocol.cc#L113-L132)
-- [mqtt_protocol.cc:192-213](file://main/protocols/mqtt_protocol.cc#L192-L213)
-
-**Section sources**
-- [mqtt_protocol.cc:297-320](file://main/protocols/mqtt_protocol.cc#L297-L320)
-- [mqtt_protocol.cc:322-366](file://main/protocols/mqtt_protocol.cc#L322-L366)
-- [mqtt_protocol.cc:113-132](file://main/protocols/mqtt_protocol.cc#L113-L132)
-- [mqtt_protocol.cc:192-213](file://main/protocols/mqtt_protocol.cc#L192-L213)
-
+*Source: [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc), [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc), [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc), [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc)*
 ### Encrypted Audio Streaming Over UDP
 - Nonce composition: fixed header + payload length (16-bit) + timestamp (32-bit) + sequence (32-bit).
 - AES-CTR encryption: uses mbedtls_aes_crypt_ctr with the per-session nonce.
@@ -298,14 +225,7 @@ Decrypt --> Notify["on_incoming_audio(packet)"]
 end
 ```
 
-**Diagram sources**
-- [mqtt_protocol.cc:166-190](file://main/protocols/mqtt_protocol.cc#L166-L190)
-- [mqtt_protocol.cc:243-287](file://main/protocols/mqtt_protocol.cc#L243-L287)
-
-**Section sources**
-- [mqtt_protocol.cc:166-190](file://main/protocols/mqtt_protocol.cc#L166-L190)
-- [mqtt_protocol.cc:243-287](file://main/protocols/mqtt_protocol.cc#L243-L287)
-
+*Source: [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc), [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc)*
 ### Configuration Parameters
 Parameters are stored under the "mqtt" namespace in Settings:
 - endpoint: Broker address and optional port (e.g., host:port). Defaults to TLS port 8883 if not specified.
@@ -315,11 +235,6 @@ Parameters are stored under the "mqtt" namespace in Settings:
 - publish_topic: Topic used for publishing JSON control messages.
 
 These are read during StartMqttClient to configure the MQTT client and connection.
-
-**Section sources**
-- [mqtt_protocol.cc:65-71](file://main/protocols/mqtt_protocol.cc#L65-L71)
-- [settings.cc:21-59](file://main/settings.cc#L21-L59)
-- [settings.h:12-18](file://main/settings.h#L12-L18)
 
 ### Event-Driven Architecture and Callbacks
 - Connection callbacks: OnConnected and OnDisconnected notify the application and manage reconnect scheduling.
@@ -347,23 +262,10 @@ MP->>APP : on_incoming_json(root)
 end
 ```
 
-**Diagram sources**
-- [mqtt_protocol.cc:85-98](file://main/protocols/mqtt_protocol.cc#L85-L98)
-- [mqtt_protocol.cc:100-132](file://main/protocols/mqtt_protocol.cc#L100-L132)
-- [protocol.cc:7-33](file://main/protocols/protocol.cc#L7-L33)
-
-**Section sources**
-- [mqtt_protocol.cc:85-98](file://main/protocols/mqtt_protocol.cc#L85-L98)
-- [mqtt_protocol.cc:100-132](file://main/protocols/mqtt_protocol.cc#L100-L132)
-- [protocol.cc:7-33](file://main/protocols/protocol.cc#L7-L33)
-
+*Source: [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc), [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc), [protocol.cc](../../../main/protocols/protocol.cc)*
 ### Timeout Detection
 - Last incoming time is updated on each JSON message arrival.
 - IsTimeout checks elapsed time against a 120-second threshold and logs an error if exceeded.
-
-**Section sources**
-- [mqtt_protocol.cc:131](file://main/protocols/mqtt_protocol.cc#L131)
-- [protocol.cc:82-91](file://main/protocols/protocol.cc#L82-L91)
 
 ## Dependency Analysis
 - MqttProtocol depends on Protocol for callbacks and shared state.
@@ -380,22 +282,7 @@ MP --> APP["Application"]
 NI --> UDP["Udp"]
 ```
 
-**Diagram sources**
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-- [network_interface.h:11-22](file://managed_components/78__esp-ml307/include/network_interface.h#L11-L22)
-- [udp.h:8-26](file://managed_components/78__esp-ml307/include/udp.h#L8-L26)
-- [settings.h:7-26](file://main/settings.h#L7-L26)
-- [application.h:129-177](file://main/application.h#L129-L177)
-
-**Section sources**
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-- [protocol.h:44-95](file://main/protocols/protocol.h#L44-L95)
-- [network_interface.h:11-22](file://managed_components/78__esp-ml307/include/network_interface.h#L11-L22)
-- [udp.h:8-26](file://managed_components/78__esp-ml307/include/udp.h#L8-L26)
-- [settings.h:7-26](file://main/settings.h#L7-L26)
-- [application.h:129-177](file://main/application.h#L129-L177)
-
+*Source: [mqtt_protocol.h](../../../main/protocols/mqtt_protocol.h), [protocol.h](../../../main/protocols/protocol.h), [UNRESOLVED: managed_components/78__esp-ml307/include/network_interface.h — review], [UNRESOLVED: managed_components/78__esp-ml307/include/udp.h — review], [settings.h](../../../main/settings.h), [application.h](../../../main/application.h)*
 ## Performance Considerations
 - Reconnect scheduling uses a one-shot timer to avoid overlapping attempts and reduce CPU load.
 - AES-CTR encryption is efficient for streaming; ensure nonce uniqueness per packet to maintain security.
@@ -413,13 +300,6 @@ Common issues and resolutions:
 
 Error propagation:
 - Errors are reported via SetError and on_network_error callback, with localized messages from Lang strings.
-
-**Section sources**
-- [mqtt_protocol.cc:73-79](file://main/protocols/mqtt_protocol.cc#L73-L79)
-- [mqtt_protocol.cc:144-148](file://main/protocols/mqtt_protocol.cc#L144-L148)
-- [mqtt_protocol.cc:233-238](file://main/protocols/mqtt_protocol.cc#L233-L238)
-- [protocol.cc:35-40](file://main/protocols/protocol.cc#L35-L40)
-- [lang_config.h:165-191](file://main/assets/lang_config.h#L165-L191)
 
 ## Conclusion
 The MQTT protocol implementation provides a robust, event-driven foundation for reliable cloud connectivity and secure audio streaming. It manages connection lifecycles, automatic reconnection, JSON-based handshakes, and encrypted UDP transport with strict sequence validation. Configuration is centralized via Settings, and integration with Application ensures safe scheduling and state coordination.
@@ -446,10 +326,15 @@ The MQTT protocol implementation provides a robust, event-driven foundation for 
   - SERVER_NOT_FOUND, SERVER_NOT_CONNECTED, SERVER_ERROR, SERVER_TIMEOUT.
   - These are surfaced via SetError and on_network_error callback.
 
-**Section sources**
-- [mqtt_protocol.cc:297-320](file://main/protocols/mqtt_protocol.cc#L297-L320)
-- [mqtt_protocol.cc:202-208](file://main/protocols/mqtt_protocol.cc#L202-L208)
-- [mqtt_protocol.cc:244-258](file://main/protocols/mqtt_protocol.cc#L244-L258)
-- [settings.cc:21-59](file://main/settings.cc#L21-L59)
-- [protocol.cc:35-40](file://main/protocols/protocol.cc#L35-L40)
-- [lang_config.h:165-191](file://main/assets/lang_config.h#L165-L191)
+## References
+- [mqtt_protocol.h](../../../main/protocols/mqtt_protocol.h)
+- [mqtt_protocol.cc](../../../main/protocols/mqtt_protocol.cc)
+- [protocol.h](../../../main/protocols/protocol.h)
+- [protocol.cc](../../../main/protocols/protocol.cc)
+- [UNRESOLVED: managed_components/78__esp-ml307/include/network_interface.h — review]
+- [UNRESOLVED: managed_components/78__esp-ml307/include/udp.h — review]
+- [settings.h](../../../main/settings.h)
+- [settings.cc](../../../main/settings.cc)
+- [application.h](../../../main/application.h)
+- [application.cc](../../../main/application.cc)
+- [UNRESOLVED: main/assets/lang_config.h — review]

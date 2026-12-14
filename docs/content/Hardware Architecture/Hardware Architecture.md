@@ -1,22 +1,6 @@
 # Hardware Architecture
 
-<cite>
-**Referenced Files in This Document**
-- [config.h](file://main/boards/lulu-esp32s3/config.h)
-- [config.json](file://main/boards/lulu-esp32s3/config.json)
-- [lulu-esp32s3.cc](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc)
-- [board.h](file://main/boards/common/board.h)
-- [board.cc](file://main/boards/common/board.cc)
-- [imu.h](file://main/boards/lulu-esp32s3/imu.h)
-- [imu.cc](file://main/boards/lulu-esp32s3/imu.cc)
-- [esp32_camera.h](file://main/boards/common/esp32_camera.h)
-- [esp32_camera.cc](file://main/boards/common/esp32_camera.cc)
-- [lvgl_display.h](file://main/display/lvgl_display/lvgl_display.h)
-- [audio_codec.h](file://main/audio/audio_codec.h)
-- [power_save_timer.h](file://main/boards/common/power_save_timer.h)
-- [power_save_timer.cc](file://main/boards/common/power_save_timer.cc)
-- [sy6970.h](file://main/boards/common/sy6970.h)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -90,16 +74,7 @@ CAM --> ESP32S3
 LASER --> ESP32S3
 ```
 
-**Diagram sources**
-- [lulu-esp32s3.cc:58–621:58-621](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L58-L621)
-- [board.h:52–93:52-93](file://main/boards/common/board.h#L52-L93)
-- [config.h:14–84:14-84](file://main/boards/lulu-esp32s3/config.h#L14-L84)
-
-**Section sources**
-- [config.json:1–8:1-8](file://main/boards/lulu-esp32s3/config.json#L1-L8)
-- [board.h:52–93:52-93](file://main/boards/common/board.h#L52-L93)
-- [board.cc:70–178:70-178](file://main/boards/common/board.cc#L70-L178)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [board.h](../../../main/boards/common/board.h), [UNRESOLVED: main/boards/lulu-esp32s3/config.h — review]*
 ## Core Components
 - LULU Board Abstraction: Implements board lifecycle, peripheral initialization, tasks, and tooling APIs.
 - GC9A01 LCD: SPI-driven round display with configurable orientation and color order.
@@ -108,13 +83,6 @@ LASER --> ESP32S3
 - XGO Servos: UART-based control for five-axis servo motors.
 - OV2640 Camera: DCI interface with PSRAM-backed frame buffers.
 - Power Management: Power save timer and PM configuration; optional PMIC support.
-
-**Section sources**
-- [lulu-esp32s3.cc:37–742:37-742](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L37-L742)
-- [config.h:54–84:54-84](file://main/boards/lulu-esp32s3/config.h#L54-L84)
-- [imu.cc:57–170:57-170](file://main/boards/lulu-esp32s3/imu.cc#L57-L170)
-- [audio_codec.h:17–62:17-62](file://main/audio/audio_codec.h#L17-L62)
-- [esp32_camera.cc:20–52:20-52](file://main/boards/common/esp32_camera.cc#L20-L52)
 
 ## Architecture Overview
 The LULU board initializes buses and devices, spawns periodic tasks for servo control and sensor reads, and exposes a unified board interface for higher layers. The ESP32-S3 integrates peripherals with dedicated DMA channels and memory regions (PSRAM for camera).
@@ -141,11 +109,7 @@ Board->>CAM : Initialize camera (DCI, PSRAM FB)
 Board->>Board : Create control tasks (servo + IMU)
 ```
 
-**Diagram sources**
-- [lulu-esp32s3.cc:87–130:87-130](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L87-L130)
-- [lulu-esp32s3.cc:132–183:132-183](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L132-L183)
-- [lulu-esp32s3.cc:580–621:580-621](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L580-L621)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review]*
 ## Detailed Component Analysis
 
 ### ESP32-S3 N16R8 Hardware Platform
@@ -153,11 +117,6 @@ Board->>Board : Create control tasks (servo + IMU)
 - PSRAM: 8 MB octal (used for camera frame buffers).
 - Real-time tasks: Dedicated cores pinned tasks for servo control and sensor reads.
 - Power management: PM lock and light sleep via power save timer.
-
-**Section sources**
-- [board.cc:110–116:110-116](file://main/boards/common/board.cc#L110-L116)
-- [esp32_camera.cc:110–114:110-114](file://main/boards/common/esp32_camera.cc#L110-L114)
-- [power_save_timer.cc:92–98:92-98](file://main/boards/common/power_save_timer.cc#L92-L98)
 
 ### GC9A01 240x240 Round LCD
 - SPI interface: MOSI, SCLK, DC, CS, RST configured.
@@ -177,14 +136,7 @@ Panel->>Panel : Reset + init + invert + mirror + swap
 Panel->>Panel : Turn display on
 ```
 
-**Diagram sources**
-- [lulu-esp32s3.cc:87–130:87-130](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L87-L130)
-- [config.h:54–74:54-74](file://main/boards/lulu-esp32s3/config.h#L54-L74)
-
-**Section sources**
-- [lulu-esp32s3.cc:98–130:98-130](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L98-L130)
-- [config.h:54–74:54-74](file://main/boards/lulu-esp32s3/config.h#L54-L74)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/config.h — review]*
 ### Five-Axis Servo Motors (XGO UART)
 - UART configuration for XGO control with 1 Mbps baud.
 - Two periodic tasks:
@@ -202,16 +154,7 @@ Interval1 --> TxTask
 Interval2 --> RxTask
 ```
 
-**Diagram sources**
-- [lulu-esp32s3.cc:48–59:48-59](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L48-L59)
-- [lulu-esp32s3.cc:602–621:602-621](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L602-L621)
-- [config.h:87–88:87-88](file://main/boards/lulu-esp32s3/config.h#L87-L88)
-
-**Section sources**
-- [lulu-esp32s3.cc:48–59:48-59](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L48-L59)
-- [lulu-esp32s3.cc:602–621:602-621](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L602-L621)
-- [config.h:75–88:75-88](file://main/boards/lulu-esp32s3/config.h#L75-L88)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/config.h — review]*
 ### I2S Digital Microphone and DAC Speaker
 - Sample rates configured for input/output.
 - Two modes:
@@ -233,15 +176,7 @@ class AudioCodec {
 }
 ```
 
-**Diagram sources**
-- [audio_codec.h:17–62:17-62](file://main/audio/audio_codec.h#L17-L62)
-
-**Section sources**
-- [config.h:6–10:6-10](file://main/boards/lulu-esp32s3/config.h#L6-L10)
-- [config.h:12–28:12-28](file://main/boards/lulu-esp32s3/config.h#L12-L28)
-- [lulu-esp32s3.cc:623–633:623-633](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L623-L633)
-- [audio_codec.h:17–62:17-62](file://main/audio/audio_codec.h#L17-L62)
-
+*Source: [audio_codec.h](../../../main/audio/audio_codec.h)*
 ### Optional OV2640 Camera
 - DCI interface with XCLK, PCLK, HREF, VSYNC, D0–D7, SIOC/SIOD for SCCB.
 - Frame buffer allocation in PSRAM; supports RGB565 capture and JPEG upload pipeline.
@@ -262,18 +197,7 @@ Board->>Net : Upload JPEG (multipart)
 Net-->>Board : Status 200 OK
 ```
 
-**Diagram sources**
-- [lulu-esp32s3.cc:132–183:132-183](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L132-L183)
-- [esp32_camera.cc:20–52:20-52](file://main/boards/common/esp32_camera.cc#L20-L52)
-- [esp32_camera.cc:90–114:90-114](file://main/boards/common/esp32_camera.cc#L90-L114)
-- [esp32_camera.cc:177–328:177-328](file://main/boards/common/esp32_camera.cc#L177-L328)
-
-**Section sources**
-- [config.h:35–52:35-52](file://main/boards/lulu-esp32s3/config.h#L35-L52)
-- [lulu-esp32s3.cc:132–183:132-183](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L132-L183)
-- [esp32_camera.cc:20–52:20-52](file://main/boards/common/esp32_camera.cc#L20-L52)
-- [esp32_camera.cc:90–114:90-114](file://main/boards/common/esp32_camera.cc#L90-L114)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [esp32_camera.cc](../../../main/boards/common/esp32_camera.cc), [esp32_camera.cc](../../../main/boards/common/esp32_camera.cc), [esp32_camera.cc](../../../main/boards/common/esp32_camera.cc)*
 ### IMU I2C (ICM42670P)
 - I2C master bus configured with pull-ups and probe.
 - WHO_AM_I verification and register programming for accelerometer/gyroscope.
@@ -292,15 +216,7 @@ Board->>Dev : Read accel data
 Dev-->>Board : roll/pitch/yaw
 ```
 
-**Diagram sources**
-- [imu.cc:57–129:57-129](file://main/boards/lulu-esp32s3/imu.cc#L57-L129)
-- [imu.cc:132–155:132-155](file://main/boards/lulu-esp32s3/imu.cc#L132-L155)
-
-**Section sources**
-- [config.h:82–84:82-84](file://main/boards/lulu-esp32s3/config.h#L82-L84)
-- [imu.cc:57–129:57-129](file://main/boards/lulu-esp32s3/imu.cc#L57-L129)
-- [imu.cc:132–155:132-155](file://main/boards/lulu-esp32s3/imu.cc#L132-L155)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/imu.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/imu.cc — review]*
 ### Power Management and Thermal Considerations
 - Power save timer periodically reduces CPU frequency and enters light sleep when idle.
 - Disables audio input and temporarily halts wake word detection during sleep.
@@ -316,49 +232,22 @@ EnterSleep --> WakeEvent["Activity detected"]
 WakeEvent --> ExitSleep["Restore PM config<br/>re-enable audio/wake word"]
 ```
 
-**Diagram sources**
-- [power_save_timer.cc:62–104:62-104](file://main/boards/common/power_save_timer.cc#L62-L104)
-- [power_save_timer.cc:106–132:106-132](file://main/boards/common/power_save_timer.cc#L106-L132)
-- [lvgl_display.h:29](file://main/display/lvgl_display/lvgl_display.h#L29)
-
-**Section sources**
-- [power_save_timer.h:8–35:8-35](file://main/boards/common/power_save_timer.h#L8-L35)
-- [power_save_timer.cc:62–104:62-104](file://main/boards/common/power_save_timer.cc#L62-L104)
-- [power_save_timer.cc:106–132:106-132](file://main/boards/common/power_save_timer.cc#L106-L132)
-- [lvgl_display.h:29](file://main/display/lvgl_display/lvgl_display.h#L29)
-- [sy6970.h:6–21:6-21](file://main/boards/common/sy6970.h#L6-L21)
-
+*Source: [power_save_timer.cc](../../../main/boards/common/power_save_timer.cc), [power_save_timer.cc](../../../main/boards/common/power_save_timer.cc), [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h)*
 ### GPIO Usage Patterns and Interrupts
 - Boot button with long-press detection using a one-shot timer.
 - Laser control via dedicated GPIO configured as output.
 - IMU I2C shares SDA/SCL with camera SCCB on different I2C ports to avoid conflicts.
 - Boot button uses internal pull-up; other pins configured for peripheral use.
 
-**Section sources**
-- [lulu-esp32s3.cc:74–85:74-85](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L74-L85)
-- [lulu-esp32s3.cc:61–72:61-72](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L61-L72)
-- [config.h:30–34:30-34](file://main/boards/lulu-esp32s3/config.h#L30-L34)
-- [config.h:82–84:82-84](file://main/boards/lulu-esp32s3/config.h#L82-L84)
-- [lulu-esp32s3.cc:159](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L159)
-
 ### Real-Time Constraints
 - Servo control and sensor read tasks run at fixed intervals to maintain deterministic timing.
 - Display updates and camera capture use DMA and PSRAM to minimize CPU load.
 - Audio I2S operates with DMA descriptors and fixed frame sizes for jitter control.
 
-**Section sources**
-- [lulu-esp32s3.cc:602–621:602-621](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L602-L621)
-- [lulu-esp32s3.cc:107](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L107)
-- [audio_codec.h:14–16:14-16](file://main/audio/audio_codec.h#L14-L16)
-
 ### Hardware Debugging Interfaces
 - NVS reset via long-press of the boot button triggers a visual emotion and erases NVS.
 - Device status JSON includes IMU state and readings for diagnostics.
 - Logging via ESP-IDF logging macros for initialization and runtime events.
-
-**Section sources**
-- [lulu-esp32s3.cc:218–283:218-283](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L218-L283)
-- [lulu-esp32s3.cc:651–673:651-673](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L651-L673)
 
 ## Dependency Analysis
 The LULU board composes multiple subsystems with explicit dependencies and minimal coupling.
@@ -376,15 +265,7 @@ LULU --> AUD["Audio Codec"]
 LULU --> PM["Power Save Timer"]
 ```
 
-**Diagram sources**
-- [lulu-esp32s3.cc:87–130:87-130](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L87-L130)
-- [lulu-esp32s3.cc:132–183:132-183](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L132-L183)
-- [lulu-esp32s3.cc:580–621:580-621](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L580-L621)
-
-**Section sources**
-- [board.h:52–93:52-93](file://main/boards/common/board.h#L52-L93)
-- [board.cc:138–178:138-178](file://main/boards/common/board.cc#L138-L178)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review]*
 ## Performance Considerations
 - Prefer PSRAM for camera frame buffers to reduce CPU bandwidth and latency.
 - Use DMA and fixed-size buffers for audio to avoid jitter.
@@ -399,12 +280,6 @@ LULU --> PM["Power Save Timer"]
 - Audio glitches: Check I2S DMA descriptors and sample rate alignment; disable power save during audio sessions.
 - Boot button misfires: Ensure internal pull-up is enabled and debounce logic is not conflicting with long-press timer.
 
-**Section sources**
-- [imu.cc:83–117:83-117](file://main/boards/lulu-esp32s3/imu.cc#L83-L117)
-- [esp32_camera.cc:20–52:20-52](file://main/boards/common/esp32_camera.cc#L20-L52)
-- [lulu-esp32s3.cc:602–621:602-621](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L602-L621)
-- [audio_codec.h:14–16:14-16](file://main/audio/audio_codec.h#L14-L16)
-
 ## Conclusion
 The LULU board integrates a wide range of peripherals around the ESP32-S3 N16R8, leveraging dedicated buses and PSRAM for real-time performance. The board abstraction cleanly separates hardware concerns from application logic, enabling modular development and maintenance. Proper configuration of I2C/SPI/I2S, careful GPIO usage, and power management strategies are essential for reliable operation under real-time constraints.
 
@@ -418,17 +293,24 @@ The LULU board integrates a wide range of peripherals around the ESP32-S3 N16R8,
 - Camera: D0–D7, PCLK, VSYNC, HREF, SIOC, SIOD, XCLK
 - Laser: Dedicated GPIO output
 
-**Section sources**
-- [config.h:14–84:14-84](file://main/boards/lulu-esp32s3/config.h#L14-L84)
-
 ### Datasheets and References
 - GC9A01 LCD driver: Integrated via ESP-IDF panel driver.
 - ICM42670P IMU: I2C interface and register programming implemented in-board.
 - OV2640 Camera: DCI interface with ESP-IDF camera driver.
 - SY6970 PMIC: I2C-based charging/status monitoring interface.
 
-**Section sources**
-- [lulu-esp32s3.cc:114–119:114-119](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L114-L119)
-- [imu.cc:108–117:108-117](file://main/boards/lulu-esp32s3/imu.cc#L108-L117)
-- [esp32_camera.cc:20–34:20-34](file://main/boards/common/esp32_camera.cc#L20-L34)
-- [sy6970.h:6–21:6-21](file://main/boards/common/sy6970.h#L6-L21)
+## References
+- [UNRESOLVED: main/boards/lulu-esp32s3/config.h — review]
+- [config.json](../../../main/boards/puppy/config.json)
+- [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review]
+- [board.h](../../../main/boards/common/board.h)
+- [board.cc](../../../main/boards/common/board.cc)
+- [UNRESOLVED: main/boards/lulu-esp32s3/imu.h — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/imu.cc — review]
+- [esp32_camera.h](../../../main/boards/common/esp32_camera.h)
+- [esp32_camera.cc](../../../main/boards/common/esp32_camera.cc)
+- [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h)
+- [audio_codec.h](../../../main/audio/audio_codec.h)
+- [power_save_timer.h](../../../main/boards/common/power_save_timer.h)
+- [power_save_timer.cc](../../../main/boards/common/power_save_timer.cc)
+- [sy6970.h](../../../main/boards/common/sy6970.h)

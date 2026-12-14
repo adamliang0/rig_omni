@@ -1,12 +1,6 @@
 # Calibration and Zero-Position System
 
-<cite>
-**Referenced Files in This Document**
-- [xgo.h](file://main/boards/lulu-esp32s3/xgo.h)
-- [xgo.cc](file://main/boards/lulu-esp32s3/xgo.cc)
-- [lulu-esp32s3.cc](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc)
-- [xgo_action.cc](file://main/boards/lulu-esp32s3/xgo_action.cc)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -42,17 +36,7 @@ Lulu --> Actions
 XGO --> Actions
 ```
 
-**Diagram sources**
-- [lulu-esp32s3.cc:299-323](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L299-L323)
-- [xgo.cc:108-175](file://main/boards/lulu-esp32s3/xgo.cc#L108-L175)
-- [xgo_action.cc:95-110](file://main/boards/lulu-esp32s3/xgo_action.cc#L95-L110)
-
-**Section sources**
-- [xgo.h:1-74](file://main/boards/lulu-esp32s3/xgo.h#L1-L74)
-- [xgo.cc:1-200](file://main/boards/lulu-esp32s3/xgo.cc#L1-L200)
-- [lulu-esp32s3.cc:299-323](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L299-L323)
-- [xgo_action.cc:1-120](file://main/boards/lulu-esp32s3/xgo_action.cc#L1-L120)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.cc — review]*
 ## Core Components
 - Flash address for zero-position storage: FLASH_ZERO_POS_ADDR
 - Zero-position data structure: Motor.ZeroPos per servo
@@ -65,11 +49,6 @@ Key constants and types:
 - FLASH_ZERO_POS_ADDR: persistent storage address for zero positions
 - MOTOR_NUM: number of servos (five)
 - Motor struct: holds ID, desired/fb positions/speeds/torques, ZeroPos, and Load flag
-
-**Section sources**
-- [xgo.h:7-28](file://main/boards/lulu-esp32s3/xgo.h#L7-L28)
-- [xgo.cc:108-175](file://main/boards/lulu-esp32s3/xgo.cc#L108-L175)
-- [xgo_action.cc:95-110](file://main/boards/lulu-esp32s3/xgo_action.cc#L95-L110)
 
 ## Architecture Overview
 The calibration workflow is initiated via a three-click gesture on the device button. The system enters calibration mode, centers all servos, disables motion, and waits for the user to confirm completion by clicking three times again. Upon exit, the current feedback positions are written to flash as the new zero positions.
@@ -91,10 +70,7 @@ XGO->>XGO : Enable motors
 Board->>User : Show neutral emotion
 ```
 
-**Diagram sources**
-- [xgo.cc:410-472](file://main/boards/lulu-esp32s3/xgo.cc#L410-L472)
-- [lulu-esp32s3.cc:299-323](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L299-L323)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review]*
 ## Detailed Component Analysis
 
 ### Three-Click Calibration Workflow
@@ -111,12 +87,7 @@ EnterCalib --> WaitExit["Wait for triple-click to exit"]
 WaitExit --> ExitCalib
 ```
 
-**Diagram sources**
-- [xgo.cc:410-472](file://main/boards/lulu-esp32s3/xgo.cc#L410-L472)
-
-**Section sources**
-- [xgo.cc:410-472](file://main/boards/lulu-esp32s3/xgo.cc#L410-L472)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review]*
 ### Flash Memory Storage for Zero Positions
 - WriteZeroPos: Captures current feedback positions for all five servos, updates motor[].ZeroPos, erases a 4 KB region at FLASH_ZERO_POS_ADDR, and writes the array of positions.
 - ReadZeroPos: Reads the stored array from flash, validates each value against bounds, and either initializes defaults or applies the stored values to motor[].ZeroPos. Returns a boolean indicating success.
@@ -132,12 +103,7 @@ Enable --> Done(["Ready"])
 Calib --> Done
 ```
 
-**Diagram sources**
-- [xgo.cc:108-175](file://main/boards/lulu-esp32s3/xgo.cc#L108-L175)
-
-**Section sources**
-- [xgo.cc:108-175](file://main/boards/lulu-esp32s3/xgo.cc#L108-L175)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review]*
 ### Calibration State Management
 - calibrate_mode: Global flag toggled by triple-click logic and board-level calibration helpers.
 - Board-level calibration: The board’s Calibrate method supports explicit entry/exit via external commands and mirrors the triple-click behavior.
@@ -150,16 +116,7 @@ Normal --> Calibrating : "Enter calibration"
 Calibrating --> Normal : "Exit calibration"
 ```
 
-**Diagram sources**
-- [xgo.cc:410-472](file://main/boards/lulu-esp32s3/xgo.cc#L410-L472)
-- [lulu-esp32s3.cc:299-323](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L299-L323)
-- [lulu-esp32s3.cc:735-774](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L735-L774)
-
-**Section sources**
-- [xgo.cc:410-472](file://main/boards/lulu-esp32s3/xgo.cc#L410-L472)
-- [lulu-esp32s3.cc:299-323](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L299-L323)
-- [lulu-esp32s3.cc:735-774](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L735-L774)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review]*
 ### Relationship Between Calibration Data and Motor Control
 - Zero-position offsets: All desired positions are computed relative to ZeroPos. The actions layer adds offsets to ZeroPos, and the movement layer uses ZeroPos for gait calculations.
 - Feedback loop: Servo feedback positions update motor[].FbPos; these inform stall detection and diagnostics.
@@ -192,15 +149,7 @@ Actions --> Motor : "sets Desired positions"
 XGOControl --> Motor : "reads feedback, sends commands"
 ```
 
-**Diagram sources**
-- [xgo.h:17-28](file://main/boards/lulu-esp32s3/xgo.h#L17-L28)
-- [xgo_action.cc:95-110](file://main/boards/lulu-esp32s3/xgo_action.cc#L95-L110)
-- [xgo.cc:208-272](file://main/boards/lulu-esp32s3/xgo.cc#L208-L272)
-
-**Section sources**
-- [xgo_action.cc:95-110](file://main/boards/lulu-esp32s3/xgo_action.cc#L95-L110)
-- [xgo.cc:274-318](file://main/boards/lulu-esp32s3/xgo.cc#L274-L318)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/xgo.h — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review]*
 ### Calibration Verification and Error Recovery
 - ReadZeroPos validation: Values outside acceptable bounds are rejected; defaults are applied and false is returned.
 - InitZeroPos fallback: If ReadZeroPos fails, the system centers servos, enables calibration mode, and disables motion to prompt user calibration.
@@ -215,12 +164,7 @@ Bounds --> |No| Reject["Reject stored data<br/>Return false"]
 Bounds --> |Yes| Apply["Apply stored ZeroPos<br/>Return true"]
 ```
 
-**Diagram sources**
-- [xgo.cc:127-147](file://main/boards/lulu-esp32s3/xgo.cc#L127-L147)
-
-**Section sources**
-- [xgo.cc:127-147](file://main/boards/lulu-esp32s3/xgo.cc#L127-L147)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review]*
 ### User Workflows
 - Entering calibration:
   - Triple-click while idle to center servos and enter calibration mode.
@@ -230,18 +174,10 @@ Bounds --> |Yes| Apply["Apply stored ZeroPos<br/>Return true"]
 - Board-level control:
   - An explicit Calibrate API allows entry/exit without physical button clicks.
 
-**Section sources**
-- [xgo.cc:410-472](file://main/boards/lulu-esp32s3/xgo.cc#L410-L472)
-- [lulu-esp32s3.cc:299-323](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L299-L323)
-
 ### Maintaining Calibration Integrity Across Firmware Updates
 - Flash address: Zero positions are stored at a fixed address. Ensure the partition layout preserves this address across builds.
 - Validation: ReadZeroPos bounds-checks stored values; if invalid, defaults are used and calibration is prompted.
 - Best practice: Do not alter the zero-position storage layout without updating ReadZeroPos validation and migration logic.
-
-**Section sources**
-- [xgo.h:7-8](file://main/boards/lulu-esp32s3/xgo.h#L7-L8)
-- [xgo.cc:127-147](file://main/boards/lulu-esp32s3/xgo.cc#L127-L147)
 
 ## Dependency Analysis
 - xgo.cc depends on:
@@ -264,22 +200,12 @@ Board --> XGO
 XGO --> Actions["xgo_action.cc"]
 ```
 
-**Diagram sources**
-- [xgo.cc:1-20](file://main/boards/lulu-esp32s3/xgo.cc#L1-L20)
-- [lulu-esp32s3.cc:735-774](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L735-L774)
-- [xgo_action.cc:95-110](file://main/boards/lulu-esp32s3/xgo_action.cc#L95-L110)
-
-**Section sources**
-- [xgo.cc:1-20](file://main/boards/lulu-esp32s3/xgo.cc#L1-L20)
-- [lulu-esp32s3.cc:735-774](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L735-L774)
-- [xgo_action.cc:95-110](file://main/boards/lulu-esp32s3/xgo_action.cc#L95-L110)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.cc — review]*
 ## Performance Considerations
 - Flash operations: Erase and write are performed once per calibration exit. Minimize frequency of writes to prolong flash life.
 - UART throughput: Servo state reads are rate-limited; ensure adequate delays to avoid overwhelming the bus.
 - Stall detection: Debounce and cooldown thresholds prevent false positives and reduce unnecessary callbacks.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 Common issues and resolutions:
@@ -294,9 +220,11 @@ Common issues and resolutions:
 - Unexpected servo behavior:
   - Inspect feedback positions and torque thresholds for stall detection triggers.
 
-**Section sources**
-- [xgo.cc:127-175](file://main/boards/lulu-esp32s3/xgo.cc#L127-L175)
-- [xgo.cc:410-472](file://main/boards/lulu-esp32s3/xgo.cc#L410-L472)
-
 ## Conclusion
 The three-click calibration system provides a robust, user-friendly mechanism to establish precise zero positions for all five servos. By combining a guided workflow, persistent flash storage, and clear state management, the system ensures reliable operation and recoverable calibration failures. Integrating zero-position offsets into movement and action logic guarantees consistent behavior across all control modes.
+
+## References
+- [UNRESOLVED: main/boards/lulu-esp32s3/xgo.h — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.cc — review]

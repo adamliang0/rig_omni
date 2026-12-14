@@ -1,22 +1,6 @@
 # State Management
 
-<cite>
-**Referenced Files in This Document**
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-- [main.js](file://docs/xiaolu-mini/main.js)
-- [App.vue](file://docs/xiaolu-mini/App.vue)
-- [login.vue](file://docs/xiaolu-mini/pages/login/login.vue)
-- [profile.vue](file://docs/xiaolu-mini/pages/profile/profile.vue)
-- [agent-list.vue](file://docs/xiaolu-mini/pages/agent-list/agent-list.vue)
-- [agent-selection.vue](file://docs/xiaolu-mini/pages/agent-selection/agent-selection.vue)
-- [diary.vue](file://docs/xiaolu-mini/pages/diary/diary.vue)
-- [theme.js](file://docs/xiaolu-mini/mixins/theme.js)
-- [index.scss](file://docs/xiaolu-mini/themes/index.scss)
-- [blue.scss](file://docs/xiaolu-mini/themes/blue.scss)
-- [green.scss](file://docs/xiaolu-mini/themes/green.scss)
-- [cyberpunk.scss](file://docs/xiaolu-mini/themes/cyberpunk.scss)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -72,27 +56,7 @@ ThemesIndex --> Green
 ThemesIndex --> Cyberpunk
 ```
 
-**Diagram sources**
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-- [main.js](file://docs/xiaolu-mini/main.js)
-- [App.vue](file://docs/xiaolu-mini/App.vue)
-- [login.vue](file://docs/xiaolu-mini/pages/login/login.vue)
-- [profile.vue](file://docs/xiaolu-mini/pages/profile/profile.vue)
-- [agent-list.vue](file://docs/xiaolu-mini/pages/agent-list/agent-list.vue)
-- [agent-selection.vue](file://docs/xiaolu-mini/pages/agent-selection/agent-selection.vue)
-- [diary.vue](file://docs/xiaolu-mini/pages/diary/diary.vue)
-- [index.scss](file://docs/xiaolu-mini/themes/index.scss)
-- [blue.scss](file://docs/xiaolu-mini/themes/blue.scss)
-- [green.scss](file://docs/xiaolu-mini/themes/green.scss)
-- [cyberpunk.scss](file://docs/xiaolu-mini/themes/cyberpunk.scss)
-
-**Section sources**
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-- [main.js](file://docs/xiaolu-mini/main.js)
-- [App.vue](file://docs/xiaolu-mini/App.vue)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/store/index.js — review], [UNRESOLVED: docs/xiaolu-mini/store/modules/theme.js — review], [UNRESOLVED: docs/xiaolu-mini/main.js — review], [UNRESOLVED: docs/xiaolu-mini/App.vue — review], [UNRESOLVED: docs/xiaolu-mini/pages/login/login.vue — review], [UNRESOLVED: docs/xiaolu-mini/pages/profile/profile.vue — review], [UNRESOLVED: docs/xiaolu-mini/pages/agent-list/agent-list.vue — review], [UNRESOLVED: docs/xiaolu-mini/pages/agent-selection/agent-selection.vue — review], [UNRESOLVED: docs/xiaolu-mini/pages/diary/diary.vue — review], [UNRESOLVED: docs/xiaolu-mini/themes/index.scss — review], [UNRESOLVED: docs/xiaolu-mini/themes/blue.scss — review], [UNRESOLVED: docs/xiaolu-mini/themes/green.scss — review], [UNRESOLVED: docs/xiaolu-mini/themes/cyberpunk.scss — review]*
 ## Core Components
 - Root Store: Initializes the Vuex store with modules and plugins. It exposes state, getters, actions, and mutations for global consumption.
 - Theme Module: Encapsulates theme-related state, getters, mutations, and actions for switching and persisting themes.
@@ -104,12 +68,6 @@ Key responsibilities:
 - Centralized state management for theme selection and persistence.
 - Reactive UI updates triggered by state changes.
 - Cross-page state synchronization for theme preferences.
-
-**Section sources**
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-- [main.js](file://docs/xiaolu-mini/main.js)
-- [App.vue](file://docs/xiaolu-mini/App.vue)
 
 ## Architecture Overview
 The store architecture follows a unidirectional data flow:
@@ -131,10 +89,7 @@ Mutations->>Store : "update state.theme.current"
 Store-->>Comp : "reactive update in computed/state"
 ```
 
-**Diagram sources**
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/store/index.js — review], [UNRESOLVED: docs/xiaolu-mini/store/modules/theme.js — review]*
 ## Detailed Component Analysis
 
 ### Root Store (index.js)
@@ -147,9 +102,6 @@ Usage patterns:
 - Access theme state: Use store.state.theme.current.
 - Dispatch theme actions: Use store.dispatch('theme/setTheme', payload).
 - Commit theme mutations: Use store.commit('theme/SET_THEME', payload).
-
-**Section sources**
-- [index.js](file://docs/xiaolu-mini/store/index.js)
 
 ### Theme Module (modules/theme.js)
 - State: Holds the current theme identifier.
@@ -165,9 +117,6 @@ Reactive UI integration:
 - Components access store.state.theme.current to apply theme-specific styles.
 - Changes propagate automatically due to Vuex reactivity.
 
-**Section sources**
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-
 ### Theme Mixin and Styles (mixins/theme.js, themes/*.scss)
 - Theme Mixin: Provides reusable logic for applying theme classes or computed styles across components.
 - Theme Styles: Defines color palettes and style variants for blue, green, and cyberpunk themes, imported via themes/index.scss.
@@ -175,13 +124,6 @@ Reactive UI integration:
 Integration:
 - Components import the theme mixin and SCSS to render theme-consistent UI.
 - Theme module state drives which variant is active.
-
-**Section sources**
-- [theme.js](file://docs/xiaolu-mini/mixins/theme.js)
-- [index.scss](file://docs/xiaolu-mini/themes/index.scss)
-- [blue.scss](file://docs/xiaolu-mini/themes/blue.scss)
-- [green.scss](file://docs/xiaolu-mini/themes/green.scss)
-- [cyberpunk.scss](file://docs/xiaolu-mini/themes/cyberpunk.scss)
 
 ### Component Examples
 
@@ -194,31 +136,18 @@ Implementation notes:
 - Use mapState/mapGetters for concise access to store state.
 - Use mapActions to bind action handlers to UI events.
 
-**Section sources**
-- [login.vue](file://docs/xiaolu-mini/pages/login/login.vue)
-
 #### Profile Page (pages/profile/profile.vue)
 - Displays user profile information sourced from store.
 - Allows theme switching via dispatched actions.
 - Persists theme preference automatically through the theme module.
 
-**Section sources**
-- [profile.vue](file://docs/xiaolu-mini/pages/profile/profile.vue)
-
 #### Agent List and Selection (pages/agent-list/agent-list.vue, pages/agent-selection/agent-selection.vue)
 - Navigates between lists and selections while maintaining theme consistency.
 - Uses theme state to apply appropriate styles to list items and selection indicators.
 
-**Section sources**
-- [agent-list.vue](file://docs/xiaolu-mini/pages/agent-list/agent-list.vue)
-- [agent-selection.vue](file://docs/xiaolu-mini/pages/agent-selection/agent-selection.vue)
-
 #### Diary Page (pages/diary/diary.vue)
 - Renders diary entries with theme-appropriate visuals.
 - Dispatches actions to update diary-related state and reflects changes reactively.
-
-**Section sources**
-- [diary.vue](file://docs/xiaolu-mini/pages/diary/diary.vue)
 
 ### State Persistence Across Browser Refreshes
 - Persistence Plugin: The root store includes a persistence plugin that serializes store state and restores it on initialization.
@@ -229,28 +158,16 @@ Best practices:
 - Ensure sensitive data is encrypted before persisting.
 - Use selective persistence to avoid storing large or volatile data.
 
-**Section sources**
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-
 ### State Reset Procedures
 - Reset Theme: Dispatch the theme module's reset action to revert to a default theme.
 - Reset Store: Invoke a store-level reset action that clears module state and reinitializes defaults.
 - UI Reset: Components should reinitialize local state and rebind watchers after store reset.
-
-**Section sources**
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-- [index.js](file://docs/xiaolu-mini/store/index.js)
 
 ### Debugging Techniques for State-Related Issues
 - Enable DevTools: Use Vue DevTools to inspect store state, actions, and mutations.
 - Logging: Add logging in actions and mutations to trace state transitions.
 - Breakpoints: Set breakpoints in action handlers to inspect payloads and pre/post state.
 - Snapshot Testing: Periodically snapshot store state to compare differences across runs.
-
-**Section sources**
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
 
 ## Dependency Analysis
 The store depends on:
@@ -267,19 +184,7 @@ Components["Pages (login, profile, agent-list, agent-selection, diary)"] --> Sto
 AppLayer["App Layer (main.js, App.vue)"] --> Store
 ```
 
-**Diagram sources**
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-- [main.js](file://docs/xiaolu-mini/main.js)
-- [App.vue](file://docs/xiaolu-mini/App.vue)
-- [index.scss](file://docs/xiaolu-mini/themes/index.scss)
-
-**Section sources**
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-- [main.js](file://docs/xiaolu-mini/main.js)
-- [App.vue](file://docs/xiaolu-mini/App.vue)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/store/index.js — review], [UNRESOLVED: docs/xiaolu-mini/store/modules/theme.js — review], [UNRESOLVED: docs/xiaolu-mini/main.js — review], [UNRESOLVED: docs/xiaolu-mini/App.vue — review], [UNRESOLVED: docs/xiaolu-mini/themes/index.scss — review]*
 ## Performance Considerations
 - Minimize Re-renders: Use getters to compute derived state and avoid unnecessary recomputation.
 - Batch Updates: Group related mutations to reduce re-render cycles.
@@ -293,9 +198,21 @@ Common issues and resolutions:
 - Action not firing: Confirm action names match module namespace and that dispatch targets the correct module.
 - Memory leaks: Avoid retaining references to store instances; rely on Vue's lifecycle hooks for cleanup.
 
-**Section sources**
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-
 ## Conclusion
 The Vuex-based state management system provides a centralized, predictable way to manage theme state, device state tracking, and user session persistence. By organizing state into modules, using clear actions and mutations, and leveraging persistence, the application achieves consistent behavior across components and resilient state continuity across sessions. Following the recommended patterns and debugging techniques ensures maintainable and reliable state handling.
+
+## References
+- [UNRESOLVED: docs/xiaolu-mini/store/index.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/store/modules/theme.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/main.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/App.vue — review]
+- [UNRESOLVED: docs/xiaolu-mini/pages/login/login.vue — review]
+- [UNRESOLVED: docs/xiaolu-mini/pages/profile/profile.vue — review]
+- [UNRESOLVED: docs/xiaolu-mini/pages/agent-list/agent-list.vue — review]
+- [UNRESOLVED: docs/xiaolu-mini/pages/agent-selection/agent-selection.vue — review]
+- [UNRESOLVED: docs/xiaolu-mini/pages/diary/diary.vue — review]
+- [UNRESOLVED: docs/xiaolu-mini/mixins/theme.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/themes/index.scss — review]
+- [UNRESOLVED: docs/xiaolu-mini/themes/blue.scss — review]
+- [UNRESOLVED: docs/xiaolu-mini/themes/green.scss — review]
+- [UNRESOLVED: docs/xiaolu-mini/themes/cyberpunk.scss — review]

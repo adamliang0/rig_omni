@@ -1,16 +1,6 @@
 # Queue System and Data Flow
 
-<cite>
-**Referenced Files in This Document**
-- [audio_service.h](file://main/audio/audio_service.h)
-- [audio_service.cc](file://main/audio/audio_service.cc)
-- [protocol.h](file://main/protocols/protocol.h)
-- [audio_processor.h](file://main/audio/audio_processor.h)
-- [wake_word.h](file://main/audio/wake_word.h)
-- [audio_codec.h](file://main/audio/audio_codec.h)
-- [box_audio_codec.h](file://main/audio/codecs/box_audio_codec.h)
-- [esp_audio_types.h](file://managed_components/espressif__esp_audio_codec/include/esp_audio_types.h)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -34,12 +24,12 @@ It also documents the AudioTask structure, the AudioStreamPacket format, timesta
 
 ## Project Structure
 The AudioService lives under main/audio and collaborates with protocol definitions, audio processors, wake word detection, and the audio codec subsystem. The relevant files are:
-- AudioService interface and declarations: [audio_service.h](file://main/audio/audio_service.h)
-- AudioService implementation and queue logic: [audio_service.cc](file://main/audio/audio_service.cc)
-- Packet format definition: [protocol.h](file://main/protocols/protocol.h)
-- Processor and wake word interfaces: [audio_processor.h](file://main/audio/audio_processor.h), [wake_word.h](file://main/audio/wake_word.h)
-- Audio codec base class and platform-specific codec: [audio_codec.h](file://main/audio/audio_codec.h), [box_audio_codec.h](file://main/audio/codecs/box_audio_codec.h)
-- Audio constants and types used by the codec library: [esp_audio_types.h](file://managed_components/espressif__esp_audio_codec/include/esp_audio_types.h)
+- AudioService interface and declarations: [audio_service.h](../../../../main/audio/audio_service.h)
+- AudioService implementation and queue logic: [audio_service.cc](../../../../main/audio/audio_service.cc)
+- Packet format definition: [protocol.h](../../../../main/protocols/protocol.h)
+- Processor and wake word interfaces: [audio_processor.h](../../../../main/audio/audio_processor.h), [wake_word.h](../../../../main/audio/wake_word.h)
+- Audio codec base class and platform-specific codec: [audio_codec.h](../../../../main/audio/audio_codec.h), [box_audio_codec.h](../../../../main/audio/codecs/box_audio_codec.h)
+- Audio constants and types used by the codec library: [UNRESOLVED: managed_components/espressif__esp_audio_codec/include/esp_audio_types.h — review]
 
 ```mermaid
 graph TB
@@ -61,20 +51,7 @@ AS --> AC
 AS -. optional .-> AD
 ```
 
-**Diagram sources**
-- [audio_service.h](file://main/audio/audio_service.h)
-- [audio_service.cc](file://main/audio/audio_service.cc)
-- [protocol.h](file://main/protocols/protocol.h)
-- [audio_processor.h](file://main/audio/audio_processor.h)
-- [wake_word.h](file://main/audio/wake_word.h)
-- [audio_codec.h](file://main/audio/audio_codec.h)
-- [box_audio_codec.h](file://main/audio/codecs/box_audio_codec.h)
-
-**Section sources**
-- [audio_service.h](file://main/audio/audio_service.h)
-- [audio_service.cc](file://main/audio/audio_service.cc)
-- [protocol.h](file://main/protocols/protocol.h)
-
+*Source: [audio_service.h](../../../../main/audio/audio_service.h), [audio_service.cc](../../../../main/audio/audio_service.cc), [protocol.h](../../../../main/protocols/protocol.h), [audio_processor.h](../../../../main/audio/audio_processor.h), [wake_word.h](../../../../main/audio/wake_word.h), [audio_codec.h](../../../../main/audio/audio_codec.h), [box_audio_codec.h](../../../../main/audio/codecs/box_audio_codec.h)*
 ## Core Components
 - AudioService: Central coordinator managing four queues, three tasks, and Opus encoding/decoding. It exposes APIs to push/pop packets, start/stop services, and toggle operational modes (testing, wake word, audio processor).
 - AudioTask: Encapsulates PCM frames and metadata for encoding. Fields include type, PCM vector, and timestamp.
@@ -87,11 +64,6 @@ Key queue definitions and limits:
 - audio_playback_queue_: Decoded PCM frames ready for output. Limited by MAX_PLAYBACK_TASKS_IN_QUEUE.
 - audio_testing_queue_: Captured PCM frames during testing mode. Limited by AUDIO_TESTING_MAX_DURATION_MS / OPUS_FRAME_DURATION_MS.
 - timestamp_queue_: Tracks timestamps for server AEC alignment, capped by MAX_TIMESTAMPS_IN_QUEUE.
-
-**Section sources**
-- [audio_service.h](file://main/audio/audio_service.h)
-- [audio_service.cc](file://main/audio/audio_service.cc)
-- [protocol.h](file://main/protocols/protocol.h)
 
 ## Architecture Overview
 The system follows a classic producer-consumer model with three concurrent tasks:
@@ -117,10 +89,7 @@ CodecT->>SendQ : "AudioStreamPacket (Opus)"
 Output->>Codec : "PCM frames"
 ```
 
-**Diagram sources**
-- [audio_service.cc](file://main/audio/audio_service.cc)
-- [audio_service.h](file://main/audio/audio_service.h)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.h](../../../../main/audio/audio_service.h)*
 ## Detailed Component Analysis
 
 ### AudioService Queues and Operations
@@ -159,13 +128,7 @@ Notify --> End(["Return"])
 Wait --> CheckLimit
 ```
 
-**Diagram sources**
-- [audio_service.cc](file://main/audio/audio_service.cc)
-
-**Section sources**
-- [audio_service.cc](file://main/audio/audio_service.cc)
-- [audio_service.h](file://main/audio/audio_service.h)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc)*
 ### AudioTask and AudioStreamPacket
 - AudioTask fields:
   - type: Determines downstream routing (encode/send vs encode/testing).
@@ -193,14 +156,7 @@ class AudioStreamPacket {
 }
 ```
 
-**Diagram sources**
-- [audio_service.h](file://main/audio/audio_service.h)
-- [protocol.h](file://main/protocols/protocol.h)
-
-**Section sources**
-- [audio_service.h](file://main/audio/audio_service.h)
-- [protocol.h](file://main/protocols/protocol.h)
-
+*Source: [audio_service.h](../../../../main/audio/audio_service.h), [protocol.h](../../../../main/protocols/protocol.h)*
 ### Producer-Consumer Patterns and Synchronization
 - Mutex and condition variable:
   - audio_queue_mutex_: Guards all queue operations.
@@ -227,12 +183,7 @@ Consumer->>Q : "Pop item"
 Consumer->>CV : "Notify all"
 ```
 
-**Diagram sources**
-- [audio_service.cc](file://main/audio/audio_service.cc)
-
-**Section sources**
-- [audio_service.cc](file://main/audio/audio_service.cc)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc)*
 ### Operational Modes and Queue State Management
 - Testing mode:
   - Enabling sets event flag; AudioInputTask produces AudioTask items and enqueues to audio_testing_queue_.
@@ -259,12 +210,7 @@ WW --> Produce["Produce AudioTask to encode queue"]
 Produce --> ResetResample["Reset resampler on mode switch"]
 ```
 
-**Diagram sources**
-- [audio_service.cc](file://main/audio/audio_service.cc)
-
-**Section sources**
-- [audio_service.cc](file://main/audio/audio_service.cc)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc)*
 ### Timestamp Management
 - Timestamp assignment:
   - When pushing to send queue, the oldest timestamp is taken from timestamp_queue_ if within MAX_TIMESTAMPS_IN_QUEUE bounds.
@@ -273,10 +219,6 @@ Produce --> ResetResample["Reset resampler on mode switch"]
 - Playback and AEC:
   - AudioOutputTask records timestamps for server AEC when present.
   - OpusCodecTask preserves timestamp from incoming packet to outgoing AudioTask.
-
-**Section sources**
-- [audio_service.cc](file://main/audio/audio_service.cc)
-- [audio_service.h](file://main/audio/audio_service.h)
 
 ## Dependency Analysis
 - Internal dependencies:
@@ -296,18 +238,7 @@ AS --> PT["Protocol (AudioStreamPacket)"]
 AS --> ET["esp_audio_types.h"]
 ```
 
-**Diagram sources**
-- [audio_service.h](file://main/audio/audio_service.h)
-- [audio_service.cc](file://main/audio/audio_service.cc)
-- [protocol.h](file://main/protocols/protocol.h)
-- [esp_audio_types.h](file://managed_components/espressif__esp_audio_codec/include/esp_audio_types.h)
-
-**Section sources**
-- [audio_service.h](file://main/audio/audio_service.h)
-- [audio_service.cc](file://main/audio/audio_service.cc)
-- [protocol.h](file://main/protocols/protocol.h)
-- [esp_audio_types.h](file://managed_components/espressif__esp_audio_codec/include/esp_audio_types.h)
-
+*Source: [audio_service.h](../../../../main/audio/audio_service.h), [audio_service.cc](../../../../main/audio/audio_service.cc), [protocol.h](../../../../main/protocols/protocol.h), [UNRESOLVED: managed_components/espressif__esp_audio_codec/include/esp_audio_types.h — review]*
 ## Performance Considerations
 - Queue sizing:
   - Tune MAX_ENCODE_TASKS_IN_QUEUE to balance CPU load and latency; too small causes backpressure, too large increases memory footprint.
@@ -325,7 +256,6 @@ AS --> ET["esp_audio_types.h"]
 - Power and idle behavior:
   - Audio power timer disables codec input/output after timeout to save power; queue operations update last input/output timestamps.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 - Symptoms: Stalled send queue or decode queue.
@@ -344,9 +274,15 @@ AS --> ET["esp_audio_types.h"]
   - Causes: Excess timestamps exceeding MAX_TIMESTAMPS_IN_QUEUE.
   - Actions: Ensure timely consumption of timestamp_queue_ and avoid long stalls in encode pipeline.
 
-**Section sources**
-- [audio_service.cc](file://main/audio/audio_service.cc)
-- [audio_service.h](file://main/audio/audio_service.h)
-
 ## Conclusion
 The AudioService queue system cleanly separates concerns across three tasks and four queues, using robust synchronization primitives to coordinate producers and consumers. By carefully tuning queue sizes, leveraging move semantics, and monitoring queue depths, the system achieves predictable latency and throughput for both capture and playback paths. Proper handling of operational modes and timestamp management ensures compatibility with server-side AEC and efficient resource utilization.
+
+## References
+- [audio_service.h](../../../../main/audio/audio_service.h)
+- [audio_service.cc](../../../../main/audio/audio_service.cc)
+- [protocol.h](../../../../main/protocols/protocol.h)
+- [audio_processor.h](../../../../main/audio/audio_processor.h)
+- [wake_word.h](../../../../main/audio/wake_word.h)
+- [audio_codec.h](../../../../main/audio/audio_codec.h)
+- [box_audio_codec.h](../../../../main/audio/codecs/box_audio_codec.h)
+- [UNRESOLVED: managed_components/espressif__esp_audio_codec/include/esp_audio_types.h — review]

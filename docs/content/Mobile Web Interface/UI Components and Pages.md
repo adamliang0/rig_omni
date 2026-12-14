@@ -1,16 +1,6 @@
 # UI Components and Pages
 
-<cite>
-**Referenced Files in This Document**
-- [App.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/App.vue)
-- [index.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/pages/index.vue)
-- [CameraCard.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/components/CameraCard.vue)
-- [router/index.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/router/index.ts)
-- [plugins/index.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/index.ts)
-- [store/mainstore.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/store/mainstore.ts)
-- [vuetify.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/vuetify.ts)
-- [main.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/main.ts)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -45,26 +35,7 @@ B --> G["store/mainstore.ts<br/>Global state"]
 D --> H["components/CameraCard.vue<br/>Reusable UI component"]
 ```
 
-**Diagram sources**
-- [main.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/main.ts)
-- [App.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/App.vue)
-- [router/index.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/router/index.ts)
-- [index.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/pages/index.vue)
-- [plugins/index.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/index.ts)
-- [vuetify.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/vuetify.ts)
-- [store/mainstore.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/store/mainstore.ts)
-- [CameraCard.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/components/CameraCard.vue)
-
-**Section sources**
-- [main.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/main.ts)
-- [App.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/App.vue)
-- [router/index.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/router/index.ts)
-- [index.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/pages/index.vue)
-- [plugins/index.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/index.ts)
-- [vuetify.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/vuetify.ts)
-- [store/mainstore.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/store/mainstore.ts)
-- [CameraCard.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/components/CameraCard.vue)
-
+*Source: [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/main.ts — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/App.vue — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/router/index.ts — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/pages/index.vue — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/index.ts — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/vuetify.ts — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/store/mainstore.ts — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/components/CameraCard.vue — review]*
 ## Core Components
 - Application shell: The root component sets up the app lifecycle and hosts routes.
 - Home page: A minimal page component demonstrating content rendering.
@@ -80,14 +51,6 @@ Key responsibilities:
 - router/index.ts: Defines navigable routes.
 - plugins/index.ts: Registers plugins such as Vuetify.
 - store/mainstore.ts: Provides global state access.
-
-**Section sources**
-- [App.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/App.vue)
-- [index.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/pages/index.vue)
-- [CameraCard.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/components/CameraCard.vue)
-- [router/index.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/router/index.ts)
-- [plugins/index.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/index.ts)
-- [store/mainstore.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/store/mainstore.ts)
 
 ## Architecture Overview
 The frontend follows a layered architecture:
@@ -124,16 +87,7 @@ RT --> P1
 P1 --> C1
 ```
 
-**Diagram sources**
-- [main.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/main.ts)
-- [App.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/App.vue)
-- [router/index.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/router/index.ts)
-- [store/mainstore.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/store/mainstore.ts)
-- [index.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/pages/index.vue)
-- [plugins/index.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/index.ts)
-- [vuetify.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/vuetify.ts)
-- [CameraCard.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/components/CameraCard.vue)
-
+*Source: [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/main.ts — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/App.vue — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/router/index.ts — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/store/mainstore.ts — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/pages/index.vue — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/index.ts — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/vuetify.ts — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/components/CameraCard.vue — review]*
 ## Detailed Component Analysis
 
 ### Application Shell and Entry Point
@@ -144,10 +98,6 @@ Implementation highlights:
 - Entry point wiring and mounting logic.
 - Root component composition and plugin registration.
 
-**Section sources**
-- [main.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/main.ts)
-- [App.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/App.vue)
-
 ### Home Page
 - The home page demonstrates basic content rendering and serves as the primary route target.
 - It can host reusable components and act as a container for page-specific logic.
@@ -155,9 +105,6 @@ Implementation highlights:
 Composition patterns:
 - Use the root component’s slot/container to render page content.
 - Compose reusable components inside the page for consistent UI.
-
-**Section sources**
-- [index.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/pages/index.vue)
 
 ### Reusable UI Component: Camera Card
 - Purpose: Present camera-related information and actions in a consistent way.
@@ -173,12 +120,7 @@ class CameraCardVue {
 }
 ```
 
-**Diagram sources**
-- [CameraCard.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/components/CameraCard.vue)
-
-**Section sources**
-- [CameraCard.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/components/CameraCard.vue)
-
+*Source: [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/components/CameraCard.vue — review]*
 ### Routing and Navigation Patterns
 - Routes are centralized to ensure predictable navigation and easy maintenance.
 - Navigation patterns should remain consistent across pages to improve usability.
@@ -197,14 +139,7 @@ C-->>P : "Emit event"
 P-->>R : "Optional navigation or state update"
 ```
 
-**Diagram sources**
-- [router/index.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/router/index.ts)
-- [index.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/pages/index.vue)
-- [CameraCard.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/components/CameraCard.vue)
-
-**Section sources**
-- [router/index.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/router/index.ts)
-
+*Source: [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/router/index.ts — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/pages/index.vue — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/components/CameraCard.vue — review]*
 ### Plugin System and UI Framework Integration
 - Plugins are registered centrally to avoid duplication and ensure consistent initialization.
 - The UI framework plugin can extend component capabilities and provide standardized UI primitives.
@@ -213,10 +148,6 @@ Integration points:
 - Plugin registry imports and initialization.
 - UI framework plugin configuration and availability.
 
-**Section sources**
-- [plugins/index.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/index.ts)
-- [vuetify.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/vuetify.ts)
-
 ### Global State Management
 - A simple store module provides shared state access across components.
 - State updates should be explicit and scoped to minimize coupling.
@@ -224,9 +155,6 @@ Integration points:
 Usage patterns:
 - Access state in pages and components.
 - Dispatch actions or mutations to update shared state.
-
-**Section sources**
-- [store/mainstore.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/store/mainstore.ts)
 
 ## Dependency Analysis
 The frontend exhibits low coupling and high cohesion:
@@ -246,26 +174,7 @@ ROUTER --> PAGE["pages/index.vue"]
 PAGE --> CAMCARD["components/CameraCard.vue"]
 ```
 
-**Diagram sources**
-- [main.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/main.ts)
-- [App.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/App.vue)
-- [router/index.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/router/index.ts)
-- [plugins/index.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/index.ts)
-- [vuetify.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/vuetify.ts)
-- [store/mainstore.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/store/mainstore.ts)
-- [index.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/pages/index.vue)
-- [CameraCard.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/components/CameraCard.vue)
-
-**Section sources**
-- [main.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/main.ts)
-- [App.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/App.vue)
-- [router/index.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/router/index.ts)
-- [plugins/index.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/index.ts)
-- [vuetify.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/vuetify.ts)
-- [store/mainstore.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/store/mainstore.ts)
-- [index.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/pages/index.vue)
-- [CameraCard.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/components/CameraCard.vue)
-
+*Source: [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/main.ts — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/App.vue — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/router/index.ts — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/index.ts — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/vuetify.ts — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/store/mainstore.ts — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/pages/index.vue — review], [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/components/CameraCard.vue — review]*
 ## Performance Considerations
 - Keep component props shallow and typed to reduce re-render overhead.
 - Use lazy loading for heavy components or images within pages.
@@ -280,11 +189,15 @@ Common issues and resolutions:
 - Component not receiving props: Check prop definitions and event emissions in reusable components.
 - State not updating: Ensure state updates are dispatched via the store module and that components subscribe to state changes.
 
-**Section sources**
-- [router/index.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/router/index.ts)
-- [plugins/index.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/index.ts)
-- [store/mainstore.ts](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/store/mainstore.ts)
-- [CameraCard.vue](file://managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/components/CameraCard.vue)
-
 ## Conclusion
 The uni-app frontend follows a clean, modular structure with a clear separation of concerns. The root component orchestrates plugins and routing, pages compose reusable components, and global state supports shared data. By adhering to consistent navigation patterns, component contracts, and plugin integration, the application remains maintainable and scalable across iOS and Android deployments.
+
+## References
+- [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/App.vue — review]
+- [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/pages/index.vue — review]
+- [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/components/CameraCard.vue — review]
+- [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/router/index.ts — review]
+- [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/index.ts — review]
+- [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/store/mainstore.ts — review]
+- [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/plugins/vuetify.ts — review]
+- [UNRESOLVED: managed_components/espressif__esp_video/examples/simple_video_server/frontend/src/main.ts — review]

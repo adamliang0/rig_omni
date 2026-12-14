@@ -1,23 +1,6 @@
 # LVGL Graphics Framework
 
-<cite>
-**Referenced Files in This Document**
-- [lvgl_display.h](file://main/display/lvgl_display/lvgl_display.h)
-- [lvgl_display.cc](file://main/display/lvgl_display/lvgl_display.cc)
-- [lvgl_font.h](file://main/display/lvgl_display/lvgl_font.h)
-- [lvgl_font.cc](file://main/display/lvgl_display/lvgl_font.cc)
-- [lvgl_image.h](file://main/display/lvgl_display/lvgl_image.h)
-- [lvgl_image.cc](file://main/display/lvgl_display/lvgl_image.cc)
-- [lvgl_theme.h](file://main/display/lvgl_display/lvgl_theme.h)
-- [lvgl_theme.cc](file://main/display/lvgl_display/lvgl_theme.cc)
-- [lvgl_gif.h](file://main/display/lvgl_display/gif/lvgl_gif.h)
-- [lvgl_gif.cc](file://main/display/lvgl_display/gif/lvgl_gif.cc)
-- [jpeg_to_image.h](file://main/display/lvgl_display/jpg/jpeg_to_image.h)
-- [jpeg_to_image.c](file://main/display/lvgl_display/jpg/jpeg_to_image.c)
-- [emoji_collection.h](file://main/display/lvgl_display/emoji_collection.h)
-- [emoji_collection.cc](file://main/display/lvgl_display/emoji_collection.cc)
-- [display.h](file://main/display/display.h)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -67,20 +50,7 @@ TH --> F
 TH --> I
 ```
 
-**Diagram sources**
-- [display.h:28-65](file://main/display/display.h#L28-L65)
-- [lvgl_display.h:15-50](file://main/display/lvgl_display/lvgl_display.h#L15-L50)
-- [lvgl_font.h:6-31](file://main/display/lvgl_display/lvgl_font.h#L6-L31)
-- [lvgl_image.h:7-52](file://main/display/lvgl_display/lvgl_image.h#L7-L52)
-- [lvgl_gif.h:13-117](file://main/display/lvgl_display/gif/lvgl_gif.h#L13-L117)
-- [jpeg_to_image.h:10-56](file://main/display/lvgl_display/jpg/jpeg_to_image.h#L10-L56)
-- [emoji_collection.h:14-32](file://main/display/lvgl_display/emoji_collection.h#L14-L32)
-- [lvgl_theme.h:14-94](file://main/display/lvgl_display/lvgl_theme.h#L14-L94)
-
-**Section sources**
-- [display.h:28-65](file://main/display/display.h#L28-L65)
-- [lvgl_display.h:15-50](file://main/display/lvgl_display/lvgl_display.h#L15-L50)
-
+*Source: [display.h](../../../main/display/display.h), [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h), [lvgl_font.h](../../../main/display/lvgl_display/lvgl_font.h), [lvgl_image.h](../../../main/display/lvgl_display/lvgl_image.h), [lvgl_gif.h](../../../main/display/lvgl_display/gif/lvgl_gif.h), [jpeg_to_image.h](../../../main/display/lvgl_display/jpg/jpeg_to_image.h), [emoji_collection.h](../../../main/display/lvgl_display/emoji_collection.h), [lvgl_theme.h](../../../main/display/lvgl_display/lvgl_theme.h)*
 ## Core Components
 - LvglDisplay: Extends the base Display interface to integrate LVGL rendering, manage status bar widgets, notifications, power-save mode, and snapshot-to-JPEG capture. It uses a power management lock and an LVGL timer for notification visibility transitions.
 - LvglFont: Abstracts LVGL font providers, with built-in and cbin-backed implementations.
@@ -89,15 +59,6 @@ TH --> I
 - JPEG Decoder: Hardware-accelerated and software fallback JPEG decoding to RGB565 with proper memory management.
 - EmojiCollection: Manages emoji sets (Twemoji variants) and provides lookup by name.
 - LvglTheme: Encapsulates theme properties (colors, fonts, images, spacing) and a registry for theme instances.
-
-**Section sources**
-- [lvgl_display.cc:18-70](file://main/display/lvgl_display/lvgl_display.cc#L18-L70)
-- [lvgl_font.h:6-31](file://main/display/lvgl_display/lvgl_font.h#L6-L31)
-- [lvgl_image.h:7-52](file://main/display/lvgl_display/lvgl_image.h#L7-L52)
-- [lvgl_gif.h:13-117](file://main/display/lvgl_display/gif/lvgl_gif.h#L13-L117)
-- [jpeg_to_image.h:10-56](file://main/display/lvgl_display/jpg/jpeg_to_image.h#L10-L56)
-- [emoji_collection.h:14-32](file://main/display/lvgl_display/emoji_collection.h#L14-L32)
-- [lvgl_theme.h:14-94](file://main/display/lvgl_display/lvgl_theme.h#L14-L94)
 
 ## Architecture Overview
 The LVGL implementation follows a layered design:
@@ -230,15 +191,7 @@ LvglDisplay --> LvglTheme
 LvglDisplay --> EmojiCollection
 ```
 
-**Diagram sources**
-- [display.h:28-65](file://main/display/display.h#L28-L65)
-- [lvgl_display.h:15-50](file://main/display/lvgl_display/lvgl_display.h#L15-L50)
-- [lvgl_font.h:6-31](file://main/display/lvgl_display/lvgl_font.h#L6-L31)
-- [lvgl_image.h:7-52](file://main/display/lvgl_display/lvgl_image.h#L7-L52)
-- [lvgl_gif.h:13-117](file://main/display/lvgl_display/gif/lvgl_gif.h#L13-L117)
-- [emoji_collection.h:14-32](file://main/display/lvgl_display/emoji_collection.h#L14-L32)
-- [lvgl_theme.h:14-94](file://main/display/lvgl_display/lvgl_theme.h#L14-L94)
-
+*Source: [display.h](../../../main/display/display.h), [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h), [lvgl_font.h](../../../main/display/lvgl_display/lvgl_font.h), [lvgl_image.h](../../../main/display/lvgl_display/lvgl_image.h), [lvgl_gif.h](../../../main/display/lvgl_display/gif/lvgl_gif.h), [emoji_collection.h](../../../main/display/lvgl_display/emoji_collection.h), [lvgl_theme.h](../../../main/display/lvgl_display/lvgl_theme.h)*
 ## Detailed Component Analysis
 
 ### LvglDisplay: Frame Buffer Management, Rendering Pipeline, and Driver Integration
@@ -272,17 +225,7 @@ Timer-->>Disp : Timeout callback
 Disp->>LV : Hide notification, show status
 ```
 
-**Diagram sources**
-- [lvgl_display.cc:94-111](file://main/display/lvgl_display/lvgl_display.cc#L94-L111)
-- [lvgl_display.cc:18-41](file://main/display/lvgl_display/lvgl_display.cc#L18-L41)
-
-**Section sources**
-- [lvgl_display.cc:18-70](file://main/display/lvgl_display/lvgl_display.cc#L18-L70)
-- [lvgl_display.cc:72-111](file://main/display/lvgl_display/lvgl_display.cc#L72-L111)
-- [lvgl_display.cc:113-219](file://main/display/lvgl_display/lvgl_display.cc#L113-L219)
-- [lvgl_display.cc:224-232](file://main/display/lvgl_display/lvgl_display.cc#L224-L232)
-- [lvgl_display.cc:234-274](file://main/display/lvgl_display/lvgl_display.cc#L234-L274)
-
+*Source: [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc), [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc)*
 ### Font Rendering System: Sizes and Encodings
 - Font abstractions:
   - LvglFont interface exposes a const lv_font_t pointer.
@@ -310,15 +253,7 @@ LvglFont <|-- LvglBuiltInFont
 LvglFont <|-- LvglCBinFont
 ```
 
-**Diagram sources**
-- [lvgl_font.h:6-31](file://main/display/lvgl_display/lvgl_font.h#L6-L31)
-- [lvgl_font.cc:5-13](file://main/display/lvgl_display/lvgl_font.cc#L5-L13)
-
-**Section sources**
-- [lvgl_font.h:6-31](file://main/display/lvgl_display/lvgl_font.h#L6-L31)
-- [lvgl_font.cc:5-13](file://main/display/lvgl_display/lvgl_font.cc#L5-L13)
-- [lvgl_theme.h:20-51](file://main/display/lvgl_display/lvgl_theme.h#L20-L51)
-
+*Source: [lvgl_font.h](../../../main/display/lvgl_display/lvgl_font.h), [lvgl_font.cc](../../../main/display/lvgl_display/lvgl_font.cc)*
 ### Image Processing: JPEG Decoding, GIF Animation, and RGB565 Handling
 - JPEG decoding:
   - Hardware-accelerated path (when enabled) with fallback to software decoder.
@@ -344,19 +279,7 @@ OutHW --> End(["Done"])
 OutSW --> End
 ```
 
-**Diagram sources**
-- [jpeg_to_image.c:245-264](file://main/display/lvgl_display/jpg/jpeg_to_image.c#L245-L264)
-- [jpeg_to_image.h:10-56](file://main/display/lvgl_display/jpg/jpeg_to_image.h#L10-L56)
-
-**Section sources**
-- [jpeg_to_image.c:23-100](file://main/display/lvgl_display/jpg/jpeg_to_image.c#L23-L100)
-- [jpeg_to_image.c:102-242](file://main/display/lvgl_display/jpg/jpeg_to_image.c#L102-L242)
-- [jpeg_to_image.c:245-264](file://main/display/lvgl_display/jpg/jpeg_to_image.c#L245-L264)
-- [lvgl_gif.cc:7-39](file://main/display/lvgl_display/gif/lvgl_gif.cc#L7-L39)
-- [lvgl_gif.cc:55-80](file://main/display/lvgl_display/gif/lvgl_gif.cc#L55-L80)
-- [lvgl_gif.cc:172-232](file://main/display/lvgl_display/gif/lvgl_gif.cc#L172-L232)
-- [lvgl_display.cc:234-274](file://main/display/lvgl_display/lvgl_display.cc#L234-L274)
-
+*Source: [jpeg_to_image.c](../../../main/display/lvgl_display/jpg/jpeg_to_image.c), [jpeg_to_image.h](../../../main/display/lvgl_display/jpg/jpeg_to_image.h)*
 ### Theme System: Color Schemes, Styles, and Component Styling
 - Theme properties:
   - Colors: background, text, chat backgrounds, bubble colors, borders, low battery indicators.
@@ -396,16 +319,7 @@ class LvglThemeManager {
 LvglThemeManager --> LvglTheme : "manages"
 ```
 
-**Diagram sources**
-- [lvgl_theme.h:14-94](file://main/display/lvgl_display/lvgl_theme.h#L14-L94)
-- [lvgl_theme.cc:3-15](file://main/display/lvgl_display/lvgl_theme.cc#L3-L15)
-- [lvgl_theme.cc:20-30](file://main/display/lvgl_display/lvgl_theme.cc#L20-L30)
-
-**Section sources**
-- [lvgl_theme.h:14-94](file://main/display/lvgl_display/lvgl_theme.h#L14-L94)
-- [lvgl_theme.cc:3-15](file://main/display/lvgl_display/lvgl_theme.cc#L3-L15)
-- [lvgl_theme.cc:20-30](file://main/display/lvgl_display/lvgl_theme.cc#L20-L30)
-
+*Source: [lvgl_theme.h](../../../main/display/lvgl_display/lvgl_theme.h), [lvgl_theme.cc](../../../main/display/lvgl_display/lvgl_theme.cc), [lvgl_theme.cc](../../../main/display/lvgl_display/lvgl_theme.cc)*
 ### Touch Input Handling, Gesture Recognition, and Interaction Patterns
 - Touch integration:
   - The project includes LVGL port touch headers indicating LVGL Port touch integration is available.
@@ -423,12 +337,7 @@ LVGLPort --> LVGLCore
 LVGLCore --> UI
 ```
 
-**Diagram sources**
-- [lvgl_display.cc:18-41](file://main/display/lvgl_display/lvgl_display.cc#L18-L41)
-
-**Section sources**
-- [lvgl_display.cc:18-41](file://main/display/lvgl_display/lvgl_display.cc#L18-L41)
-
+*Source: [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc)*
 ### LVGL Initialization, Object Creation, and Widget Management
 - Initialization:
   - Timer and PM lock are created in constructor; destruction cleans up timers, objects, and locks.
@@ -439,22 +348,10 @@ LVGLCore --> UI
   - Hidden/visible flags are toggled to switch between status and notification views.
   - Frame callbacks enable reactive updates for GIF animations.
 
-**Section sources**
-- [lvgl_display.cc:18-70](file://main/display/lvgl_display/lvgl_display.cc#L18-L70)
-- [lvgl_display.cc:72-111](file://main/display/lvgl_display/lvgl_display.cc#L72-L111)
-- [lvgl_display.cc:113-219](file://main/display/lvgl_display/lvgl_display.cc#L113-L219)
-- [lvgl_gif.cc:168-170](file://main/display/lvgl_display/gif/lvgl_gif.cc#L168-L170)
-
 ### Emoji Collection and Character Encodings
 - EmojiCollection provides a map-based lookup for emoji images.
 - Twemoji32 and Twemoji64 load predefined emoji sets into memory-mapped descriptors.
 - Integration with themes allows selecting emoji collections for consistent UI.
-
-**Section sources**
-- [emoji_collection.h:14-32](file://main/display/lvgl_display/emoji_collection.h#L14-L32)
-- [emoji_collection.cc:9-28](file://main/display/lvgl_display/emoji_collection.cc#L9-L28)
-- [emoji_collection.cc:53-75](file://main/display/lvgl_display/emoji_collection.cc#L53-L75)
-- [emoji_collection.cc:101-123](file://main/display/lvgl_display/emoji_collection.cc#L101-L123)
 
 ## Dependency Analysis
 - LvglDisplay depends on LVGL core, ESP-IDF timers and power management, and the base Display interface.
@@ -478,18 +375,7 @@ TH --> F
 TH --> I
 ```
 
-**Diagram sources**
-- [display.h:28-65](file://main/display/display.h#L28-L65)
-- [lvgl_display.h:15-50](file://main/display/lvgl_display/lvgl_display.h#L15-L50)
-- [lvgl_gif.h:13-117](file://main/display/lvgl_display/gif/lvgl_gif.h#L13-L117)
-- [jpeg_to_image.h:10-56](file://main/display/lvgl_display/jpg/jpeg_to_image.h#L10-L56)
-- [emoji_collection.h:14-32](file://main/display/lvgl_display/emoji_collection.h#L14-L32)
-- [lvgl_theme.h:14-94](file://main/display/lvgl_display/lvgl_theme.h#L14-L94)
-
-**Section sources**
-- [display.h:28-65](file://main/display/display.h#L28-L65)
-- [lvgl_display.h:15-50](file://main/display/lvgl_display/lvgl_display.h#L15-L50)
-
+*Source: [display.h](../../../main/display/display.h), [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h), [lvgl_gif.h](../../../main/display/lvgl_display/gif/lvgl_gif.h), [jpeg_to_image.h](../../../main/display/lvgl_display/jpg/jpeg_to_image.h), [emoji_collection.h](../../../main/display/lvgl_display/emoji_collection.h), [lvgl_theme.h](../../../main/display/lvgl_display/lvgl_theme.h)*
 ## Performance Considerations
 - Power-aware rendering:
   - Use a PM lock to maintain APB frequency during intensive updates; release immediately after drawing to save power.
@@ -503,7 +389,6 @@ TH --> I
   - One-shot notification timer prevents blocking and reduces CPU usage.
   - Update status bar selectively to avoid unnecessary redraws.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 - Notifications not hiding:
@@ -516,17 +401,6 @@ TH --> I
   - Ensure LV_USE_SNAPSHOT is enabled; verify draw buffer allocation and byte-swapping; confirm callback writes to output string.
 - Memory leaks:
   - Free JPEG decoder buffers with heap_caps_free; ensure LvglAllocatedImage destructor runs; delete emoji images in EmojiCollection destructor.
-
-**Section sources**
-- [lvgl_display.cc:18-41](file://main/display/lvgl_display/lvgl_display.cc#L18-L41)
-- [lvgl_display.cc:94-111](file://main/display/lvgl_display/lvgl_display.cc#L94-L111)
-- [lvgl_display.cc:113-219](file://main/display/lvgl_display/lvgl_display.cc#L113-L219)
-- [lvgl_gif.cc:55-80](file://main/display/lvgl_display/gif/lvgl_gif.cc#L55-L80)
-- [lvgl_gif.cc:172-232](file://main/display/lvgl_display/gif/lvgl_gif.cc#L172-L232)
-- [lvgl_display.cc:234-274](file://main/display/lvgl_display/lvgl_display.cc#L234-L274)
-- [jpeg_to_image.c:245-264](file://main/display/lvgl_display/jpg/jpeg_to_image.c#L245-L264)
-- [emoji_collection.cc:23-28](file://main/display/lvgl_display/emoji_collection.cc#L23-L28)
-- [lvgl_image.cc:59-64](file://main/display/lvgl_display/lvgl_image.cc#L59-L64)
 
 ## Conclusion
 The LVGL integration provides a robust, modular foundation for UI rendering on embedded targets. LvglDisplay orchestrates LVGL updates, timers, and power management, while LvglFont, LvglImage, LvglGif, and JPEG decoding form a cohesive media pipeline. Themes encapsulate styling and assets, and the base Display interface enables clean abstraction and testing. Following the memory and power guidelines ensures efficient operation on constrained devices.
@@ -543,4 +417,19 @@ The LVGL integration provides a robust, modular foundation for UI rendering on e
 - Integrating with display abstraction:
   - Implement Display::SetPreviewRgb565 to render RGB565 frames; leverage DisplayLockGuard for thread-safe LVGL updates.
 
-[No sources needed since this section provides general guidance]
+## References
+- [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h)
+- [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc)
+- [lvgl_font.h](../../../main/display/lvgl_display/lvgl_font.h)
+- [lvgl_font.cc](../../../main/display/lvgl_display/lvgl_font.cc)
+- [lvgl_image.h](../../../main/display/lvgl_display/lvgl_image.h)
+- [lvgl_image.cc](../../../main/display/lvgl_display/lvgl_image.cc)
+- [lvgl_theme.h](../../../main/display/lvgl_display/lvgl_theme.h)
+- [lvgl_theme.cc](../../../main/display/lvgl_display/lvgl_theme.cc)
+- [lvgl_gif.h](../../../main/display/lvgl_display/gif/lvgl_gif.h)
+- [lvgl_gif.cc](../../../main/display/lvgl_display/gif/lvgl_gif.cc)
+- [jpeg_to_image.h](../../../main/display/lvgl_display/jpg/jpeg_to_image.h)
+- [jpeg_to_image.c](../../../main/display/lvgl_display/jpg/jpeg_to_image.c)
+- [emoji_collection.h](../../../main/display/lvgl_display/emoji_collection.h)
+- [emoji_collection.cc](../../../main/display/lvgl_display/emoji_collection.cc)
+- [display.h](../../../main/display/display.h)

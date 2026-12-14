@@ -1,19 +1,6 @@
 # Authentication System
 
-<cite>
-**Referenced Files in This Document**
-- [App.vue](file://docs/xiaolu-mini/App.vue)
-- [login.vue](file://docs/xiaolu-mini/pages/login/login.vue)
-- [request.js](file://docs/xiaolu-mini/utils/request.js)
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-- [pages.json](file://docs/xiaolu-mini/pages.json)
-- [manifest.json](file://docs/xiaolu-mini/manifest.json)
-- [agent.js](file://docs/xiaolu-mini/services/agent.js)
-- [device.js](file://docs/xiaolu-mini/services/device.js)
-- [diary.js](file://docs/xiaolu-mini/services/diary.js)
-- [blufi.js](file://docs/xiaolu-mini/utils/blufi.js)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -69,30 +56,7 @@ App --> PagesJSON
 App --> Manifest
 ```
 
-**Diagram sources**
-- [App.vue](file://docs/xiaolu-mini/App.vue)
-- [login.vue](file://docs/xiaolu-mini/pages/login/login.vue)
-- [request.js](file://docs/xiaolu-mini/utils/request.js)
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-- [pages.json](file://docs/xiaolu-mini/pages.json)
-- [manifest.json](file://docs/xiaolu-mini/manifest.json)
-- [agent.js](file://docs/xiaolu-mini/services/agent.js)
-- [device.js](file://docs/xiaolu-mini/services/device.js)
-- [diary.js](file://docs/xiaolu-mini/services/diary.js)
-
-**Section sources**
-- [App.vue](file://docs/xiaolu-mini/App.vue)
-- [login.vue](file://docs/xiaolu-mini/pages/login/login.vue)
-- [request.js](file://docs/xiaolu-mini/utils/request.js)
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-- [pages.json](file://docs/xiaolu-mini/pages.json)
-- [manifest.json](file://docs/xiaolu-mini/manifest.json)
-- [agent.js](file://docs/xiaolu-mini/services/agent.js)
-- [device.js](file://docs/xiaolu-mini/services/device.js)
-- [diary.js](file://docs/xiaolu-mini/services/diary.js)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/App.vue — review], [UNRESOLVED: docs/xiaolu-mini/pages/login/login.vue — review], [UNRESOLVED: docs/xiaolu-mini/utils/request.js — review], [UNRESOLVED: docs/xiaolu-mini/store/index.js — review], [UNRESOLVED: docs/xiaolu-mini/store/modules/theme.js — review], [UNRESOLVED: docs/xiaolu-mini/pages.json — review], [UNRESOLVED: docs/xiaolu-mini/manifest.json — review], [UNRESOLVED: docs/xiaolu-mini/services/agent.js — review], [UNRESOLVED: docs/xiaolu-mini/services/device.js — review], [UNRESOLVED: docs/xiaolu-mini/services/diary.js — review]*
 ## Core Components
 - App bootstrap and lifecycle: Initializes global configurations, routes, and platform-specific adapters.
 - Login page: Handles user credentials input, form validation, submission, and redirects upon successful authentication.
@@ -107,13 +71,6 @@ Key responsibilities:
 - Session invalidation on logout
 - Cross-page navigation and route guards
 - Error handling and user feedback
-
-**Section sources**
-- [App.vue](file://docs/xiaolu-mini/App.vue)
-- [login.vue](file://docs/xiaolu-mini/pages/login/login.vue)
-- [request.js](file://docs/xiaolu-mini/utils/request.js)
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
 
 ## Architecture Overview
 The authentication architecture follows a layered pattern:
@@ -133,17 +90,7 @@ Store --> Theme["Theme Module<br/>store/modules/theme.js"]
 UI --> Config["Navigation & Config<br/>pages.json, manifest.json"]
 ```
 
-**Diagram sources**
-- [login.vue](file://docs/xiaolu-mini/pages/login/login.vue)
-- [agent.js](file://docs/xiaolu-mini/services/agent.js)
-- [device.js](file://docs/xiaolu-mini/services/device.js)
-- [diary.js](file://docs/xiaolu-mini/services/diary.js)
-- [request.js](file://docs/xiaolu-mini/utils/request.js)
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-- [pages.json](file://docs/xiaolu-mini/pages.json)
-- [manifest.json](file://docs/xiaolu-mini/manifest.json)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/pages/login/login.vue — review], [UNRESOLVED: docs/xiaolu-mini/services/agent.js — review], [UNRESOLVED: docs/xiaolu-mini/services/device.js — review], [UNRESOLVED: docs/xiaolu-mini/services/diary.js — review], [UNRESOLVED: docs/xiaolu-mini/utils/request.js — review], [UNRESOLVED: docs/xiaolu-mini/store/index.js — review], [UNRESOLVED: docs/xiaolu-mini/store/modules/theme.js — review], [UNRESOLVED: docs/xiaolu-mini/pages.json — review], [UNRESOLVED: docs/xiaolu-mini/manifest.json — review]*
 ## Detailed Component Analysis
 
 ### Login Page Workflow
@@ -167,14 +114,7 @@ L->>L : "Navigate to home/profile"
 L-->>U : "Authenticated state"
 ```
 
-**Diagram sources**
-- [login.vue](file://docs/xiaolu-mini/pages/login/login.vue)
-- [request.js](file://docs/xiaolu-mini/utils/request.js)
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-
-**Section sources**
-- [login.vue](file://docs/xiaolu-mini/pages/login/login.vue)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/pages/login/login.vue — review], [UNRESOLVED: docs/xiaolu-mini/utils/request.js — review], [UNRESOLVED: docs/xiaolu-mini/store/index.js — review]*
 ### Request Utility and Token Handling
 The request utility centralizes HTTP configuration, including base URL, timeout, headers, and interceptors for token injection and error handling.
 
@@ -191,13 +131,7 @@ HandleAuthErr --> End
 HandleGenericErr --> End
 ```
 
-**Diagram sources**
-- [request.js](file://docs/xiaolu-mini/utils/request.js)
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-
-**Section sources**
-- [request.js](file://docs/xiaolu-mini/utils/request.js)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/utils/request.js — review], [UNRESOLVED: docs/xiaolu-mini/store/index.js — review]*
 ### State Management and Session Persistence
 The global store maintains user state and session tokens. It integrates with the theme module for UI preferences and supports persistence across app restarts via local storage.
 
@@ -221,14 +155,7 @@ class ThemeModule {
 Store --> ThemeModule : "uses"
 ```
 
-**Diagram sources**
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-
-**Section sources**
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/store/index.js — review], [UNRESOLVED: docs/xiaolu-mini/store/modules/theme.js — review]*
 ### Backend Service Integrations
 Services encapsulate API calls for agents, devices, and diaries, reusing the shared request utility for consistent behavior.
 
@@ -240,17 +167,7 @@ DiarySvc["diary.js"] --> Req
 Req --> Backend["Backend API"]
 ```
 
-**Diagram sources**
-- [agent.js](file://docs/xiaolu-mini/services/agent.js)
-- [device.js](file://docs/xiaolu-mini/services/device.js)
-- [diary.js](file://docs/xiaolu-mini/services/diary.js)
-- [request.js](file://docs/xiaolu-mini/utils/request.js)
-
-**Section sources**
-- [agent.js](file://docs/xiaolu-mini/services/agent.js)
-- [device.js](file://docs/xiaolu-mini/services/device.js)
-- [diary.js](file://docs/xiaolu-mini/services/diary.js)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/services/agent.js — review], [UNRESOLVED: docs/xiaolu-mini/services/device.js — review], [UNRESOLVED: docs/xiaolu-mini/services/diary.js — review], [UNRESOLVED: docs/xiaolu-mini/utils/request.js — review]*
 ### Logout and Session Cleanup
 Logout clears stored tokens and user data, resets theme preferences, and navigates to the login page.
 
@@ -263,14 +180,7 @@ ResetTheme --> Navigate["Redirect to login"]
 Navigate --> End(["Session Cleaned"])
 ```
 
-**Diagram sources**
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-
-**Section sources**
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/store/index.js — review], [UNRESOLVED: docs/xiaolu-mini/store/modules/theme.js — review]*
 ### Password Validation and Form Handling
 Form validation ensures required fields are present and meet basic criteria. On submission, credentials are sanitized and sent to the backend. Error messages are surfaced to the user, and successful authentication updates the UI state.
 
@@ -288,9 +198,6 @@ ShowAuthError --> End
 UpdateState --> End
 ```
 
-**Section sources**
-- [login.vue](file://docs/xiaolu-mini/pages/login/login.vue)
-
 ### Security Considerations
 - Token storage: Persist tokens securely using platform-safe storage APIs and avoid exposing sensitive data in logs.
 - Transport security: Enforce HTTPS for all API communications.
@@ -299,10 +206,6 @@ UpdateState --> End
 - Session timeouts: Configure automatic logout after inactivity.
 - Error handling: Do not leak sensitive information in error responses.
 
-**Section sources**
-- [request.js](file://docs/xiaolu-mini/utils/request.js)
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-
 ### Implementing Secure Login Flows
 - Redirect unauthenticated users from protected routes to the login page.
 - Persist tokens and user data in the store and local storage.
@@ -310,20 +213,11 @@ UpdateState --> End
 - Implement rate limiting and account lockout policies on the backend.
 - Provide clear feedback for authentication failures and guide users to recovery actions.
 
-**Section sources**
-- [login.vue](file://docs/xiaolu-mini/pages/login/login.vue)
-- [request.js](file://docs/xiaolu-mini/utils/request.js)
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-
 ### Managing Sessions Across App Restarts
 - On app startup, check for existing tokens and user data.
 - Attempt silent re-authentication if refresh tokens are available.
 - If tokens are missing or invalid, redirect to the login page.
 - Ensure theme preferences persist across restarts.
-
-**Section sources**
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
 
 ### User Experience Considerations
 - Provide loading indicators during authentication.
@@ -331,11 +225,6 @@ UpdateState --> End
 - Support keyboard navigation and accessibility.
 - Maintain consistent branding and theme alignment.
 - Allow users to easily switch themes and preferences.
-
-**Section sources**
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-- [pages.json](file://docs/xiaolu-mini/pages.json)
-- [manifest.json](file://docs/xiaolu-mini/manifest.json)
 
 ## Dependency Analysis
 The authentication system exhibits low coupling and high cohesion:
@@ -354,30 +243,7 @@ App["App.vue"] --> Pages["pages.json"]
 App --> Manifest["manifest.json"]
 ```
 
-**Diagram sources**
-- [login.vue](file://docs/xiaolu-mini/pages/login/login.vue)
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-- [request.js](file://docs/xiaolu-mini/utils/request.js)
-- [agent.js](file://docs/xiaolu-mini/services/agent.js)
-- [device.js](file://docs/xiaolu-mini/services/device.js)
-- [diary.js](file://docs/xiaolu-mini/services/diary.js)
-- [App.vue](file://docs/xiaolu-mini/App.vue)
-- [pages.json](file://docs/xiaolu-mini/pages.json)
-- [manifest.json](file://docs/xiaolu-mini/manifest.json)
-
-**Section sources**
-- [login.vue](file://docs/xiaolu-mini/pages/login/login.vue)
-- [request.js](file://docs/xiaolu-mini/utils/request.js)
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-- [agent.js](file://docs/xiaolu-mini/services/agent.js)
-- [device.js](file://docs/xiaolu-mini/services/device.js)
-- [diary.js](file://docs/xiaolu-mini/services/diary.js)
-- [App.vue](file://docs/xiaolu-mini/App.vue)
-- [pages.json](file://docs/xiaolu-mini/pages.json)
-- [manifest.json](file://docs/xiaolu-mini/manifest.json)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/pages/login/login.vue — review], [UNRESOLVED: docs/xiaolu-mini/store/index.js — review], [UNRESOLVED: docs/xiaolu-mini/store/modules/theme.js — review], [UNRESOLVED: docs/xiaolu-mini/utils/request.js — review], [UNRESOLVED: docs/xiaolu-mini/services/agent.js — review], [UNRESOLVED: docs/xiaolu-mini/services/device.js — review], [UNRESOLVED: docs/xiaolu-mini/services/diary.js — review], [UNRESOLVED: docs/xiaolu-mini/App.vue — review], [UNRESOLVED: docs/xiaolu-mini/pages.json — review], [UNRESOLVED: docs/xiaolu-mini/manifest.json — review]*
 ## Performance Considerations
 - Minimize unnecessary re-renders by structuring store state efficiently.
 - Debounce rapid authentication attempts to reduce server load.
@@ -392,11 +258,18 @@ Common issues and resolutions:
 - Theme not persisting: Check theme module persistence and storage permissions.
 - Backend errors: Inspect service calls and error handling in the request utility.
 
-**Section sources**
-- [request.js](file://docs/xiaolu-mini/utils/request.js)
-- [index.js](file://docs/xiaolu-mini/store/index.js)
-- [theme.js](file://docs/xiaolu-mini/store/modules/theme.js)
-- [login.vue](file://docs/xiaolu-mini/pages/login/login.vue)
-
 ## Conclusion
 The authentication system leverages a clean separation of concerns with a centralized request utility, a robust global store, and modular services. By enforcing secure token handling, consistent error management, and thoughtful UX design, the system provides reliable and user-friendly authentication across the application. Adhering to the outlined security and performance recommendations will further strengthen the system’s resilience and usability.
+
+## References
+- [UNRESOLVED: docs/xiaolu-mini/App.vue — review]
+- [UNRESOLVED: docs/xiaolu-mini/pages/login/login.vue — review]
+- [UNRESOLVED: docs/xiaolu-mini/utils/request.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/store/index.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/store/modules/theme.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/pages.json — review]
+- [UNRESOLVED: docs/xiaolu-mini/manifest.json — review]
+- [UNRESOLVED: docs/xiaolu-mini/services/agent.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/services/device.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/services/diary.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/utils/blufi.js — review]

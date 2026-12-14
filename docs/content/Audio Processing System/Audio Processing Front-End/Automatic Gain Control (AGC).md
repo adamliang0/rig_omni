@@ -1,19 +1,6 @@
 # Automatic Gain Control (AGC)
 
-<cite>
-**Referenced Files in This Document**
-- [test_hw.c](file://test_firmware/main/test_hw.c)
-- [audio_service.h](file://main/audio/audio_service.h)
-- [audio_service.cc](file://main/audio/audio_service.cc)
-- [audio_processor.h](file://main/audio/audio_processor.h)
-- [afe_audio_processor.h](file://main/audio/processors/afe_audio_processor.h)
-- [afe_audio_processor.cc](file://main/audio/processors/afe_audio_processor.cc)
-- [audio_codec.h](file://main/audio/audio_codec.h)
-- [es8311_audio_codec.h](file://main/audio/codecs/es8311_audio_codec.h)
-- [es8311_audio_codec.cc](file://main/audio/codecs/es8311_audio_codec.cc)
-- [audio_debugger.h](file://main/audio/processors/audio_debugger.h)
-- [audio_debugger.cc](file://main/audio/processors/audio_debugger.cc)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -60,16 +47,7 @@ CODEC --> SPK
 AUDIOSRV -. optional .-> DBG
 ```
 
-**Diagram sources**
-- [audio_service.h:29-38](file://main/audio/audio_service.h#L29-L38)
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [afe_audio_processor.cc:13-82](file://main/audio/processors/afe_audio_processor.cc#L13-L82)
-- [es8311_audio_codec.cc:70-98](file://main/audio/codecs/es8311_audio_codec.cc#L70-L98)
-
-**Section sources**
-- [audio_service.h:29-38](file://main/audio/audio_service.h#L29-L38)
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-
+*Source: [audio_service.h](../../../../main/audio/audio_service.h), [audio_service.cc](../../../../main/audio/audio_service.cc), [afe_audio_processor.cc](../../../../main/audio/processors/afe_audio_processor.cc), [es8311_audio_codec.cc](../../../../main/audio/codecs/es8311_audio_codec.cc)*
 ## Core Components
 - AudioService orchestrates capture, processing, encoding, decoding, and playback. It initializes the codec, sets up encoders/decoders, and manages queues and tasks.
 - AfeAudioProcessor integrates the ESP AFE (Audio Front End) which includes AGC, VAD, NS, and AEC. AGC is enabled in the AFE configuration.
@@ -80,12 +58,6 @@ Key AGC-related highlights:
 - AGC is enabled in the AFE configuration within AfeAudioProcessor initialization.
 - The codec exposes input gain and output volume APIs for preamp and speaker volume control.
 - A software AGC simulation exists in the test firmware to demonstrate AGC behavior.
-
-**Section sources**
-- [afe_audio_processor.cc:56](file://main/audio/processors/afe_audio_processor.cc#L56)
-- [audio_codec.h:22-41](file://main/audio/audio_codec.h#L22-L41)
-- [es8311_audio_codec.cc:88-98](file://main/audio/codecs/es8311_audio_codec.cc#L88-L98)
-- [test_hw.c:319-342](file://test_firmware/main/test_hw.c#L319-L342)
 
 ## Architecture Overview
 The AGC system operates within the voice processing pipeline. The flow below shows how audio moves from capture through processing and playback, highlighting where AGC is applied.
@@ -117,11 +89,7 @@ AS->>Codec : Playback PCM
 Codec-->>Spk : Drive speaker
 ```
 
-**Diagram sources**
-- [audio_service.cc:263-321](file://main/audio/audio_service.cc#L263-L321)
-- [audio_service.cc:360-479](file://main/audio/audio_service.cc#L360-L479)
-- [afe_audio_processor.cc:145-199](file://main/audio/processors/afe_audio_processor.cc#L145-L199)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.cc](../../../../main/audio/audio_service.cc), [afe_audio_processor.cc](../../../../main/audio/processors/afe_audio_processor.cc)*
 ## Detailed Component Analysis
 
 ### AFE AGC and Voice Processing Pipeline
@@ -178,17 +146,7 @@ AudioProcessor <|-- AfeAudioProcessor
 AudioService --> AudioProcessor : "owns and feeds"
 ```
 
-**Diagram sources**
-- [audio_processor.h:11-24](file://main/audio/audio_processor.h#L11-L24)
-- [afe_audio_processor.h:18-51](file://main/audio/processors/afe_audio_processor.h#L18-L51)
-- [afe_audio_processor.cc:13-82](file://main/audio/processors/afe_audio_processor.cc#L13-L82)
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-
-**Section sources**
-- [afe_audio_processor.cc:13-82](file://main/audio/processors/afe_audio_processor.cc#L13-L82)
-- [afe_audio_processor.cc:145-199](file://main/audio/processors/afe_audio_processor.cc#L145-L199)
-- [audio_service.cc:612-637](file://main/audio/audio_service.cc#L612-L637)
-
+*Source: [audio_processor.h](../../../../main/audio/audio_processor.h), [afe_audio_processor.h](../../../../main/audio/processors/afe_audio_processor.h), [afe_audio_processor.cc](../../../../main/audio/processors/afe_audio_processor.cc), [audio_service.cc](../../../../main/audio/audio_service.cc)*
 ### Software AGC Simulation (Test Firmware)
 A lightweight software AGC demonstrates the AGC loop dynamics:
 - Target RMS drives desired gain
@@ -215,12 +173,7 @@ Attack --> Output["Return input_rms * gain"]
 Release --> Output
 ```
 
-**Diagram sources**
-- [test_hw.c:319-342](file://test_firmware/main/test_hw.c#L319-L342)
-
-**Section sources**
-- [test_hw.c:319-342](file://test_firmware/main/test_hw.c#L319-L342)
-
+*Source: [UNRESOLVED: test_firmware/main/test_hw.c — review]*
 ### Codec Input Gain and Output Volume
 The codec layer exposes:
 - Input gain adjustment for microphone preamplification
@@ -256,15 +209,7 @@ class Es8311AudioCodec {
 AudioCodec <|-- Es8311AudioCodec
 ```
 
-**Diagram sources**
-- [audio_codec.h:17-61](file://main/audio/audio_codec.h#L17-L61)
-- [es8311_audio_codec.h:13-42](file://main/audio/codecs/es8311_audio_codec.h#L13-L42)
-- [es8311_audio_codec.cc:88-98](file://main/audio/codecs/es8311_audio_codec.cc#L88-L98)
-
-**Section sources**
-- [audio_codec.h:22-41](file://main/audio/audio_codec.h#L22-L41)
-- [es8311_audio_codec.cc:88-98](file://main/audio/codecs/es8311_audio_codec.cc#L88-L98)
-
+*Source: [audio_codec.h](../../../../main/audio/audio_codec.h), [es8311_audio_codec.h](../../../../main/audio/codecs/es8311_audio_codec.h), [es8311_audio_codec.cc](../../../../main/audio/codecs/es8311_audio_codec.cc)*
 ### Device AEC Toggle and AGC Interaction
 AudioService allows enabling/disabling device AEC, which toggles between VAD and AEC modes in the AFE. While AGC remains enabled, AEC affects echo cancellation and can influence perceived loudness and stability.
 
@@ -281,14 +226,7 @@ Proc->>AFE : disable_aec() + enable_vad()
 end
 ```
 
-**Diagram sources**
-- [audio_service.cc:652-660](file://main/audio/audio_service.cc#L652-L660)
-- [afe_audio_processor.cc:201-213](file://main/audio/processors/afe_audio_processor.cc#L201-L213)
-
-**Section sources**
-- [audio_service.cc:652-660](file://main/audio/audio_service.cc#L652-L660)
-- [afe_audio_processor.cc:201-213](file://main/audio/processors/afe_audio_processor.cc#L201-L213)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc), [afe_audio_processor.cc](../../../../main/audio/processors/afe_audio_processor.cc)*
 ## Dependency Analysis
 - AudioService depends on AudioCodec for I/O and on AfeAudioProcessor for voice processing.
 - AfeAudioProcessor depends on the ESP AFE library and exposes AGC/VAD/NS/AEC capabilities.
@@ -302,15 +240,7 @@ AP --> AFE["ESP AFE (AGC/VAD/NS/AEC)"]
 AS -. optional .-> AD["AudioDebugger"]
 ```
 
-**Diagram sources**
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [afe_audio_processor.cc:13-82](file://main/audio/processors/afe_audio_processor.cc#L13-L82)
-- [audio_debugger.h:10-22](file://main/audio/processors/audio_debugger.h#L10-L22)
-
-**Section sources**
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [afe_audio_processor.cc:13-82](file://main/audio/processors/afe_audio_processor.cc#L13-L82)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc), [afe_audio_processor.cc](../../../../main/audio/processors/afe_audio_processor.cc), [audio_debugger.h](../../../../main/audio/processors/audio_debugger.h)*
 ## Performance Considerations
 - AGC responsiveness: Attack and decay coefficients determine how quickly the system adapts to level changes. Lower attack/decay values increase responsiveness but may cause audible pumping if too aggressive.
 - Frame duration: Longer frames smooth RMS estimation but increase latency; shorter frames reduce latency but may be noisier.
@@ -318,7 +248,6 @@ AS -. optional .-> AD["AudioDebugger"]
 - Hardware AGC vs software AGC: Hardware AGC reduces CPU load and provides consistent behavior across platforms; software AGC is useful for experimentation and tuning.
 - Power management: The codec automatically powers down inputs/outputs after inactivity to save power.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 Common AGC-related issues and remedies:
@@ -340,13 +269,6 @@ Common AGC-related issues and remedies:
   - Use AudioDebugger to stream raw PCM for external analysis.
   - Observe VAD state transitions and adjust thresholds.
 
-**Section sources**
-- [audio_codec.h:22-41](file://main/audio/audio_codec.h#L22-L41)
-- [es8311_audio_codec.cc:88-98](file://main/audio/codecs/es8311_audio_codec.cc#L88-L98)
-- [afe_audio_processor.cc:56](file://main/audio/processors/afe_audio_processor.cc#L56)
-- [audio_service.cc:652-660](file://main/audio/audio_service.cc#L652-L660)
-- [audio_debugger.cc:54-66](file://main/audio/processors/audio_debugger.cc#L54-L66)
-
 ## Conclusion
 The AGC system integrates hardware-based AGC via the ESP AFE with configurable microphone preamplification and speaker volume control. The pipeline supports VAD, noise suppression, and AEC, enabling robust voice processing across diverse environments. Proper tuning of AGC parameters, combined with input/output gain control and AEC, yields optimal audio quality and user experience.
 
@@ -361,7 +283,6 @@ The AGC system integrates hardware-based AGC via the ESP AFE with configurable m
 - Input gain: Increase for weak microphones; decrease to avoid clipping near loud sounds.
 - Output volume: Set to comfortable listening levels; avoid excessive volume that causes distortion.
 
-[No sources needed since this section provides general guidance]
 
 ### Configuration Examples
 - Enable voice processing with AGC/VAD/NS/AEC:
@@ -373,7 +294,15 @@ The AGC system integrates hardware-based AGC via the ESP AFE with configurable m
 - Adjust output volume:
   - Use AudioCodec::SetOutputVolume(value) to control speaker volume.
 
-**Section sources**
-- [audio_service.cc:612-637](file://main/audio/audio_service.cc#L612-L637)
-- [audio_service.cc:652-660](file://main/audio/audio_service.cc#L652-L660)
-- [audio_codec.h:22-41](file://main/audio/audio_codec.h#L22-L41)
+## References
+- [UNRESOLVED: test_firmware/main/test_hw.c — review]
+- [audio_service.h](../../../../main/audio/audio_service.h)
+- [audio_service.cc](../../../../main/audio/audio_service.cc)
+- [audio_processor.h](../../../../main/audio/audio_processor.h)
+- [afe_audio_processor.h](../../../../main/audio/processors/afe_audio_processor.h)
+- [afe_audio_processor.cc](../../../../main/audio/processors/afe_audio_processor.cc)
+- [audio_codec.h](../../../../main/audio/audio_codec.h)
+- [es8311_audio_codec.h](../../../../main/audio/codecs/es8311_audio_codec.h)
+- [es8311_audio_codec.cc](../../../../main/audio/codecs/es8311_audio_codec.cc)
+- [audio_debugger.h](../../../../main/audio/processors/audio_debugger.h)
+- [audio_debugger.cc](../../../../main/audio/processors/audio_debugger.cc)

@@ -1,22 +1,6 @@
 # Wake Word Detection System
 
-<cite>
-**Referenced Files in This Document**
-- [wake_word.h](file://main/audio/wake_word.h)
-- [afe_wake_word.h](file://main/audio/wake_words/afe_wake_word.h)
-- [afe_wake_word.cc](file://main/audio/wake_words/afe_wake_word.cc)
-- [esp_wake_word.h](file://main/audio/wake_words/esp_wake_word.h)
-- [esp_wake_word.cc](file://main/audio/wake_words/esp_wake_word.cc)
-- [custom_wake_word.h](file://main/audio/wake_words/custom_wake_word.h)
-- [custom_wake_word.cc](file://main/audio/wake_words/custom_wake_word.cc)
-- [audio_service.h](file://main/audio/audio_service.h)
-- [audio_service.cc](file://main/audio/audio_service.cc)
-- [sdkconfig.defaults](file://sdkconfig.defaults)
-- [sdkconfig.defaults.esp32s3](file://sdkconfig.defaults.esp32s3)
-- [config.json](file://main/boards/lulu-esp32s3/config.json)
-- [emote_config.json](file://main/boards/lulu-esp32s3/emote_config.json)
-- [build_default_assets.py](file://scripts/build_default_assets.py)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -57,21 +41,7 @@ AS --> AC
 AS --> AP
 ```
 
-**Diagram sources**
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [audio_service.cc:31-36](file://main/audio/audio_service.cc#L31-L36)
-- [audio_service.cc:730-756](file://main/audio/audio_service.cc#L730-L756)
-- [wake_word.h:11-24](file://main/audio/wake_word.h#L11-L24)
-- [afe_wake_word.h:23-65](file://main/audio/wake_words/afe_wake_word.h#L23-L65)
-- [esp_wake_word.h:17-43](file://main/audio/wake_words/esp_wake_word.h#L17-L43)
-- [custom_wake_word.h:20-69](file://main/audio/wake_words/custom_wake_word.h#L20-L69)
-
-**Section sources**
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [audio_service.cc:31-36](file://main/audio/audio_service.cc#L31-L36)
-- [audio_service.cc:730-756](file://main/audio/audio_service.cc#L730-L756)
-- [wake_word.h:11-24](file://main/audio/wake_word.h#L11-L24)
-
+*Source: [audio_service.h](../../../../main/audio/audio_service.h), [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.cc](../../../../main/audio/audio_service.cc), [wake_word.h](../../../../main/audio/wake_word.h), [afe_wake_word.h](../../../../main/audio/wake_words/afe_wake_word.h), [esp_wake_word.h](../../../../main/audio/wake_words/esp_wake_word.h), [custom_wake_word.h](../../../../main/audio/wake_words/custom_wake_word.h)*
 ## Core Components
 - WakeWord interface defines the contract for wake word backends.
 - AfeWakeWord: AFE-based wake word for ESP32-S3 with high-performance AFE configuration and Opus encoding support.
@@ -84,13 +54,6 @@ Key responsibilities:
 - Frame-based feeding and detection loop.
 - Callback dispatch to the audio pipeline.
 - Optional Opus encoding of captured wake word audio for downstream processing.
-
-**Section sources**
-- [wake_word.h:11-24](file://main/audio/wake_word.h#L11-L24)
-- [afe_wake_word.h:23-65](file://main/audio/wake_words/afe_wake_word.h#L23-L65)
-- [esp_wake_word.h:17-43](file://main/audio/wake_words/esp_wake_word.h#L17-L43)
-- [custom_wake_word.h:20-69](file://main/audio/wake_words/custom_wake_word.h#L20-L69)
-- [audio_service.cc:730-756](file://main/audio/audio_service.cc#L730-L756)
 
 ## Architecture Overview
 The system dynamically selects a wake word backend based on the target and available models. The AudioService manages lifecycle, event groups, and queues, while each backend encapsulates detection logic and optional audio capture/encoding.
@@ -121,12 +84,7 @@ end
 end
 ```
 
-**Diagram sources**
-- [audio_service.cc:582-610](file://main/audio/audio_service.cc#L582-L610)
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [audio_service.cc:263-321](file://main/audio/audio_service.cc#L263-L321)
-- [audio_service.cc:730-756](file://main/audio/audio_service.cc#L730-L756)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.cc](../../../../main/audio/audio_service.cc)*
 ## Detailed Component Analysis
 
 ### WakeWord Interface
@@ -138,9 +96,6 @@ Defines the unified API for all wake word backends:
 - GetFeedSize: required frame size per backend.
 - EncodeWakeWordData/GetWakeWordOpus: optional capture and Opus encoding.
 - GetLastDetectedWakeWord: last detected wake word.
-
-**Section sources**
-- [wake_word.h:11-24](file://main/audio/wake_word.h#L11-L24)
 
 ### AfeWakeWord (ESP32-S3)
 - Initializes ESP-SR AFE with high-performance settings and preferred core/priority.
@@ -190,16 +145,7 @@ class AfeWakeWord {
 WakeWord <|-- AfeWakeWord
 ```
 
-**Diagram sources**
-- [wake_word.h:11-24](file://main/audio/wake_word.h#L11-L24)
-- [afe_wake_word.h:23-65](file://main/audio/wake_words/afe_wake_word.h#L23-L65)
-
-**Section sources**
-- [afe_wake_word.h:23-65](file://main/audio/wake_words/afe_wake_word.h#L23-L65)
-- [afe_wake_word.cc:42-101](file://main/audio/wake_words/afe_wake_word.cc#L42-L101)
-- [afe_wake_word.cc:146-172](file://main/audio/wake_words/afe_wake_word.cc#L146-L172)
-- [afe_wake_word.cc:183-275](file://main/audio/wake_words/afe_wake_word.cc#L183-L275)
-
+*Source: [wake_word.h](../../../../main/audio/wake_word.h), [afe_wake_word.h](../../../../main/audio/wake_words/afe_wake_word.h)*
 ### EspWakeWord (Other Targets)
 - Initializes ESP-IDF wake word interface from model list.
 - Feeds PCM frames (downmixing to left channel if stereo).
@@ -229,15 +175,7 @@ class EspWakeWord {
 WakeWord <|-- EspWakeWord
 ```
 
-**Diagram sources**
-- [wake_word.h:11-24](file://main/audio/wake_word.h#L11-L24)
-- [esp_wake_word.h:17-43](file://main/audio/wake_words/esp_wake_word.h#L17-L43)
-
-**Section sources**
-- [esp_wake_word.h:17-43](file://main/audio/wake_words/esp_wake_word.h#L17-L43)
-- [esp_wake_word.cc:17-45](file://main/audio/wake_words/esp_wake_word.cc#L17-L45)
-- [esp_wake_word.cc:62-96](file://main/audio/wake_words/esp_wake_word.cc#L62-L96)
-
+*Source: [wake_word.h](../../../../main/audio/wake_word.h), [esp_wake_word.h](../../../../main/audio/wake_words/esp_wake_word.h)*
 ### CustomWakeWord (Multinet-based)
 - Loads multinet models filtered by language and duration.
 - Supports configurable commands and detection threshold.
@@ -277,16 +215,7 @@ class CustomWakeWord {
 WakeWord <|-- CustomWakeWord
 ```
 
-**Diagram sources**
-- [wake_word.h:11-24](file://main/audio/wake_word.h#L11-L24)
-- [custom_wake_word.h:20-69](file://main/audio/wake_words/custom_wake_word.h#L20-L69)
-
-**Section sources**
-- [custom_wake_word.h:20-69](file://main/audio/wake_words/custom_wake_word.h#L20-L69)
-- [custom_wake_word.cc:85-129](file://main/audio/wake_words/custom_wake_word.cc#L85-L129)
-- [custom_wake_word.cc:146-200](file://main/audio/wake_words/custom_wake_word.cc#L146-L200)
-- [custom_wake_word.cc:218-293](file://main/audio/wake_words/custom_wake_word.cc#L218-L293)
-
+*Source: [wake_word.h](../../../../main/audio/wake_word.h), [custom_wake_word.h](../../../../main/audio/wake_words/custom_wake_word.h)*
 ### AudioService Integration
 - Dynamically selects backend based on target and model availability.
 - Initializes Opus encoder/decoder and resamplers.
@@ -316,18 +245,7 @@ end
 end
 ```
 
-**Diagram sources**
-- [audio_service.cc:730-756](file://main/audio/audio_service.cc#L730-L756)
-- [audio_service.cc:582-610](file://main/audio/audio_service.cc#L582-L610)
-- [audio_service.cc:263-321](file://main/audio/audio_service.cc#L263-L321)
-
-**Section sources**
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [audio_service.cc:263-321](file://main/audio/audio_service.cc#L263-L321)
-- [audio_service.cc:582-610](file://main/audio/audio_service.cc#L582-L610)
-- [audio_service.cc:730-756](file://main/audio/audio_service.cc#L730-L756)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.cc](../../../../main/audio/audio_service.cc)*
 ## Dependency Analysis
 - Platform selection:
   - ESP32-S3/P4: Prefer AFE-based wake word when available; otherwise Multinet.
@@ -349,18 +267,7 @@ F1 --> |ESP_WN| AF["AfeWakeWord"]
 F2 --> |ESP_WN| ES["EspWakeWord"]
 ```
 
-**Diagram sources**
-- [audio_service.cc:733-747](file://main/audio/audio_service.cc#L733-L747)
-- [custom_wake_word.cc:107-120](file://main/audio/wake_words/custom_wake_word.cc#L107-L120)
-- [afe_wake_word.cc:56-68](file://main/audio/wake_words/afe_wake_word.cc#L56-L68)
-- [esp_wake_word.cc:36-44](file://main/audio/wake_words/esp_wake_word.cc#L36-L44)
-
-**Section sources**
-- [audio_service.cc:733-747](file://main/audio/audio_service.cc#L733-L747)
-- [custom_wake_word.cc:107-120](file://main/audio/wake_words/custom_wake_word.cc#L107-L120)
-- [afe_wake_word.cc:56-68](file://main/audio/wake_words/afe_wake_word.cc#L56-L68)
-- [esp_wake_word.cc:36-44](file://main/audio/wake_words/esp_wake_word.cc#L36-L44)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc), [custom_wake_word.cc](../../../../main/audio/wake_words/custom_wake_word.cc), [afe_wake_word.cc](../../../../main/audio/wake_words/afe_wake_word.cc), [esp_wake_word.cc](../../../../main/audio/wake_words/esp_wake_word.cc)*
 ## Performance Considerations
 - Memory and stack:
   - Static tasks for detection and encoding use PSRAM allocations to reduce DRAM pressure.
@@ -376,12 +283,6 @@ Recommendations:
 - Keep wake word detection enabled only during active listening to minimize CPU usage.
 - Tune detection threshold to balance sensitivity vs. false positives.
 - Use Multinet duration to constrain recognition window for faster response.
-
-**Section sources**
-- [afe_wake_word.cc:87-98](file://main/audio/wake_words/afe_wake_word.cc#L87-L98)
-- [custom_wake_word.cc:218-228](file://main/audio/wake_words/custom_wake_word.cc#L218-L228)
-- [audio_service.cc:66-84](file://main/audio/audio_service.cc#L66-L84)
-- [audio_service.cc:715-728](file://main/audio/audio_service.cc#L715-L728)
 
 ## Troubleshooting Guide
 Common issues and resolutions:
@@ -400,11 +301,6 @@ Common issues and resolutions:
 - Encoding failures:
   - Ensure Opus encoder is configured and frame sizes match encoder expectations.
 
-**Section sources**
-- [audio_service.cc:582-610](file://main/audio/audio_service.cc#L582-L610)
-- [custom_wake_word.cc:173-189](file://main/audio/wake_words/custom_wake_word.cc#L173-L189)
-- [audio_service.cc:715-728](file://main/audio/audio_service.cc#L715-L728)
-
 ## Conclusion
 The wake word system provides a flexible, platform-aware architecture supporting AFE-based detection on ESP32-S3, ESP wake word on other targets, and custom Multinet-based wake words. It integrates tightly with the audio pipeline, supports optional Opus encoding of captured audio, and includes power-aware operation and performance optimizations suitable for continuous listening modes.
 
@@ -418,16 +314,22 @@ The wake word system provides a flexible, platform-aware architecture supporting
   - Build-time configuration supports setting wake word, display text, and threshold.
   - Threshold is normalized to a 0.0–1.0 range for runtime use.
 
-**Section sources**
-- [config.json:1-8](file://main/boards/lulu-esp32s3/config.json#L1-L8)
-- [emote_config.json:1-34](file://main/boards/lulu-esp32s3/emote_config.json#L1-L34)
-- [build_default_assets.py:531-567](file://scripts/build_default_assets.py#L531-L567)
-- [build_default_assets.py:888-912](file://scripts/build_default_assets.py#L888-L912)
-
 ### SDK and Build Notes
 - General defaults and partition tables.
 - ESP32-S3-specific defaults including SPIRAM and board type.
 
-**Section sources**
-- [sdkconfig.defaults:1-83](file://sdkconfig.defaults#L1-L83)
-- [sdkconfig.defaults.esp32s3:1-63](file://sdkconfig.defaults.esp32s3#L1-L63)
+## References
+- [wake_word.h](../../../../main/audio/wake_word.h)
+- [afe_wake_word.h](../../../../main/audio/wake_words/afe_wake_word.h)
+- [afe_wake_word.cc](../../../../main/audio/wake_words/afe_wake_word.cc)
+- [esp_wake_word.h](../../../../main/audio/wake_words/esp_wake_word.h)
+- [esp_wake_word.cc](../../../../main/audio/wake_words/esp_wake_word.cc)
+- [custom_wake_word.h](../../../../main/audio/wake_words/custom_wake_word.h)
+- [custom_wake_word.cc](../../../../main/audio/wake_words/custom_wake_word.cc)
+- [audio_service.h](../../../../main/audio/audio_service.h)
+- [audio_service.cc](../../../../main/audio/audio_service.cc)
+- [sdkconfig.defaults](../../../../sdkconfig.defaults)
+- [sdkconfig.defaults.esp32s3](../../../../sdkconfig.defaults.esp32s3)
+- [config.json](../../../../main/boards/puppy/config.json)
+- [UNRESOLVED: main/boards/lulu-esp32s3/emote_config.json — review]
+- [build_default_assets.py](../../../../tools/build_default_assets.py)

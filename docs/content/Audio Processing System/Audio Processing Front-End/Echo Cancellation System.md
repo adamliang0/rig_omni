@@ -1,21 +1,6 @@
 # Echo Cancellation System
 
-<cite>
-**Referenced Files in This Document**
-- [audio_processor.h](file://main/audio/audio_processor.h)
-- [audio_service.h](file://main/audio/audio_service.h)
-- [audio_service.cc](file://main/audio/audio_service.cc)
-- [afe_audio_processor.h](file://main/audio/processors/afe_audio_processor.h)
-- [afe_audio_processor.cc](file://main/audio/processors/afe_audio_processor.cc)
-- [no_audio_processor.h](file://main/audio/processors/no_audio_processor.h)
-- [no_audio_processor.cc](file://main/audio/processors/no_audio_processor.cc)
-- [audio_codec.h](file://main/audio/audio_codec.h)
-- [box_audio_codec.cc](file://main/audio/codecs/box_audio_codec.cc)
-- [audio_debugger.h](file://main/audio/processors/audio_debugger.h)
-- [audio_debugger.cc](file://main/audio/processors/audio_debugger.cc)
-- [application.cc](file://main/application.cc)
-- [test_hw.c](file://test_firmware/main/test_hw.c)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -59,22 +44,7 @@ AS -- "timestamped frames" --> TS
 TS -- "timestamp assignment" --> AS
 ```
 
-**Diagram sources**
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [audio_service.cc:342-551](file://main/audio/audio_service.cc#L342-L551)
-- [afe_audio_processor.h:18-53](file://main/audio/processors/afe_audio_processor.h#L18-L53)
-- [afe_audio_processor.cc:13-214](file://main/audio/processors/afe_audio_processor.cc#L13-L214)
-- [audio_processor.h:11-26](file://main/audio/audio_processor.h#L11-L26)
-- [audio_codec.h:17-61](file://main/audio/audio_codec.h#L17-L61)
-
-**Section sources**
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [audio_service.cc:342-551](file://main/audio/audio_service.cc#L342-L551)
-- [afe_audio_processor.h:18-53](file://main/audio/processors/afe_audio_processor.h#L18-L53)
-- [afe_audio_processor.cc:13-214](file://main/audio/processors/afe_audio_processor.cc#L13-L214)
-- [audio_processor.h:11-26](file://main/audio/audio_processor.h#L11-L26)
-- [audio_codec.h:17-61](file://main/audio/audio_codec.h#L17-L61)
-
+*Source: [audio_service.h](../../../../main/audio/audio_service.h), [audio_service.cc](../../../../main/audio/audio_service.cc), [afe_audio_processor.h](../../../../main/audio/processors/afe_audio_processor.h), [afe_audio_processor.cc](../../../../main/audio/processors/afe_audio_processor.cc), [audio_processor.h](../../../../main/audio/audio_processor.h), [audio_codec.h](../../../../main/audio/audio_codec.h)*
 ## Core Components
 - AudioService: Manages encode/decode tasks, queues, and server-side timestamp handling for AEC coordination.
 - AudioProcessor interface: Defines the contract for audio processing implementations.
@@ -87,14 +57,6 @@ Key responsibilities:
 - Device AEC enable/disable toggles are exposed via AudioProcessor::EnableDeviceAec and implemented in AfeAudioProcessor.
 - Server-side AEC timestamp management is handled by AudioService’s timestamp queue and assignment logic.
 - AudioCodec provides input reference and channel configuration for echo path tracking scenarios.
-
-**Section sources**
-- [audio_processor.h:11-26](file://main/audio/audio_processor.h#L11-L26)
-- [afe_audio_processor.cc:201-213](file://main/audio/processors/afe_audio_processor.cc#L201-L213)
-- [audio_service.h:183-184](file://main/audio/audio_service.h#L183-L184)
-- [audio_service.cc:342-551](file://main/audio/audio_service.cc#L342-L551)
-- [audio_codec.h:17-61](file://main/audio/audio_codec.h#L17-L61)
-- [audio_debugger.cc:16-68](file://main/audio/processors/audio_debugger.cc#L16-L68)
 
 ## Architecture Overview
 The system routes microphone audio through the codec to the AFE for device-side processing (AEC/VAD/NS/AGC), then encodes and sends timestamped packets to the server. On playback, the server decodes audio and pushes timestamped frames to the output queue. AudioService records timestamps for server AEC and assigns them to outgoing packets to maintain synchronization.
@@ -119,11 +81,7 @@ AS->>AS : Enqueue playback task<br/>assign timestamp
 AS->>SPK : Play PCM
 ```
 
-**Diagram sources**
-- [audio_service.cc:342-551](file://main/audio/audio_service.cc#L342-L551)
-- [afe_audio_processor.cc:145-199](file://main/audio/processors/afe_audio_processor.cc#L145-L199)
-- [audio_codec.h:17-61](file://main/audio/audio_codec.h#L17-L61)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc), [afe_audio_processor.cc](../../../../main/audio/processors/afe_audio_processor.cc), [audio_codec.h](../../../../main/audio/audio_codec.h)*
 ## Detailed Component Analysis
 
 ### Device-Side AEC via AFE
@@ -171,20 +129,11 @@ AudioProcessor <|-- AfeAudioProcessor
 AudioProcessor <|-- NoAudioProcessor
 ```
 
-**Diagram sources**
-- [audio_processor.h:11-26](file://main/audio/audio_processor.h#L11-L26)
-- [afe_audio_processor.h:18-53](file://main/audio/processors/afe_audio_processor.h#L18-L53)
-- [no_audio_processor.h:11-35](file://main/audio/processors/no_audio_processor.h#L11-L35)
-
+*Source: [audio_processor.h](../../../../main/audio/audio_processor.h), [afe_audio_processor.h](../../../../main/audio/processors/afe_audio_processor.h), [no_audio_processor.h](../../../../main/audio/processors/no_audio_processor.h)*
 Key behaviors:
 - AFE configuration enables AEC in VOIP high-performance mode and sets VAD sensitivity.
 - Device AEC can be enabled/disabled at runtime; enabling AEC disables VAD in the processor.
 - VAD state transitions trigger callbacks for higher-level logic.
-
-**Section sources**
-- [afe_audio_processor.cc:13-82](file://main/audio/processors/afe_audio_processor.cc#L13-L82)
-- [afe_audio_processor.cc:201-213](file://main/audio/processors/afe_audio_processor.cc#L201-L213)
-- [afe_audio_processor.cc:145-199](file://main/audio/processors/afe_audio_processor.cc#L145-L199)
 
 ### Server-Side AEC Timestamp Management
 AudioService maintains a timestamp queue for server-side AEC coordination. When decoding, it assigns timestamps to playback tasks and records timestamps for outgoing packets. This ensures synchronized echo path tracking between device and server.
@@ -202,50 +151,23 @@ AS->>AS : Record timestamp for server AEC
 AS->>AS : Assign timestamp to next send task
 ```
 
-**Diagram sources**
-- [audio_service.cc:342-551](file://main/audio/audio_service.cc#L342-L551)
-- [audio_service.h:183-184](file://main/audio/audio_service.h#L183-L184)
-
-**Section sources**
-- [audio_service.cc:342-551](file://main/audio/audio_service.cc#L342-L551)
-- [audio_service.h:183-184](file://main/audio/audio_service.h#L183-L184)
-
+*Source: [audio_service.cc](../../../../main/audio/audio_service.cc), [audio_service.h](../../../../main/audio/audio_service.h)*
 ### Double-Talk Detection and Comfort Noise
 - Double-talk detection is not explicitly implemented in the repository. The AFE configuration enables VAD with increased sensitivity, which can help mitigate double-talk effects by reducing unnecessary processing during simultaneous near/far-end speech.
 - Comfort noise generation is not present in the codebase. If required, it can be integrated upstream of the encoder or as part of the AFE NS/AGC chain.
 
-**Section sources**
-- [afe_audio_processor.cc:40-65](file://main/audio/processors/afe_audio_processor.cc#L40-L65)
-
 ### Adaptive Filter Implementation Notes
 - The repository does not implement LMS/NLMS adaptive filters internally. Device AEC is handled by the AFE library. If custom adaptive filtering is desired, it would require extending the processing pipeline with a custom filter module and integrating it into the audio processing task.
-
-**Section sources**
-- [afe_audio_processor.cc:13-82](file://main/audio/processors/afe_audio_processor.cc#L13-L82)
 
 ### Integration with Device AEC Enable/Disable
 - The AudioProcessor interface defines EnableDeviceAec(enable). AfeAudioProcessor implements this by toggling AEC and VAD states. NoAudioProcessor logs that device AEC is not supported.
 
-**Section sources**
-- [audio_processor.h:23-23](file://main/audio/audio_processor.h#L23-L23)
-- [afe_audio_processor.cc:201-213](file://main/audio/processors/afe_audio_processor.cc#L201-L213)
-- [no_audio_processor.cc:67-71](file://main/audio/processors/no_audio_processor.cc#L67-L71)
-
 ### Codec and Channel Configuration
 - AudioCodec abstracts I2S input/output channels and supports input reference for echo path tracking. BoxAudioCodec demonstrates configuring input channels and reference signals.
-
-**Section sources**
-- [audio_codec.h:17-61](file://main/audio/audio_codec.h#L17-L61)
-- [box_audio_codec.cc:184-211](file://main/audio/codecs/box_audio_codec.cc#L184-L211)
 
 ### Audio Debugger and Testing Utilities
 - AudioDebugger optionally streams PCM data over UDP for offline analysis.
 - Test firmware includes AGC simulation and SNR evaluation routines useful for validating audio quality under various conditions.
-
-**Section sources**
-- [audio_debugger.cc:16-68](file://main/audio/processors/audio_debugger.cc#L16-L68)
-- [test_hw.c:294-342](file://test_firmware/main/test_hw.c#L294-L342)
-- [test_hw.c:526-580](file://test_firmware/main/test_hw.c#L526-L580)
 
 ## Dependency Analysis
 The following diagram shows core dependencies among components involved in echo cancellation and server coordination.
@@ -266,29 +188,13 @@ AS --> AC
 AS --> AD
 ```
 
-**Diagram sources**
-- [audio_processor.h:11-26](file://main/audio/audio_processor.h#L11-L26)
-- [afe_audio_processor.h:18-53](file://main/audio/processors/afe_audio_processor.h#L18-L53)
-- [no_audio_processor.h:11-35](file://main/audio/processors/no_audio_processor.h#L11-L35)
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [audio_codec.h:17-61](file://main/audio/audio_codec.h#L17-L61)
-- [audio_debugger.h:10-22](file://main/audio/processors/audio_debugger.h#L10-L22)
-
-**Section sources**
-- [audio_processor.h:11-26](file://main/audio/audio_processor.h#L11-L26)
-- [afe_audio_processor.h:18-53](file://main/audio/processors/afe_audio_processor.h#L18-L53)
-- [no_audio_processor.h:11-35](file://main/audio/processors/no_audio_processor.h#L11-L35)
-- [audio_service.h:106-204](file://main/audio/audio_service.h#L106-L204)
-- [audio_codec.h:17-61](file://main/audio/audio_codec.h#L17-L61)
-- [audio_debugger.h:10-22](file://main/audio/processors/audio_debugger.h#L10-L22)
-
+*Source: [audio_processor.h](../../../../main/audio/audio_processor.h), [afe_audio_processor.h](../../../../main/audio/processors/afe_audio_processor.h), [no_audio_processor.h](../../../../main/audio/processors/no_audio_processor.h), [audio_service.h](../../../../main/audio/audio_service.h), [audio_codec.h](../../../../main/audio/audio_codec.h), [audio_debugger.h](../../../../main/audio/processors/audio_debugger.h)*
 ## Performance Considerations
 - Frame duration and queue sizes: AudioService defines queue limits and frame durations that influence latency and throughput. Tuning OPUS frame duration and queue capacities can improve responsiveness.
 - Device AEC configuration: AEC mode and VAD sensitivity are set in the AFE configuration. Adjusting these can improve echo suppression stability and reduce false positives.
 - Memory allocation: AFE memory allocation mode and PSRAM usage impact processing performance. Ensure adequate PSRAM allocation for real-time processing.
 - Power management: Automatic disabling of ADC/DAC after inactivity conserves power but may introduce startup latency; balance power savings against responsiveness.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 Common issues and remedies:
@@ -314,12 +220,6 @@ Common issues and remedies:
   - Use AudioDebugger to stream PCM for offline inspection.
   - Track queue sizes and drop rates to detect bottlenecks.
 
-**Section sources**
-- [afe_audio_processor.cc:40-65](file://main/audio/processors/afe_audio_processor.cc#L40-L65)
-- [audio_service.cc:342-551](file://main/audio/audio_service.cc#L342-L551)
-- [audio_debugger.cc:16-68](file://main/audio/processors/audio_debugger.cc#L16-L68)
-- [test_hw.c:294-342](file://test_firmware/main/test_hw.c#L294-L342)
-
 ## Conclusion
 The system leverages device AEC via the AFE for robust echo suppression and coordinates with server-side timestamp management to align echo path tracking. While internal adaptive filtering (LMS/NLMS) is not implemented, the architecture provides clear extension points for custom adaptive filters and advanced double-talk handling. Proper configuration of AFE modes, VAD sensitivity, and queue parameters, combined with monitoring and testing utilities, enables effective echo cancellation across diverse speaker-microphone configurations and room acoustics.
 
@@ -330,20 +230,35 @@ The system leverages device AEC via the AFE for robust echo suppression and coor
 ### Configuration Examples
 - Device AEC enable/disable
   - Use AudioProcessor::EnableDeviceAec(true/false) to toggle device AEC. When enabled, VAD is disabled in the processor.
-  - Reference: [EnableDeviceAec:201-213](file://main/audio/processors/afe_audio_processor.cc#L201-L213)
+  - Reference: [afe_audio_processor.cc](../../../../main/audio/processors/afe_audio_processor.cc)
 
 - Server AEC timestamp management
   - AudioService records timestamps for outgoing packets and assigns them to incoming playback tasks.
-  - Reference: [Timestamp queue and assignment:342-551](file://main/audio/audio_service.cc#L342-L551)
+  - Reference: [audio_service.cc](../../../../main/audio/audio_service.cc)
 
 - Codec input reference and channels
   - Configure input reference and channel masks for echo path tracking.
-  - Reference: [BoxAudioCodec channel setup:184-211](file://main/audio/codecs/box_audio_codec.cc#L184-L211)
+  - Reference: [box_audio_codec.cc](../../../../main/audio/codecs/box_audio_codec.cc)
 
 - VAD and AGC tuning
   - Adjust AFE VAD mode and minimum noise duration; enable AGC for improved microphone sensitivity.
-  - Reference: [AFE configuration:40-65](file://main/audio/processors/afe_audio_processor.cc#L40-L65)
+  - Reference: [afe_audio_processor.cc](../../../../main/audio/processors/afe_audio_processor.cc)
 
 - Audio debugger
   - Stream PCM over UDP for diagnostics.
-  - Reference: [AudioDebugger:16-68](file://main/audio/processors/audio_debugger.cc#L16-L68)
+  - Reference: [audio_debugger.cc](../../../../main/audio/processors/audio_debugger.cc)
+
+## References
+- [audio_processor.h](../../../../main/audio/audio_processor.h)
+- [audio_service.h](../../../../main/audio/audio_service.h)
+- [audio_service.cc](../../../../main/audio/audio_service.cc)
+- [afe_audio_processor.h](../../../../main/audio/processors/afe_audio_processor.h)
+- [afe_audio_processor.cc](../../../../main/audio/processors/afe_audio_processor.cc)
+- [no_audio_processor.h](../../../../main/audio/processors/no_audio_processor.h)
+- [no_audio_processor.cc](../../../../main/audio/processors/no_audio_processor.cc)
+- [audio_codec.h](../../../../main/audio/audio_codec.h)
+- [box_audio_codec.cc](../../../../main/audio/codecs/box_audio_codec.cc)
+- [audio_debugger.h](../../../../main/audio/processors/audio_debugger.h)
+- [audio_debugger.cc](../../../../main/audio/processors/audio_debugger.cc)
+- [application.cc](../../../../main/application.cc)
+- [UNRESOLVED: test_firmware/main/test_hw.c — review]

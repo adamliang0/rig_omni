@@ -1,20 +1,6 @@
 # Project Overview
 
-<cite>
-**Referenced Files in This Document**
-- [README.md](file://README.md)
-- [main/main.cc](file://main/main.cc)
-- [main/application.cc](file://main/application.cc)
-- [main/boards/lulu-esp32s3/lulu-esp32s3.cc](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc)
-- [main/audio/audio_service.cc](file://main/audio/audio_service.cc)
-- [main/display/emote_display.cc](file://main/display/emote_display.cc)
-- [docs/xiaolu-mini/utils/blufi.js](file://docs/xiaolu-mini/utils/blufi.js)
-- [main/boards/lulu-esp32s3/xgo.h](file://main/boards/lulu-esp32s3/xgo.h)
-- [main/mcp_server.cc](file://main/mcp_server.cc)
-- [main/boards/common/wifi_board.h](file://main/boards/common/wifi_board.h)
-- [main/protocols/mqtt_protocol.h](file://main/protocols/mqtt_protocol.h)
-- [main/boards/lulu-esp32s3/config.h](file://main/boards/lulu-esp32s3/config.h)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -71,19 +57,7 @@ C --> H
 H --> M
 ```
 
-**Diagram sources**
-- [main/main.cc:14-29](file://main/main.cc#L14-L29)
-- [main/application.cc:62-178](file://main/application.cc#L62-L178)
-- [main/boards/lulu-esp32s3/lulu-esp32s3.cc:580-621](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L580-L621)
-- [main/audio/audio_service.cc:40-123](file://main/audio/audio_service.cc#L40-L123)
-- [main/display/emote_display.cc:119-128](file://main/display/emote_display.cc#L119-L128)
-- [main/mcp_server.cc:23-31](file://main/mcp_server.cc#L23-L31)
-- [main/boards/common/wifi_board.h:9-73](file://main/boards/common/wifi_board.h#L9-L73)
-- [docs/xiaolu-mini/utils/blufi.js:1-138](file://docs/xiaolu-mini/utils/blufi.js#L1-L138)
-
-**Section sources**
-- [README.md:117-137](file://README.md#L117-L137)
-
+*Source: [main.cc](../../../main/main.cc), [application.cc](../../../main/application.cc), [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [audio_service.cc](../../../main/audio/audio_service.cc), [emote_display.cc](../../../main/display/emote_display.cc), [mcp_server.cc](../../../main/mcp_server.cc), [wifi_board.h](../../../main/boards/common/wifi_board.h), [UNRESOLVED: docs/xiaolu-mini/utils/blufi.js — review]*
 ## Core Components
 - Application lifecycle: Initializes NVS, displays UI, loads assets, starts audio service, handles network events, and manages state transitions.
 - LULU board: Implements board-specific hardware (display, audio codec, buttons, camera, XGO servo control, IMU) and exposes MCP tools.
@@ -97,15 +71,6 @@ Practical examples:
 - Cloud ASR/TTS integrates via protocol handlers; incoming audio packets are decoded and rendered as speech.
 - EAF animations play for emotions and notifications; camera preview can be shown on screen.
 - 5-axis servo control enables actions like sitting, waving, and posture adjustments.
-
-**Section sources**
-- [main/main.cc:14-29](file://main/main.cc#L14-L29)
-- [main/application.cc:62-178](file://main/application.cc#L62-L178)
-- [main/boards/lulu-esp32s3/lulu-esp32s3.cc:580-621](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L580-L621)
-- [main/audio/audio_service.cc:40-123](file://main/audio/audio_service.cc#L40-L123)
-- [main/display/emote_display.cc:151-184](file://main/display/emote_display.cc#L151-L184)
-- [main/boards/lulu-esp32s3/xgo.h:24-56](file://main/boards/lulu-esp32s3/xgo.h#L24-L56)
-- [main/mcp_server.cc:33-143](file://main/mcp_server.cc#L33-L143)
 
 ## Architecture Overview
 The system architecture combines an ESP32-S3 embedded firmware with a Vue.js mobile companion app. The embedded firmware orchestrates audio, display, servo control, and network connectivity, while the mobile app provides provisioning and control via BluFi and MCP.
@@ -133,15 +98,7 @@ Board --> WiFi
 WiFi <- --> BluFi
 ```
 
-**Diagram sources**
-- [main/application.cc:62-178](file://main/application.cc#L62-L178)
-- [main/boards/lulu-esp32s3/lulu-esp32s3.cc:580-621](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L580-L621)
-- [main/audio/audio_service.cc:40-123](file://main/audio/audio_service.cc#L40-L123)
-- [main/display/emote_display.cc:119-128](file://main/display/emote_display.cc#L119-L128)
-- [main/mcp_server.cc:23-31](file://main/mcp_server.cc#L23-L31)
-- [main/boards/common/wifi_board.h:9-73](file://main/boards/common/wifi_board.h#L9-L73)
-- [docs/xiaolu-mini/utils/blufi.js:1-138](file://docs/xiaolu-mini/utils/blufi.js#L1-L138)
-
+*Source: [application.cc](../../../main/application.cc), [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [audio_service.cc](../../../main/audio/audio_service.cc), [emote_display.cc](../../../main/display/emote_display.cc), [mcp_server.cc](../../../main/mcp_server.cc), [wifi_board.h](../../../main/boards/common/wifi_board.h), [UNRESOLVED: docs/xiaolu-mini/utils/blufi.js — review]*
 ## Detailed Component Analysis
 
 ### Embedded Firmware Lifecycle and State Machine
@@ -170,17 +127,7 @@ App->>Display : UpdateStatusBar()
 App->>App : Run() loop
 ```
 
-**Diagram sources**
-- [main/main.cc:14-29](file://main/main.cc#L14-L29)
-- [main/application.cc:62-178](file://main/application.cc#L62-L178)
-- [main/boards/lulu-esp32s3/lulu-esp32s3.cc:702-741](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L702-L741)
-- [main/audio/audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [main/display/emote_display.cc:119-128](file://main/display/emote_display.cc#L119-L128)
-
-**Section sources**
-- [main/main.cc:14-29](file://main/main.cc#L14-L29)
-- [main/application.cc:180-276](file://main/application.cc#L180-L276)
-
+*Source: [main.cc](../../../main/main.cc), [application.cc](../../../main/application.cc), [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [audio_service.cc](../../../main/audio/audio_service.cc), [emote_display.cc](../../../main/display/emote_display.cc)*
 ### Audio Pipeline: Wake Word Detection, Voice Processing, and Cloud ASR/TTS
 The audio service manages Opus encoding/decoding, wake word detection, and voice processing. It feeds audio frames to wake word and audio processor, encodes for transmission, and decodes incoming audio for playback.
 
@@ -204,16 +151,7 @@ Decode --> Playback["Playback queue"]
 Playback --> Loop
 ```
 
-**Diagram sources**
-- [main/audio/audio_service.cc:125-200](file://main/audio/audio_service.cc#L125-L200)
-- [main/audio/audio_service.cc:263-321](file://main/audio/audio_service.cc#L263-L321)
-- [main/audio/audio_service.cc:360-479](file://main/audio/audio_service.cc#L360-L479)
-
-**Section sources**
-- [main/audio/audio_service.cc:40-123](file://main/audio/audio_service.cc#L40-L123)
-- [main/audio/audio_service.cc:582-610](file://main/audio/audio_service.cc#L582-L610)
-- [main/audio/audio_service.cc:612-637](file://main/audio/audio_service.cc#L612-L637)
-
+*Source: [audio_service.cc](../../../main/audio/audio_service.cc), [audio_service.cc](../../../main/audio/audio_service.cc), [audio_service.cc](../../../main/audio/audio_service.cc)*
 ### EAF Animation Playback and Display Management
 The EmoteDisplay component renders EAF animations and status messages on the GC9A01 LCD. It supports setting emotions, notifications, and preview images.
 
@@ -236,15 +174,7 @@ class LULUBoard {
 LULUBoard --> EmoteDisplay : "provides"
 ```
 
-**Diagram sources**
-- [main/display/emote_display.cc:151-184](file://main/display/emote_display.cc#L151-L184)
-- [main/display/emote_display.cc:209-300](file://main/display/emote_display.cc#L209-L300)
-- [main/boards/lulu-esp32s3/lulu-esp32s3.cc:675-686](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L675-L686)
-
-**Section sources**
-- [main/display/emote_display.cc:119-128](file://main/display/emote_display.cc#L119-L128)
-- [main/display/emote_display.cc:151-184](file://main/display/emote_display.cc#L151-L184)
-
+*Source: [emote_display.cc](../../../main/display/emote_display.cc), [emote_display.cc](../../../main/display/emote_display.cc), [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review]*
 ### 5-Axis Servo Control and Actions (XGO Protocol)
 The LULU board implements XGO protocol-based servo control for 5-axis movement and predefined actions. It exposes MCP tools for movement, calibration, and actions.
 
@@ -262,16 +192,7 @@ IMU-->>Board : roll/pitch/yaw
 Board-->>App : Action status
 ```
 
-**Diagram sources**
-- [main/boards/lulu-esp32s3/lulu-esp32s3.cc:285-297](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L285-L297)
-- [main/boards/lulu-esp32s3/lulu-esp32s3.cc:602-620](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L602-L620)
-- [main/boards/lulu-esp32s3/xgo.h:36-48](file://main/boards/lulu-esp32s3/xgo.h#L36-L48)
-
-**Section sources**
-- [main/boards/lulu-esp32s3/lulu-esp32s3.cc:285-297](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L285-L297)
-- [main/boards/lulu-esp32s3/lulu-esp32s3.cc:299-323](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L299-L323)
-- [main/boards/lulu-esp32s3/xgo.h:24-56](file://main/boards/lulu-esp32s3/xgo.h#L24-L56)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo.h — review]*
 ### BluFi WiFi Provisioning (Mobile App to Device)
 The mobile app uses BluFi BLE protocol to provision WiFi credentials to the device. The embedded firmware integrates with the WiFi board to enter and exit configuration mode.
 
@@ -289,15 +210,7 @@ App->>App : HandleNetworkConnectedEvent()
 App->>App : InitializeProtocol()
 ```
 
-**Diagram sources**
-- [docs/xiaolu-mini/utils/blufi.js:99-137](file://docs/xiaolu-mini/utils/blufi.js#L99-L137)
-- [main/boards/common/wifi_board.h:32-73](file://main/boards/common/wifi_board.h#L32-L73)
-- [main/application.cc:278-301](file://main/application.cc#L278-L301)
-
-**Section sources**
-- [docs/xiaolu-mini/utils/blufi.js:1-138](file://docs/xiaolu-mini/utils/blufi.js#L1-L138)
-- [main/boards/common/wifi_board.h:9-73](file://main/boards/common/wifi_board.h#L9-L73)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/utils/blufi.js — review], [wifi_board.h](../../../main/boards/common/wifi_board.h), [application.cc](../../../main/application.cc)*
 ### MCP Protocol and Tool-Based Control
 The MCP server exposes tools for device control and diagnostics. Tools include device status, audio/video/screen controls, camera operations, and system functions.
 
@@ -313,15 +226,7 @@ List --> Reply
 Init --> Reply
 ```
 
-**Diagram sources**
-- [main/mcp_server.cc:370-453](file://main/mcp_server.cc#L370-L453)
-- [main/mcp_server.cc:472-526](file://main/mcp_server.cc#L472-L526)
-- [main/mcp_server.cc:528-580](file://main/mcp_server.cc#L528-L580)
-
-**Section sources**
-- [main/mcp_server.cc:33-143](file://main/mcp_server.cc#L33-L143)
-- [main/mcp_server.cc:341-453](file://main/mcp_server.cc#L341-L453)
-
+*Source: [mcp_server.cc](../../../main/mcp_server.cc), [mcp_server.cc](../../../main/mcp_server.cc), [mcp_server.cc](../../../main/mcp_server.cc)*
 ## Dependency Analysis
 The embedded firmware relies on a layered architecture:
 - Application depends on Board, Display, AudioService, MCP server, and Protocols.
@@ -341,19 +246,7 @@ Board --> WiFi["WifiBoard"]
 WiFi --> BluFi["BluFi Utils"]
 ```
 
-**Diagram sources**
-- [main/application.cc:62-178](file://main/application.cc#L62-L178)
-- [main/boards/lulu-esp32s3/lulu-esp32s3.cc:580-621](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L580-L621)
-- [main/audio/audio_service.cc:62-123](file://main/audio/audio_service.cc#L62-L123)
-- [main/display/emote_display.cc:119-128](file://main/display/emote_display.cc#L119-L128)
-- [main/mcp_server.cc:23-31](file://main/mcp_server.cc#L23-L31)
-- [main/boards/common/wifi_board.h:9-73](file://main/boards/common/wifi_board.h#L9-L73)
-- [docs/xiaolu-mini/utils/blufi.js:1-138](file://docs/xiaolu-mini/utils/blufi.js#L1-L138)
-
-**Section sources**
-- [main/application.cc:62-178](file://main/application.cc#L62-L178)
-- [main/boards/lulu-esp32s3/lulu-esp32s3.cc:580-621](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L580-L621)
-
+*Source: [application.cc](../../../main/application.cc), [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [audio_service.cc](../../../main/audio/audio_service.cc), [emote_display.cc](../../../main/display/emote_display.cc), [mcp_server.cc](../../../main/mcp_server.cc), [wifi_board.h](../../../main/boards/common/wifi_board.h), [UNRESOLVED: docs/xiaolu-mini/utils/blufi.js — review]*
 ## Performance Considerations
 - Power-aware audio: Audio input/output are automatically powered down after inactivity to conserve energy.
 - Resampling: Automatic resampling between decoder/sample rates ensures compatibility with device output.
@@ -361,7 +254,6 @@ WiFi --> BluFi["BluFi Utils"]
 - Queue limits: Enforced limits on encode/decode/send queues prevent memory pressure and stalls.
 - IMU and XGO tasks: Separate periodic tasks manage servo control and sensor reads efficiently.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 Common issues and resolutions:
@@ -369,8 +261,19 @@ Common issues and resolutions:
 - Slow wake word response: Ensure emotion updates occur after enabling voice processing.
 - Servo jitter: Verify calibration values and power stability.
 
-**Section sources**
-- [README.md:196-206](file://README.md#L196-L206)
-
 ## Conclusion
 RIG-Puppy delivers a cohesive embedded AI assistant platform combining ESP32-S3 firmware and a Vue.js mobile companion. Its architecture emphasizes modularity, real-time audio processing, expressive EAF animations, precise servo control, and seamless WiFi provisioning. The MCP framework enables extensible tool-based control, while cloud protocols support ASR/TTS workflows. This foundation allows rapid development of robot dog behaviors, integrations, and user experiences.
+
+## References
+- [README.md](../../../README.md)
+- [main.cc](../../../main/main.cc)
+- [application.cc](../../../main/application.cc)
+- [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review]
+- [audio_service.cc](../../../main/audio/audio_service.cc)
+- [emote_display.cc](../../../main/display/emote_display.cc)
+- [UNRESOLVED: docs/xiaolu-mini/utils/blufi.js — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/xgo.h — review]
+- [mcp_server.cc](../../../main/mcp_server.cc)
+- [wifi_board.h](../../../main/boards/common/wifi_board.h)
+- [mqtt_protocol.h](../../../main/protocols/mqtt_protocol.h)
+- [UNRESOLVED: main/boards/lulu-esp32s3/config.h — review]

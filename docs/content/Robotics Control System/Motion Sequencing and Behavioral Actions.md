@@ -1,23 +1,6 @@
 # Motion Sequencing and Behavioral Actions
 
-<cite>
-**Referenced Files in This Document**
-- [xgo_action.h](file://main/boards/lulu-esp32s3/xgo_action.h)
-- [xgo_action.cc](file://main/boards/lulu-esp32s3/xgo_action.cc)
-- [xgo.h](file://main/boards/lulu-esp32s3/xgo.h)
-- [xgo.cc](file://main/boards/lulu-esp32s3/xgo.cc)
-- [lulu-esp32s3.cc](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc)
-- [audio_service.h](file://main/audio/audio_service.h)
-- [audio_service.cc](file://main/audio/audio_service.cc)
-- [application.h](file://main/application.h)
-- [application.cc](file://main/application.cc)
-- [protocol.h](file://main/protocols/protocol.h)
-- [protocol.cc](file://main/protocols/protocol.cc)
-- [device_state_machine.h](file://main/device_state_machine.h)
-- [device_state_machine.cc](file://main/device_state_machine.cc)
-- [button.h](file://main/boards/common/button.h)
-- [button.cc](file://main/boards/common/button.cc)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -81,40 +64,7 @@ APP --> BOARD
 APP --> BTN
 ```
 
-**Diagram sources**
-- [xgo.cc:1-687](file://main/boards/lulu-esp32s3/xgo.cc#L1-L687)
-- [xgo.h:1-74](file://main/boards/lulu-esp32s3/xgo.h#L1-L74)
-- [xgo_action.cc:1-551](file://main/boards/lulu-esp32s3/xgo_action.cc#L1-L551)
-- [xgo_action.h:1-49](file://main/boards/lulu-esp32s3/xgo_action.h#L1-L49)
-- [lulu-esp32s3.cc:375-508](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L375-L508)
-- [application.cc:1-800](file://main/application.cc#L1-L800)
-- [application.h:1-195](file://main/application.h#L1-L195)
-- [audio_service.cc:1-765](file://main/audio/audio_service.cc#L1-L765)
-- [audio_service.h:1-204](file://main/audio/audio_service.h#L1-L204)
-- [protocol.cc:1-91](file://main/protocols/protocol.cc#L1-L91)
-- [protocol.h:58-84](file://main/protocols/protocol.h#L58-L84)
-- [device_state_machine.cc:1-162](file://main/device_state_machine.cc#L1-L162)
-- [device_state_machine.h:1-84](file://main/device_state_machine.h#L1-L84)
-- [button.cc:1-125](file://main/boards/common/button.cc#L1-L125)
-- [button.h:1-49](file://main/boards/common/button.h#L1-L49)
-
-**Section sources**
-- [xgo.cc:1-687](file://main/boards/lulu-esp32s3/xgo.cc#L1-L687)
-- [xgo.h:1-74](file://main/boards/lulu-esp32s3/xgo.h#L1-L74)
-- [xgo_action.cc:1-551](file://main/boards/lulu-esp32s3/xgo_action.cc#L1-L551)
-- [xgo_action.h:1-49](file://main/boards/lulu-esp32s3/xgo_action.h#L1-L49)
-- [lulu-esp32s3.cc:375-508](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L375-L508)
-- [application.cc:1-800](file://main/application.cc#L1-L800)
-- [application.h:1-195](file://main/application.h#L1-L195)
-- [audio_service.cc:1-765](file://main/audio/audio_service.cc#L1-L765)
-- [audio_service.h:1-204](file://main/audio/audio_service.h#L1-L204)
-- [protocol.cc:1-91](file://main/protocols/protocol.cc#L1-L91)
-- [protocol.h:58-84](file://main/protocols/protocol.h#L58-L84)
-- [device_state_machine.cc:1-162](file://main/device_state_machine.cc#L1-L162)
-- [device_state_machine.h:1-84](file://main/device_state_machine.h#L1-L84)
-- [button.cc:1-125](file://main/boards/common/button.cc#L1-L125)
-- [button.h:1-49](file://main/boards/common/button.h#L1-L49)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo.h — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.h — review], [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [application.cc](../../../main/application.cc), [application.h](../../../main/application.h), [audio_service.cc](../../../main/audio/audio_service.cc), [audio_service.h](../../../main/audio/audio_service.h), [protocol.cc](../../../main/protocols/protocol.cc), [protocol.h](../../../main/protocols/protocol.h), [device_state_machine.cc](../../../main/device_state_machine.cc), [device_state_machine.h](../../../main/device_state_machine.h), [button.cc](../../../main/boards/common/button.cc), [button.h](../../../main/boards/common/button.h)*
 ## Core Components
 - Action engine and loop:
   - Action_ID drives the current action selection.
@@ -131,14 +81,6 @@ APP --> BTN
 - Safety and calibration:
   - Zero-position calibration and stall detection prevent mechanical conflicts.
   - Clear_State() resets motion and clears flags safely.
-
-**Section sources**
-- [xgo_action.h:1-49](file://main/boards/lulu-esp32s3/xgo_action.h#L1-L49)
-- [xgo_action.cc:11-93](file://main/boards/lulu-esp32s3/xgo_action.cc#L11-L93)
-- [xgo.cc:98-106](file://main/boards/lulu-esp32s3/xgo.cc#L98-L106)
-- [xgo.cc:474-512](file://main/boards/lulu-esp32s3/xgo.cc#L474-L512)
-- [xgo.cc:298-318](file://main/boards/lulu-esp32s3/xgo.cc#L298-L318)
-- [xgo.cc:108-272](file://main/boards/lulu-esp32s3/xgo.cc#L108-L272)
 
 ## Architecture Overview
 The motion system integrates tightly with the application’s audio and state machine:
@@ -166,14 +108,7 @@ Motion-->>Motion : "xgo_action() executes frame"
 Motion-->>User : "Gesture synchronized with audio playback"
 ```
 
-**Diagram sources**
-- [application.cc:243-254](file://main/application.cc#L243-L254)
-- [application.cc:545-631](file://main/application.cc#L545-L631)
-- [audio_service.cc:582-660](file://main/audio/audio_service.cc#L582-L660)
-- [protocol.cc:51-75](file://main/protocols/protocol.cc#L51-L75)
-- [lulu-esp32s3.cc:375-508](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L375-L508)
-- [xgo.cc:474-512](file://main/boards/lulu-esp32s3/xgo.cc#L474-L512)
-
+*Source: [application.cc](../../../main/application.cc), [application.cc](../../../main/application.cc), [audio_service.cc](../../../main/audio/audio_service.cc), [protocol.cc](../../../main/protocols/protocol.cc), [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review]*
 ## Detailed Component Analysis
 
 ### Action Loop and State Tracking
@@ -226,14 +161,7 @@ Default --> End
 Update --> End
 ```
 
-**Diagram sources**
-- [xgo_action.cc:26-93](file://main/boards/lulu-esp32s3/xgo_action.cc#L26-L93)
-- [xgo_action.h:26-49](file://main/boards/lulu-esp32s3/xgo_action.h#L26-L49)
-
-**Section sources**
-- [xgo_action.cc:11-93](file://main/boards/lulu-esp32s3/xgo_action.cc#L11-L93)
-- [xgo_action.h:26-49](file://main/boards/lulu-esp32s3/xgo_action.h#L26-L49)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.h — review]*
 ### Action Execution Framework and Timing Coordination
 - Frame timing:
   - TS defines the base time unit for action timing.
@@ -262,16 +190,7 @@ Action->>Motor : "Set positions/speed per phase"
 end
 ```
 
-**Diagram sources**
-- [xgo.cc:474-512](file://main/boards/lulu-esp32s3/xgo.cc#L474-L512)
-- [xgo.cc:298-318](file://main/boards/lulu-esp32s3/xgo.cc#L298-L318)
-- [xgo_action.cc:95-110](file://main/boards/lulu-esp32s3/xgo_action.cc#L95-L110)
-
-**Section sources**
-- [xgo.cc:474-512](file://main/boards/lulu-esp32s3/xgo.cc#L474-L512)
-- [xgo.cc:298-318](file://main/boards/lulu-esp32s3/xgo.cc#L298-L318)
-- [xgo_action.cc:95-110](file://main/boards/lulu-esp32s3/xgo_action.cc#L95-L110)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.cc — review]*
 ### Predefined Action Sequences
 Below are the major actions and their characteristics. Each action defines a timeline with durations and timepoints, and updates motor positions and speeds accordingly.
 
@@ -336,15 +255,7 @@ MotionControl --> ActionEngine : "invokes"
 MotionControl --> Actions : "executes"
 ```
 
-**Diagram sources**
-- [xgo_action.h:26-49](file://main/boards/lulu-esp32s3/xgo_action.h#L26-L49)
-- [xgo.h:49-69](file://main/boards/lulu-esp32s3/xgo.h#L49-L69)
-- [xgo_action.cc:149-551](file://main/boards/lulu-esp32s3/xgo_action.cc#L149-L551)
-- [xgo.cc:298-318](file://main/boards/lulu-esp32s3/xgo.cc#L298-L318)
-
-**Section sources**
-- [xgo_action.cc:149-551](file://main/boards/lulu-esp32s3/xgo_action.cc#L149-L551)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.h — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo.h — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review]*
 ### Control Mode and Safety Interlocks
 - control_mode:
   - 0: movement mode; vx/vyaw drive gait via move().
@@ -364,15 +275,7 @@ D --> E
 E --> F["SendMotorCommand() to servos"]
 ```
 
-**Diagram sources**
-- [xgo.cc:298-318](file://main/boards/lulu-esp32s3/xgo.cc#L298-L318)
-- [xgo.cc:208-232](file://main/boards/lulu-esp32s3/xgo.cc#L208-L232)
-
-**Section sources**
-- [xgo.cc:298-318](file://main/boards/lulu-esp32s3/xgo.cc#L298-L318)
-- [xgo.cc:64-96](file://main/boards/lulu-esp32s3/xgo.cc#L64-L96)
-- [xgo.cc:149-175](file://main/boards/lulu-esp32s3/xgo.cc#L149-L175)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review]*
 ### Audio Triggers and Gesture Synchronization
 - Wake word and VAD:
   - AudioService detects wake words and VAD changes, signaling Application.
@@ -402,21 +305,7 @@ App-->>AS : "PushPacketToDecodeQueue()"
 AS-->>Mic : "Playback synchronized with gesture"
 ```
 
-**Diagram sources**
-- [audio_service.cc:582-660](file://main/audio/audio_service.cc#L582-L660)
-- [application.cc:243-254](file://main/application.cc#L243-L254)
-- [application.cc:545-631](file://main/application.cc#L545-L631)
-- [protocol.cc:51-75](file://main/protocols/protocol.cc#L51-L75)
-- [lulu-esp32s3.cc:375-508](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L375-L508)
-- [xgo.cc:474-512](file://main/boards/lulu-esp32s3/xgo.cc#L474-L512)
-
-**Section sources**
-- [audio_service.cc:582-660](file://main/audio/audio_service.cc#L582-L660)
-- [application.cc:243-254](file://main/application.cc#L243-L254)
-- [application.cc:545-631](file://main/application.cc#L545-L631)
-- [protocol.cc:51-75](file://main/protocols/protocol.cc#L51-L75)
-- [lulu-esp32s3.cc:375-508](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L375-L508)
-
+*Source: [audio_service.cc](../../../main/audio/audio_service.cc), [application.cc](../../../main/application.cc), [application.cc](../../../main/application.cc), [protocol.cc](../../../main/protocols/protocol.cc), [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review]*
 ### External Triggers and Autonomous Patterns
 - Touch:
   - Triple-click on GPIO triggers calibration mode and zero-position saving.
@@ -435,18 +324,7 @@ Idle --> Calibrating : "Triple-click"
 Calibrating --> Idle : "Save zero positions"
 ```
 
-**Diagram sources**
-- [device_state_machine.cc:34-102](file://main/device_state_machine.cc#L34-L102)
-- [application.cc:771-848](file://main/application.cc#L771-L848)
-- [xgo.cc:410-472](file://main/boards/lulu-esp32s3/xgo.cc#L410-L472)
-- [button.cc:44-125](file://main/boards/common/button.cc#L44-L125)
-
-**Section sources**
-- [device_state_machine.cc:34-102](file://main/device_state_machine.cc#L34-L102)
-- [application.cc:771-848](file://main/application.cc#L771-L848)
-- [xgo.cc:410-472](file://main/boards/lulu-esp32s3/xgo.cc#L410-L472)
-- [button.cc:44-125](file://main/boards/common/button.cc#L44-L125)
-
+*Source: [device_state_machine.cc](../../../main/device_state_machine.cc), [application.cc](../../../main/application.cc), [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review], [button.cc](../../../main/boards/common/button.cc)*
 ### Custom Action Creation and Chaining
 - Creating a custom action:
   - Define a new action function in xgo_action.cc with a unique ID and add it to the switch in xgo_action().
@@ -455,11 +333,6 @@ Calibrating --> Idle : "Save zero positions"
 - Action chaining:
   - Use Clear_State(2) to reset motion and then set Action_ID to the next action to chain.
   - Alternatively, leverage set_action_loop_flag() to cycle through a predefined set of actions.
-
-**Section sources**
-- [xgo_action.cc:149-551](file://main/boards/lulu-esp32s3/xgo_action.cc#L149-L551)
-- [xgo_action.h:1-49](file://main/boards/lulu-esp32s3/xgo_action.h#L1-L49)
-- [xgo.cc:98-106](file://main/boards/lulu-esp32s3/xgo.cc#L98-L106)
 
 ## Dependency Analysis
 - Internal dependencies:
@@ -480,32 +353,7 @@ APP --> PROT["protocol.h/cc"]
 APP --> DSM["device_state_machine.h/cc"]
 ```
 
-**Diagram sources**
-- [xgo.cc:1-687](file://main/boards/lulu-esp32s3/xgo.cc#L1-L687)
-- [xgo_action.h:1-49](file://main/boards/lulu-esp32s3/xgo_action.h#L1-L49)
-- [xgo_action.cc:1-551](file://main/boards/lulu-esp32s3/xgo_action.cc#L1-L551)
-- [lulu-esp32s3.cc:375-508](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L375-L508)
-- [application.cc:1-800](file://main/application.cc#L1-L800)
-- [audio_service.h:1-204](file://main/audio/audio_service.h#L1-L204)
-- [audio_service.cc:1-765](file://main/audio/audio_service.cc#L1-L765)
-- [protocol.h:58-84](file://main/protocols/protocol.h#L58-L84)
-- [protocol.cc:1-91](file://main/protocols/protocol.cc#L1-L91)
-- [device_state_machine.h:1-84](file://main/device_state_machine.h#L1-L84)
-- [device_state_machine.cc:1-162](file://main/device_state_machine.cc#L1-L162)
-
-**Section sources**
-- [xgo.cc:1-687](file://main/boards/lulu-esp32s3/xgo.cc#L1-L687)
-- [xgo_action.h:1-49](file://main/boards/lulu-esp32s3/xgo_action.h#L1-L49)
-- [xgo_action.cc:1-551](file://main/boards/lulu-esp32s3/xgo_action.cc#L1-L551)
-- [lulu-esp32s3.cc:375-508](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L375-L508)
-- [application.cc:1-800](file://main/application.cc#L1-L800)
-- [audio_service.h:1-204](file://main/audio/audio_service.h#L1-L204)
-- [audio_service.cc:1-765](file://main/audio/audio_service.cc#L1-L765)
-- [protocol.h:58-84](file://main/protocols/protocol.h#L58-L84)
-- [protocol.cc:1-91](file://main/protocols/protocol.cc#L1-L91)
-- [device_state_machine.h:1-84](file://main/device_state_machine.h#L1-L84)
-- [device_state_machine.cc:1-162](file://main/device_state_machine.cc#L1-L162)
-
+*Source: [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.h — review], [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.cc — review], [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review], [application.cc](../../../main/application.cc), [audio_service.h](../../../main/audio/audio_service.h), [audio_service.cc](../../../main/audio/audio_service.cc), [protocol.h](../../../main/protocols/protocol.h), [protocol.cc](../../../main/protocols/protocol.cc), [device_state_machine.h](../../../main/device_state_machine.h), [device_state_machine.cc](../../../main/device_state_machine.cc)*
 ## Performance Considerations
 - Frame pacing:
   - TS determines timing granularity; keep durations aligned to multiples of TS for predictable phases.
@@ -518,7 +366,6 @@ APP --> DSM["device_state_machine.h/cc"]
 - Calibration:
   - Proper zero-position calibration reduces jitter and improves repeatability.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 - Actions not triggering:
@@ -532,13 +379,6 @@ APP --> DSM["device_state_machine.h/cc"]
   - Reduce motor_speed or simplify action phases.
 - Calibration issues:
   - Triple-click to re-enter calibration and save zero positions.
-
-**Section sources**
-- [xgo.cc:98-106](file://main/boards/lulu-esp32s3/xgo.cc#L98-L106)
-- [xgo.cc:64-96](file://main/boards/lulu-esp32s3/xgo.cc#L64-L96)
-- [xgo.cc:410-472](file://main/boards/lulu-esp32s3/xgo.cc#L410-L472)
-- [application.cc:545-631](file://main/application.cc#L545-L631)
-- [audio_service.cc:582-660](file://main/audio/audio_service.cc#L582-L660)
 
 ## Conclusion
 The motion sequencing and behavioral action system combines precise timing, coordinated multi-servo control, and robust safety mechanisms. By leveraging action loops, state tracking, and audio-driven triggers, it enables expressive, synchronized gestures that enhance user interaction. The modular design allows easy extension with custom actions and safe chaining, while integrated stall detection and calibration ensure reliable operation.
@@ -565,11 +405,19 @@ The motion sequencing and behavioral action system combines precise timing, coor
   - AudioService: wake word/VAD callbacks
   - Protocol: TTS start/stop events
 
-**Section sources**
-- [xgo.h:49-69](file://main/boards/lulu-esp32s3/xgo.h#L49-L69)
-- [xgo.cc:98-106](file://main/boards/lulu-esp32s3/xgo.cc#L98-L106)
-- [xgo.cc:298-318](file://main/boards/lulu-esp32s3/xgo.cc#L298-L318)
-- [xgo_action.cc:11-93](file://main/boards/lulu-esp32s3/xgo_action.cc#L11-L93)
-- [lulu-esp32s3.cc:375-508](file://main/boards/lulu-esp32s3/lulu-esp32s3.cc#L375-L508)
-- [audio_service.cc:582-660](file://main/audio/audio_service.cc#L582-L660)
-- [protocol.cc:51-75](file://main/protocols/protocol.cc#L51-L75)
+## References
+- [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.h — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/xgo_action.cc — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/xgo.h — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/xgo.cc — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/lulu-esp32s3.cc — review]
+- [audio_service.h](../../../main/audio/audio_service.h)
+- [audio_service.cc](../../../main/audio/audio_service.cc)
+- [application.h](../../../main/application.h)
+- [application.cc](../../../main/application.cc)
+- [protocol.h](../../../main/protocols/protocol.h)
+- [protocol.cc](../../../main/protocols/protocol.cc)
+- [device_state_machine.h](../../../main/device_state_machine.h)
+- [device_state_machine.cc](../../../main/device_state_machine.cc)
+- [button.h](../../../main/boards/common/button.h)
+- [button.cc](../../../main/boards/common/button.cc)

@@ -1,24 +1,6 @@
 # API Reference
 
-<cite>
-**Referenced Files in This Document**
-- [mcp_server.h](file://main/mcp_server.h)
-- [mcp_server.cc](file://main/mcp_server.cc)
-- [websocket_protocol.h](file://main/protocols/websocket_protocol.h)
-- [websocket_protocol.cc](file://main/protocols/websocket_protocol.cc)
-- [mqtt_protocol.h](file://main/protocols/mqtt_protocol.h)
-- [mqtt_protocol.cc](file://main/protocols/mqtt_protocol.cc)
-- [device.js](file://docs/xiaolu-mini/services/device.js)
-- [diary.js](file://docs/xiaolu-mini/services/diary.js)
-- [request.js](file://docs/xiaolu-mini/utils/request.js)
-- [blufi.js](file://docs/xiaolu-mini/utils/blufi.js)
-- [settings.h](file://main/settings.h)
-- [settings.cc](file://main/settings.cc)
-- [system_info.h](file://main/system_info.h)
-- [system_info.cc](file://main/system_info.cc)
-- [config.h](file://main/boards/lulu-esp32s3/config.h)
-- [config.json](file://main/boards/lulu-esp32s3/config.json)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -77,37 +59,7 @@ SYS --> MQTT
 CFG --> MCP
 ```
 
-**Diagram sources**
-- [mcp_server.h:314-342](file://main/mcp_server.h#L314-L342)
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-- [settings.h:7-26](file://main/settings.h#L7-L26)
-- [system_info.h:9-22](file://main/system_info.h#L9-L22)
-- [config.h:1-91](file://main/boards/lulu-esp32s3/config.h#L1-L91)
-- [config.json:1-8](file://main/boards/lulu-esp32s3/config.json#L1-L8)
-- [device.js:1-79](file://docs/xiaolu-mini/services/device.js#L1-L79)
-- [diary.js:1-36](file://docs/xiaolu-mini/services/diary.js#L1-L36)
-- [request.js:1-51](file://docs/xiaolu-mini/utils/request.js#L1-L51)
-- [blufi.js:1-138](file://docs/xiaolu-mini/utils/blufi.js#L1-L138)
-
-**Section sources**
-- [mcp_server.h:1-345](file://main/mcp_server.h#L1-L345)
-- [mcp_server.cc:1-581](file://main/mcp_server.cc#L1-L581)
-- [websocket_protocol.h:1-35](file://main/protocols/websocket_protocol.h#L1-L35)
-- [websocket_protocol.cc:1-255](file://main/protocols/websocket_protocol.cc#L1-L255)
-- [mqtt_protocol.h:1-66](file://main/protocols/mqtt_protocol.h#L1-L66)
-- [mqtt_protocol.cc:1-390](file://main/protocols/mqtt_protocol.cc#L1-L390)
-- [device.js:1-79](file://docs/xiaolu-mini/services/device.js#L1-L79)
-- [diary.js:1-36](file://docs/xiaolu-mini/services/diary.js#L1-L36)
-- [request.js:1-51](file://docs/xiaolu-mini/utils/request.js#L1-L51)
-- [blufi.js:1-138](file://docs/xiaolu-mini/utils/blufi.js#L1-L138)
-- [settings.h:1-29](file://main/settings.h#L1-L29)
-- [settings.cc:1-109](file://main/settings.cc#L1-L109)
-- [system_info.h:1-25](file://main/system_info.h#L1-L25)
-- [system_info.cc:1-183](file://main/system_info.cc#L1-L183)
-- [config.h:1-91](file://main/boards/lulu-esp32s3/config.h#L1-L91)
-- [config.json:1-8](file://main/boards/lulu-esp32s3/config.json#L1-L8)
-
+*Source: [mcp_server.h](../../main/mcp_server.h), [websocket_protocol.h](../../main/protocols/websocket_protocol.h), [mqtt_protocol.h](../../main/protocols/mqtt_protocol.h), [settings.h](../../main/settings.h), [system_info.h](../../main/system_info.h), [UNRESOLVED: main/boards/lulu-esp32s3/config.h — review], [config.json](../../main/boards/puppy/config.json), [UNRESOLVED: docs/xiaolu-mini/services/device.js — review], [UNRESOLVED: docs/xiaolu-mini/services/diary.js — review], [UNRESOLVED: docs/xiaolu-mini/utils/request.js — review], [UNRESOLVED: docs/xiaolu-mini/utils/blufi.js — review]*
 ## Core Components
 This section documents the primary APIs and protocols used by the embedded firmware and mobile app.
 
@@ -138,23 +90,6 @@ This section documents the primary APIs and protocols used by the embedded firmw
   - System Info: device identifiers, memory, OTA app info
   - Board Config: audio sampling rates, I2S pins, camera pins, display pins, XGO UART, IMU I2C, task intervals
 
-**Section sources**
-- [mcp_server.h:314-342](file://main/mcp_server.h#L314-L342)
-- [mcp_server.cc:404-453](file://main/mcp_server.cc#L404-L453)
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-- [websocket_protocol.cc:23-201](file://main/protocols/websocket_protocol.cc#L23-L201)
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-- [mqtt_protocol.cc:55-152](file://main/protocols/mqtt_protocol.cc#L55-L152)
-- [device.js:1-79](file://docs/xiaolu-mini/services/device.js#L1-L79)
-- [diary.js:1-36](file://docs/xiaolu-mini/services/diary.js#L1-L36)
-- [request.js:1-51](file://docs/xiaolu-mini/utils/request.js#L1-L51)
-- [settings.h:7-26](file://main/settings.h#L7-L26)
-- [settings.cc:8-109](file://main/settings.cc#L8-L109)
-- [system_info.h:9-22](file://main/system_info.h#L9-L22)
-- [system_info.cc:39-59](file://main/system_info.cc#L39-L59)
-- [config.h:6-91](file://main/boards/lulu-esp32s3/config.h#L6-L91)
-- [config.json:1-8](file://main/boards/lulu-esp32s3/config.json#L1-L8)
-
 ## Architecture Overview
 The embedded firmware exposes an MCP server that discovers and executes device tools. Clients can connect via WebSocket or MQTT for audio streaming and control messages. The mobile app communicates with backend HTTP endpoints and uses a shared request utility for authentication and error handling.
 
@@ -178,11 +113,7 @@ MQTT-->>Client : "hello" (server ack with UDP params)
 Client->>MQTT : "encrypted UDP audio packets"
 ```
 
-**Diagram sources**
-- [mcp_server.cc:404-453](file://main/mcp_server.cc#L404-L453)
-- [websocket_protocol.cc:183-201](file://main/protocols/websocket_protocol.cc#L183-L201)
-- [mqtt_protocol.cc:227-240](file://main/protocols/mqtt_protocol.cc#L227-L240)
-
+*Source: [mcp_server.cc](../../main/mcp_server.cc), [websocket_protocol.cc](../../main/protocols/websocket_protocol.cc), [mqtt_protocol.cc](../../main/protocols/mqtt_protocol.cc)*
 ## Detailed Component Analysis
 
 ### MCP Server API
@@ -232,11 +163,7 @@ McpTool --> PropertyList : "uses"
 PropertyList --> Property : "contains"
 ```
 
-**Diagram sources**
-- [mcp_server.h:58-156](file://main/mcp_server.h#L58-L156)
-- [mcp_server.h:208-270](file://main/mcp_server.h#L208-L270)
-- [mcp_server.h:314-342](file://main/mcp_server.h#L314-L342)
-
+*Source: [mcp_server.h](../../main/mcp_server.h), [mcp_server.h](../../main/mcp_server.h), [mcp_server.h](../../main/mcp_server.h)*
 Key behaviors:
 - Tools are validated against Property definitions, including type checks and integer range enforcement
 - Tool results are returned as JSON with a content array containing either text or image blocks
@@ -245,13 +172,6 @@ Key behaviors:
 Example usage patterns:
 - Discovery: call tools/list to enumerate tools and paginate with nextCursor
 - Invocation: call tools/call with required arguments; handle errors and content responses
-
-**Section sources**
-- [mcp_server.h:52-156](file://main/mcp_server.h#L52-L156)
-- [mcp_server.h:208-312](file://main/mcp_server.h#L208-L312)
-- [mcp_server.cc:416-453](file://main/mcp_server.cc#L416-L453)
-- [mcp_server.cc:472-526](file://main/mcp_server.cc#L472-L526)
-- [mcp_server.cc:528-580](file://main/mcp_server.cc#L528-L580)
 
 ### Transport Protocols
 
@@ -281,10 +201,7 @@ WS-->>Dev : "OnData(incoming audio)"
 Dev->>App : "on_incoming_audio_(packet)"
 ```
 
-**Diagram sources**
-- [websocket_protocol.cc:175-201](file://main/protocols/websocket_protocol.cc#L175-L201)
-- [websocket_protocol.cc:112-166](file://main/protocols/websocket_protocol.cc#L112-L166)
-
+*Source: [websocket_protocol.cc](../../main/protocols/websocket_protocol.cc), [websocket_protocol.cc](../../main/protocols/websocket_protocol.cc)*
 Headers and features:
 - Authorization: Bearer token support
 - Protocol-Version: numeric version selection
@@ -292,10 +209,6 @@ Headers and features:
 - Client-Id: device UUID
 - Features: aec, mcp
 - Audio params: opus, sample_rate, channels, frame_duration
-
-**Section sources**
-- [websocket_protocol.h:13-32](file://main/protocols/websocket_protocol.h#L13-L32)
-- [websocket_protocol.cc:83-201](file://main/protocols/websocket_protocol.cc#L83-L201)
 
 #### MQTT Protocol
 - Audio channel opening:
@@ -322,20 +235,11 @@ UDP-->>Dev : "OnMessage(decrypted audio)"
 Dev->>MQTT : "Publish(goodbye) on close"
 ```
 
-**Diagram sources**
-- [mqtt_protocol.cc:134-152](file://main/protocols/mqtt_protocol.cc#L134-L152)
-- [mqtt_protocol.cc:227-240](file://main/protocols/mqtt_protocol.cc#L227-L240)
-- [mqtt_protocol.cc:243-294](file://main/protocols/mqtt_protocol.cc#L243-L294)
-
+*Source: [mqtt_protocol.cc](../../main/protocols/mqtt_protocol.cc), [mqtt_protocol.cc](../../main/protocols/mqtt_protocol.cc), [mqtt_protocol.cc](../../main/protocols/mqtt_protocol.cc)*
 Security and reliability:
 - AES-CTR encryption with per-packet nonce
 - Sequence number validation to detect gaps
 - Reconnect timer and keepalive intervals
-
-**Section sources**
-- [mqtt_protocol.h:26-62](file://main/protocols/mqtt_protocol.h#L26-L62)
-- [mqtt_protocol.cc:55-152](file://main/protocols/mqtt_protocol.cc#L55-L152)
-- [mqtt_protocol.cc:215-295](file://main/protocols/mqtt_protocol.cc#L215-L295)
 
 ### Mobile App HTTP APIs
 The mobile app uses a unified request utility to communicate with backend services. It attaches tokens via both token and Authorization headers and handles standardized response codes.
@@ -370,14 +274,7 @@ ToastErr --> End
 NetErr --> End
 ```
 
-**Diagram sources**
-- [request.js:6-51](file://docs/xiaolu-mini/utils/request.js#L6-L51)
-
-**Section sources**
-- [device.js:1-79](file://docs/xiaolu-mini/services/device.js#L1-L79)
-- [diary.js:1-36](file://docs/xiaolu-mini/services/diary.js#L1-L36)
-- [request.js:1-51](file://docs/xiaolu-mini/utils/request.js#L1-L51)
-
+*Source: [UNRESOLVED: docs/xiaolu-mini/utils/request.js — review]*
 ### Configuration Parameters and Hardware Interfaces
 - Settings
   - Namespace-based NVS storage with typed getters/setters
@@ -387,14 +284,6 @@ NetErr --> End
 - Board Config (LuLu ESP32S3)
   - Audio sampling rates, I2S pin assignments, camera pin assignments, display pin assignments
   - XGO UART pins, laser control pin, IMU I2C pins, task intervals
-
-**Section sources**
-- [settings.h:7-26](file://main/settings.h#L7-L26)
-- [settings.cc:8-109](file://main/settings.cc#L8-L109)
-- [system_info.h:9-22](file://main/system_info.h#L9-L22)
-- [system_info.cc:22-59](file://main/system_info.cc#L22-L59)
-- [config.h:6-91](file://main/boards/lulu-esp32s3/config.h#L6-L91)
-- [config.json:1-8](file://main/boards/lulu-esp32s3/config.json#L1-L8)
 
 ## Dependency Analysis
 The MCP server depends on board hardware abstractions and application scheduling for tool execution. Transport protocols depend on network interfaces and settings. The mobile app depends on the request utility and service modules.
@@ -414,19 +303,7 @@ DEV["Device Services"] --> REQ["Request Utility"]
 DIARY["Diary Services"] --> REQ
 ```
 
-**Diagram sources**
-- [mcp_server.cc:13-20](file://main/mcp_server.cc#L13-L20)
-- [websocket_protocol.cc:83-111](file://main/protocols/websocket_protocol.cc#L83-L111)
-- [mqtt_protocol.cc:65-83](file://main/protocols/mqtt_protocol.cc#L65-L83)
-- [device.js:1-79](file://docs/xiaolu-mini/services/device.js#L1-L79)
-- [diary.js:1-36](file://docs/xiaolu-mini/services/diary.js#L1-L36)
-- [request.js:1-51](file://docs/xiaolu-mini/utils/request.js#L1-L51)
-
-**Section sources**
-- [mcp_server.cc:13-20](file://main/mcp_server.cc#L13-L20)
-- [websocket_protocol.cc:83-111](file://main/protocols/websocket_protocol.cc#L83-L111)
-- [mqtt_protocol.cc:65-83](file://main/protocols/mqtt_protocol.cc#L65-L83)
-
+*Source: [mcp_server.cc](../../main/mcp_server.cc), [websocket_protocol.cc](../../main/protocols/websocket_protocol.cc), [mqtt_protocol.cc](../../main/protocols/mqtt_protocol.cc), [UNRESOLVED: docs/xiaolu-mini/services/device.js — review], [UNRESOLVED: docs/xiaolu-mini/services/diary.js — review], [UNRESOLVED: docs/xiaolu-mini/utils/request.js — review]*
 ## Performance Considerations
 - MCP tool listing is paginated with nextCursor to respect payload size limits; clients should iterate using cursors
 - WebSocket binary protocol versions optimize framing; choose appropriate version based on server support
@@ -434,7 +311,6 @@ DIARY["Diary Services"] --> REQ
 - Settings writes are committed lazily; batch updates to minimize NVS writes
 - Heap and task profiling utilities help identify bottlenecks during development
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 - Authentication failures
@@ -449,12 +325,6 @@ DIARY["Diary Services"] --> REQ
 - Tool invocation errors
   - Missing or invalid arguments cause tool call errors; validate Property types and ranges
   - User-only tools are hidden from AI audiences; ensure correct audience flagging
-
-**Section sources**
-- [request.js:27-36](file://docs/xiaolu-mini/utils/request.js#L27-L36)
-- [websocket_protocol.cc:189-194](file://main/protocols/websocket_protocol.cc#L189-L194)
-- [mqtt_protocol.cc:89-91](file://main/protocols/mqtt_protocol.cc#L89-L91)
-- [mcp_server.cc:534-568](file://main/mcp_server.cc#L534-L568)
 
 ## Conclusion
 This API reference consolidates the embedded firmware’s MCP server, transport protocols, and the mobile app’s HTTP services. By adhering to the documented schemas, headers, and operational patterns, integrators can implement robust clients that discover tools, invoke actions, and stream audio reliably over WebSocket or MQTT.
@@ -473,29 +343,15 @@ This API reference consolidates the embedded firmware’s MCP server, transport 
   - ReplyError with message for malformed requests or unsupported methods
   - Validation errors for missing or invalid arguments
 
-**Section sources**
-- [mcp_server.cc:404-453](file://main/mcp_server.cc#L404-L453)
-- [mcp_server.cc:472-526](file://main/mcp_server.cc#L472-L526)
-- [mcp_server.cc:528-580](file://main/mcp_server.cc#L528-L580)
-
 ### Transport Message Formats
 
 #### WebSocket Hello and Audio Frames
 - Hello fields: type, version, features, transport, audio_params
 - Audio frames: binary with version-dependent headers
 
-**Section sources**
-- [websocket_protocol.cc:203-226](file://main/protocols/websocket_protocol.cc#L203-L226)
-- [websocket_protocol.cc:112-166](file://main/protocols/websocket_protocol.cc#L112-L166)
-
 #### MQTT Hello and Audio Packets
 - Hello fields: type, version, transport, features, audio_params, udp (server, port, key, nonce)
 - Audio packets: encrypted with AES-CTR, per-packet nonce, sequence validation
-
-**Section sources**
-- [mqtt_protocol.cc:297-320](file://main/protocols/mqtt_protocol.cc#L297-L320)
-- [mqtt_protocol.cc:322-366](file://main/protocols/mqtt_protocol.cc#L322-L366)
-- [mqtt_protocol.cc:243-294](file://main/protocols/mqtt_protocol.cc#L243-L294)
 
 ### Mobile App API Definitions
 - Device endpoints
@@ -510,11 +366,6 @@ This API reference consolidates the embedded firmware’s MCP server, transport 
   - Token propagation via token and Authorization headers
   - Standardized error handling and user feedback
 
-**Section sources**
-- [device.js:14-78](file://docs/xiaolu-mini/services/device.js#L14-L78)
-- [diary.js:13-35](file://docs/xiaolu-mini/services/diary.js#L13-L35)
-- [request.js:6-51](file://docs/xiaolu-mini/utils/request.js#L6-L51)
-
 ### Configuration and Hardware Constants
 - Settings namespace keys
   - websocket: url, token, version
@@ -525,17 +376,26 @@ This API reference consolidates the embedded firmware’s MCP server, transport 
 - Board Config (LuLu ESP32S3)
   - Audio sampling rates, I2S pins, camera pins, display pins, XGO UART, IMU I2C, task intervals
 
-**Section sources**
-- [settings.cc:21-89](file://main/settings.cc#L21-L89)
-- [system_info.cc:39-59](file://main/system_info.cc#L39-L59)
-- [config.h:6-91](file://main/boards/lulu-esp32s3/config.h#L6-L91)
-- [config.json:1-8](file://main/boards/lulu-esp32s3/config.json#L1-L8)
-
 ### BluFi Provisioning Protocol (BLE)
 - Service and characteristic UUIDs
 - Frame types and subtypes
 - Encoding/decoding utilities for UTF-8 and WiFi lists
 - Frame construction helpers
 
-**Section sources**
-- [blufi.js:10-138](file://docs/xiaolu-mini/utils/blufi.js#L10-L138)
+## References
+- [mcp_server.h](../../main/mcp_server.h)
+- [mcp_server.cc](../../main/mcp_server.cc)
+- [websocket_protocol.h](../../main/protocols/websocket_protocol.h)
+- [websocket_protocol.cc](../../main/protocols/websocket_protocol.cc)
+- [mqtt_protocol.h](../../main/protocols/mqtt_protocol.h)
+- [mqtt_protocol.cc](../../main/protocols/mqtt_protocol.cc)
+- [UNRESOLVED: docs/xiaolu-mini/services/device.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/services/diary.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/utils/request.js — review]
+- [UNRESOLVED: docs/xiaolu-mini/utils/blufi.js — review]
+- [settings.h](../../main/settings.h)
+- [settings.cc](../../main/settings.cc)
+- [system_info.h](../../main/system_info.h)
+- [system_info.cc](../../main/system_info.cc)
+- [UNRESOLVED: main/boards/lulu-esp32s3/config.h — review]
+- [config.json](../../main/boards/puppy/config.json)

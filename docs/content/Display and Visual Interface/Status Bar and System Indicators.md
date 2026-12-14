@@ -1,18 +1,6 @@
 # Status Bar and System Indicators
 
-<cite>
-**Referenced Files in This Document**
-- [lvgl_display.h](file://main/display/lvgl_display/lvgl_display.h)
-- [lvgl_display.cc](file://main/display/lvgl_display/lvgl_display.cc)
-- [lcd_display.cc](file://main/display/lcd_display.cc)
-- [oled_display.cc](file://main/display/oled_display.cc)
-- [board.h](file://main/boards/common/board.h)
-- [adc_battery_monitor.h](file://main/boards/common/adc_battery_monitor.h)
-- [adc_battery_monitor.cc](file://main/boards/common/adc_battery_monitor.cc)
-- [device_state.h](file://main/device_state.h)
-- [application.h](file://main/application.h)
-- [system_info.h](file://main/system_info.h)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -53,24 +41,7 @@ LCD --> APP
 OLED --> APP
 ```
 
-**Diagram sources**
-- [lvgl_display.h:15-50](file://main/display/lvgl_display/lvgl_display.h#L15-L50)
-- [lvgl_display.cc:113-219](file://main/display/lvgl_display/lvgl_display.cc#L113-L219)
-- [lcd_display.cc:374-917](file://main/display/lcd_display.cc#L374-L917)
-- [oled_display.cc:188-242](file://main/display/oled_display.cc#L188-L242)
-- [board.h:52-93](file://main/boards/common/board.h#L52-L93)
-- [adc_battery_monitor.h:9-28](file://main/boards/common/adc_battery_monitor.h#L9-L28)
-- [application.h:42-177](file://main/application.h#L42-L177)
-
-**Section sources**
-- [lvgl_display.h:15-50](file://main/display/lvgl_display/lvgl_display.h#L15-L50)
-- [lvgl_display.cc:113-219](file://main/display/lvgl_display/lvgl_display.cc#L113-L219)
-- [lcd_display.cc:374-917](file://main/display/lcd_display.cc#L374-L917)
-- [oled_display.cc:188-242](file://main/display/oled_display.cc#L188-L242)
-- [board.h:52-93](file://main/boards/common/board.h#L52-L93)
-- [adc_battery_monitor.h:9-28](file://main/boards/common/adc_battery_monitor.h#L9-L28)
-- [application.h:42-177](file://main/application.h#L42-L177)
-
+*Source: [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h), [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc), [lcd_display.cc](../../../main/display/lcd_display.cc), [oled_display.cc](../../../main/display/oled_display.cc), [board.h](../../../main/boards/common/board.h), [adc_battery_monitor.h](../../../main/boards/common/adc_battery_monitor.h), [application.h](../../../main/application.h)*
 ## Core Components
 - Status label management
   - SetStatus: Displays a centered status message and hides notifications.
@@ -84,14 +55,6 @@ OLED --> APP
   - Top bar: Contains left-side network icon and right-side icons (mute, battery).
   - Status bar: Overlaid layer for centered status text and notifications.
   - Icons: Font Awesome icons rendered via LVGL labels.
-
-**Section sources**
-- [lvgl_display.h:20-46](file://main/display/lvgl_display/lvgl_display.h#L20-L46)
-- [lvgl_display.cc:72-111](file://main/display/lvgl_display/lvgl_display.cc#L72-L111)
-- [lvgl_display.cc:113-219](file://main/display/lvgl_display/lvgl_display.cc#L113-L219)
-- [lcd_display.cc:401-424](file://main/display/lcd_display.cc#L401-L424)
-- [lcd_display.cc:474-490](file://main/display/lcd_display.cc#L474-L490)
-- [oled_display.cc:188-242](file://main/display/oled_display.cc#L188-L242)
 
 ## Architecture Overview
 The status bar is composed of two layers:
@@ -130,13 +93,7 @@ Timer-->>Disp : callback
 Disp->>Disp : Hide notification_label_, show status_label_
 ```
 
-**Diagram sources**
-- [lvgl_display.cc:113-219](file://main/display/lvgl_display/lvgl_display.cc#L113-L219)
-- [lvgl_display.cc:94-111](file://main/display/lvgl_display/lvgl_display.cc#L94-L111)
-- [lvgl_display.cc:72-88](file://main/display/lvgl_display/lvgl_display.cc#L72-L88)
-- [board.h:82-83](file://main/boards/common/board.h#L82-L83)
-- [application.h:175-176](file://main/application.h#L175-L176)
-
+*Source: [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc), [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc), [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc), [board.h](../../../main/boards/common/board.h), [application.h](../../../main/application.h)*
 ## Detailed Component Analysis
 
 ### Status Label Management
@@ -161,14 +118,7 @@ HideOther --> RecordTime["Record last status update time (SetStatus)"]
 RecordTime --> End
 ```
 
-**Diagram sources**
-- [lvgl_display.cc:72-88](file://main/display/lvgl_display/lvgl_display.cc#L72-L88)
-- [lvgl_display.cc:94-111](file://main/display/lvgl_display/lvgl_display.cc#L94-L111)
-
-**Section sources**
-- [lvgl_display.cc:72-88](file://main/display/lvgl_display/lvgl_display.cc#L72-L88)
-- [lvgl_display.cc:94-111](file://main/display/lvgl_display/lvgl_display.cc#L94-L111)
-
+*Source: [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc), [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc)*
 ### Notification System
 - Timed alerts
   - Notifications are displayed immediately and automatically hidden after a duration.
@@ -193,14 +143,7 @@ Disp->>Disp : Hide notification_label_
 Disp->>Disp : Show status_label_ ("Clock" or previous status)
 ```
 
-**Diagram sources**
-- [lvgl_display.cc:94-111](file://main/display/lvgl_display/lvgl_display.cc#L94-L111)
-- [lvgl_display.cc:18-32](file://main/display/lvgl_display/lvgl_display.cc#L18-L32)
-
-**Section sources**
-- [lvgl_display.cc:94-111](file://main/display/lvgl_display/lvgl_display.cc#L94-L111)
-- [lvgl_display.cc:18-32](file://main/display/lvgl_display/lvgl_display.cc#L18-L32)
-
+*Source: [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc), [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc)*
 ### Network Connectivity Indicator
 - The network icon is periodically updated (every 10 seconds) when the device is in allowed states (idle, starting, wifi-configuring, listening, activating).
 - The board provides the icon glyph based on current network conditions.
@@ -214,14 +157,7 @@ GetIcon --> |Icon| Update["Update network_label_"]
 GetIcon --> |No icon| Skip
 ```
 
-**Diagram sources**
-- [lvgl_display.cc:196-216](file://main/display/lvgl_display/lvgl_display.cc#L196-L216)
-- [board.h:82](file://main/boards/common/board.h#L82)
-
-**Section sources**
-- [lvgl_display.cc:196-216](file://main/display/lvgl_display/lvgl_display.cc#L196-L216)
-- [board.h:82](file://main/boards/common/board.h#L82)
-
+*Source: [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc), [board.h](../../../main/boards/common/board.h)*
 ### Battery Level Display and Low Battery Warning
 - Battery level and charging state are queried from the board.
 - Battery icon selection:
@@ -244,14 +180,7 @@ LowCheck --> |Yes| ShowPopup["Show low_battery_popup_ and schedule sound"]
 LowCheck --> |No| HidePopup["Ensure popup hidden"]
 ```
 
-**Diagram sources**
-- [lvgl_display.cc:153-194](file://main/display/lvgl_display/lvgl_display.cc#L153-L194)
-- [application.h:175-176](file://main/application.h#L175-L176)
-
-**Section sources**
-- [lvgl_display.cc:153-194](file://main/display/lvgl_display/lvgl_display.cc#L153-L194)
-- [application.h:175-176](file://main/application.h#L175-L176)
-
+*Source: [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc), [application.h](../../../main/application.h)*
 ### Mute Status Visualization
 - The mute icon reflects the audio codec’s output volume.
 - When volume becomes zero, the mute icon is shown; when volume increases, the icon is cleared.
@@ -265,12 +194,7 @@ Zero --> |No and previously muted| ClearIcon["Clear mute icon"]
 Zero --> |No change| End(["No-op"])
 ```
 
-**Diagram sources**
-- [lvgl_display.cc:118-133](file://main/display/lvgl_display/lvgl_display.cc#L118-L133)
-
-**Section sources**
-- [lvgl_display.cc:118-133](file://main/display/lvgl_display/lvgl_display.cc#L118-L133)
-
+*Source: [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc)*
 ### Status Bar Layout Management and Icon Integration
 - Top bar
   - Left-aligned network icon.
@@ -303,16 +227,7 @@ StatusBar --> Notif
 StatusBar --> StatusTxt
 ```
 
-**Diagram sources**
-- [lcd_display.cc:385-425](file://main/display/lcd_display.cc#L385-L425)
-- [lcd_display.cc:898-917](file://main/display/lcd_display.cc#L898-L917)
-- [oled_display.cc:188-242](file://main/display/oled_display.cc#L188-L242)
-
-**Section sources**
-- [lcd_display.cc:385-425](file://main/display/lcd_display.cc#L385-L425)
-- [lcd_display.cc:898-917](file://main/display/lcd_display.cc#L898-L917)
-- [oled_display.cc:188-242](file://main/display/oled_display.cc#L188-L242)
-
+*Source: [lcd_display.cc](../../../main/display/lcd_display.cc), [lcd_display.cc](../../../main/display/lcd_display.cc), [oled_display.cc](../../../main/display/oled_display.cc)*
 ### Real-Time Status Updates
 - Clock updates
   - When idle, the status label is refreshed every 10 seconds with the current time if valid system time is available.
@@ -332,12 +247,7 @@ Disp->>Disp : No-op
 end
 ```
 
-**Diagram sources**
-- [lvgl_display.cc:135-150](file://main/display/lvgl_display/lvgl_display.cc#L135-L150)
-
-**Section sources**
-- [lvgl_display.cc:135-150](file://main/display/lvgl_display/lvgl_display.cc#L135-L150)
-
+*Source: [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc)*
 ### Implementing Custom Status Indicators
 - Add a new indicator label in the top bar container alongside existing icons.
 - Extend the update routine to fetch the indicator’s state from the board or codec and update the label text/icon.
@@ -348,25 +258,13 @@ Example steps:
 - Add a branch in UpdateStatusBar to set the label’s text/icon based on the new state.
 - Optionally integrate with the power management lock around UI updates.
 
-**Section sources**
-- [lcd_display.cc:401-424](file://main/display/lcd_display.cc#L401-L424)
-- [lvgl_display.cc:113-219](file://main/display/lvgl_display/lvgl_display.cc#L113-L219)
-
 ### Configuring Notification Timing
 - Adjust the duration parameter when calling ShowNotification to control how long a notification remains visible.
 - The underlying timer is a one-shot ESP timer configured in microseconds; the duration is passed in milliseconds.
 
-**Section sources**
-- [lvgl_display.cc:94-111](file://main/display/lvgl_display/lvgl_display.cc#L94-L111)
-- [lvgl_display.cc:18-32](file://main/display/lvgl_display/lvgl_display.cc#L18-L32)
-
 ### Integrating with System State Monitoring
 - Use Application::Schedule to safely trigger UI actions from background tasks.
 - Respect device state constraints when updating network icons to avoid resource contention during upgrades.
-
-**Section sources**
-- [application.h:78](file://main/application.h#L78)
-- [lvgl_display.cc:200-207](file://main/display/lvgl_display/lvgl_display.cc#L200-L207)
 
 ## Dependency Analysis
 The display layer depends on the board abstraction for hardware state and on the application for scheduling UI updates. Battery monitoring is encapsulated by the ADC battery monitor, which periodically samples and reports charging state and capacity.
@@ -380,16 +278,7 @@ Disp --> Codec["AudioCodec"]
 Disp --> Timer["ESP Timer"]
 ```
 
-**Diagram sources**
-- [lvgl_display.cc:113-219](file://main/display/lvgl_display/lvgl_display.cc#L113-L219)
-- [board.h:82-83](file://main/boards/common/board.h#L82-L83)
-- [adc_battery_monitor.h:9-28](file://main/boards/common/adc_battery_monitor.h#L9-L28)
-
-**Section sources**
-- [lvgl_display.cc:113-219](file://main/display/lvgl_display/lvgl_display.cc#L113-L219)
-- [board.h:82-83](file://main/boards/common/board.h#L82-L83)
-- [adc_battery_monitor.h:9-28](file://main/boards/common/adc_battery_monitor.h#L9-L28)
-
+*Source: [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc), [board.h](../../../main/boards/common/board.h), [adc_battery_monitor.h](../../../main/boards/common/adc_battery_monitor.h)*
 ## Performance Considerations
 - Power management lock
   - UI updates acquire a power management lock to prevent frequency scaling during rendering, reducing UI stutter.
@@ -399,12 +288,6 @@ Disp --> Timer["ESP Timer"]
   - Battery icon updates only when the icon changes to reduce unnecessary LVGL operations.
 - One-shot timers
   - Notification timers are lightweight and deleted after use to avoid accumulation.
-
-**Section sources**
-- [lvgl_display.cc:152-153](file://main/display/lvgl_display/lvgl_display.cc#L152-L153)
-- [lvgl_display.cc:196-216](file://main/display/lvgl_display/lvgl_display.cc#L196-L216)
-- [lvgl_display.cc:171-175](file://main/display/lvgl_display/lvgl_display.cc#L171-L175)
-- [lvgl_display.cc:43-48](file://main/display/lvgl_display/lvgl_display.cc#L43-L48)
 
 ## Troubleshooting Guide
 - Status or notification not appearing
@@ -418,14 +301,6 @@ Disp --> Timer["ESP Timer"]
   - Check that the device state is among allowed states and that the board returns a valid icon.
 - Low battery warning not triggering
   - Confirm battery readings indicate discharging at the lowest level; verify the popup is hidden initially and that sound playback is configured.
-
-**Section sources**
-- [lvgl_display.cc:72-88](file://main/display/lvgl_display/lvgl_display.cc#L72-L88)
-- [lvgl_display.cc:94-111](file://main/display/lvgl_display/lvgl_display.cc#L94-L111)
-- [lvgl_display.cc:18-32](file://main/display/lvgl_display/lvgl_display.cc#L18-L32)
-- [lvgl_display.cc:118-133](file://main/display/lvgl_display/lvgl_display.cc#L118-L133)
-- [lvgl_display.cc:196-216](file://main/display/lvgl_display/lvgl_display.cc#L196-L216)
-- [lvgl_display.cc:177-194](file://main/display/lvgl_display/lvgl_display.cc#L177-L194)
 
 ## Conclusion
 The status bar and system indicators provide a concise, real-time view of device state through a layered UI design. Status messages and notifications are managed with clear priorities and timing controls, while system indicators communicate network, battery, and audio state efficiently. The architecture cleanly separates concerns between display, board hardware, and application orchestration, enabling extensibility for additional indicators and robust operation under power constraints.
@@ -446,10 +321,6 @@ The status bar and system indicators provide a concise, real-time view of device
 - Language configuration
   - The project includes locale assets; ensure the selected language is applied before rendering status text.
 
-**Section sources**
-- [lvgl_display.cc:72-88](file://main/display/lvgl_display/lvgl_display.cc#L72-L88)
-- [lvgl_display.cc:94-111](file://main/display/lvgl_display/lvgl_display.cc#L94-L111)
-
 ### Responsive Adaptation
 - Flexible layouts
   - Use LVGL flex containers for the top bar and status bar to adapt to varying widths.
@@ -458,6 +329,14 @@ The status bar and system indicators provide a concise, real-time view of device
 - Orientation handling
   - Monitor orientation changes and recompute label widths and alignments accordingly.
 
-**Section sources**
-- [lcd_display.cc:385-425](file://main/display/lcd_display.cc#L385-L425)
-- [lcd_display.cc:898-917](file://main/display/lcd_display.cc#L898-L917)
+## References
+- [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h)
+- [lvgl_display.cc](../../../main/display/lvgl_display/lvgl_display.cc)
+- [lcd_display.cc](../../../main/display/lcd_display.cc)
+- [oled_display.cc](../../../main/display/oled_display.cc)
+- [board.h](../../../main/boards/common/board.h)
+- [adc_battery_monitor.h](../../../main/boards/common/adc_battery_monitor.h)
+- [adc_battery_monitor.cc](../../../main/boards/common/adc_battery_monitor.cc)
+- [device_state.h](../../../main/device_state.h)
+- [application.h](../../../main/application.h)
+- [system_info.h](../../../main/system_info.h)

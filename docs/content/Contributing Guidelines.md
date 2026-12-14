@@ -1,19 +1,6 @@
 # Contributing Guidelines
 
-<cite>
-**Referenced Files in This Document**
-- [README.md](file://README.md)
-- [CMakeLists.txt](file://CMakeLists.txt)
-- [main/CMakeLists.txt](file://main/CMakeLists.txt)
-- [main/idf_component.yml](file://main/idf_component.yml)
-- [.clang-format](file://.clang-format)
-- [.gitignore](file://.gitignore)
-- [scripts/build_default_assets.py](file://scripts/build_default_assets.py)
-- [scripts/spiffs_assets/build.py](file://scripts/spiffs_assets/build.py)
-- [main/application.cc](file://main/application.cc)
-- [main/main.cc](file://main/main.cc)
-- [test_firmware/main/CMakeLists.txt](file://test_firmware/main/CMakeLists.txt)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -68,16 +55,7 @@ Scripts --> SPIFFSBuild["spiffs_assets/build.py"]
 TestFW --> TestFWMain["main.c<br/>lcd_ui.c<br/>test_hw.c"]
 ```
 
-**Diagram sources**
-- [main/CMakeLists.txt:1-120](file://main/CMakeLists.txt#L1-L120)
-- [scripts/build_default_assets.py:1-120](file://scripts/build_default_assets.py#L1-L120)
-- [scripts/spiffs_assets/build.py:1-120](file://scripts/spiffs_assets/build.py#L1-L120)
-- [test_firmware/main/CMakeLists.txt:1-5](file://test_firmware/main/CMakeLists.txt#L1-L5)
-
-**Section sources**
-- [README.md:115-137](file://README.md#L115-L137)
-- [main/CMakeLists.txt:1-120](file://main/CMakeLists.txt#L1-L120)
-
+*Source: [CMakeLists.txt](../../main/CMakeLists.txt), [build_default_assets.py](../../tools/build_default_assets.py), [build.py](../../tools/spiffs_assets/build.py), [UNRESOLVED: test_firmware/main/CMakeLists.txt — review]*
 ## Core Components
 - Application lifecycle and state machine orchestration
 - Audio pipeline (codecs, processors, wake words)
@@ -86,11 +64,6 @@ TestFW --> TestFWMain["main.c<br/>lcd_ui.c<br/>test_hw.c"]
 - Board abstraction and hardware peripherals
 - Asset packaging and SPIFFS generation
 - OTA and settings persistence
-
-**Section sources**
-- [main/application.cc:1-120](file://main/application.cc#L1-L120)
-- [main/main.cc:1-30](file://main/main.cc#L1-L30)
-- [main/CMakeLists.txt:1-120](file://main/CMakeLists.txt#L1-L120)
 
 ## Architecture Overview
 The firmware initializes NVS, constructs the Application singleton, sets up display, audio, and network, then enters a cooperative event-driven loop. Assets are applied early to ensure UI and audio resources are available.
@@ -123,10 +96,7 @@ App->>Display : UpdateStatusBar(true)
 App->>App : Run() event loop
 ```
 
-**Diagram sources**
-- [main/main.cc:14-29](file://main/main.cc#L14-L29)
-- [main/application.cc:62-178](file://main/application.cc#L62-L178)
-
+*Source: [main.cc](../../main/main.cc), [application.cc](../../main/application.cc)*
 ## Detailed Component Analysis
 
 ### Application Orchestration
@@ -148,13 +118,7 @@ BoardCallbacks --> StatusBar["Update status bar"]
 StatusBar --> Loop["Run() event loop"]
 ```
 
-**Diagram sources**
-- [main/application.cc:62-178](file://main/application.cc#L62-L178)
-
-**Section sources**
-- [main/application.cc:1-120](file://main/application.cc#L1-L120)
-- [main/application.cc:180-220](file://main/application.cc#L180-L220)
-
+*Source: [application.cc](../../main/application.cc)*
 ### Asset Packaging Pipeline
 Two complementary asset builders exist:
 - Default assets builder driven by configuration and SDK settings
@@ -179,14 +143,7 @@ GenCfg2 --> PackSPIFFS2["Pack assets.bin"]
 PackSPIFFS2 --> Output2["Output assets.bin"]
 ```
 
-**Diagram sources**
-- [scripts/build_default_assets.py:450-800](file://scripts/build_default_assets.py#L450-L800)
-- [scripts/spiffs_assets/build.py:325-385](file://scripts/spiffs_assets/build.py#L325-L385)
-
-**Section sources**
-- [scripts/build_default_assets.py:1-120](file://scripts/build_default_assets.py#L1-L120)
-- [scripts/spiffs_assets/build.py:1-120](file://scripts/spiffs_assets/build.py#L1-L120)
-
+*Source: [build_default_assets.py](../../tools/build_default_assets.py), [build.py](../../tools/spiffs_assets/build.py)*
 ### Test Firmware
 A minimal test firmware exists under test_firmware for hardware validation and regression checks.
 
@@ -199,12 +156,7 @@ TF --> TFMain
 TF --> TFCMake
 ```
 
-**Diagram sources**
-- [test_firmware/main/CMakeLists.txt:1-5](file://test_firmware/main/CMakeLists.txt#L1-L5)
-
-**Section sources**
-- [test_firmware/main/CMakeLists.txt:1-5](file://test_firmware/main/CMakeLists.txt#L1-L5)
-
+*Source: [UNRESOLVED: test_firmware/main/CMakeLists.txt — review]*
 ## Dependency Analysis
 - ESP-IDF minimum version and target configuration are enforced via CMake and component manifests
 - Component dependencies are declared in the IDF component manifest
@@ -226,27 +178,13 @@ CMakeMain --> AssetsPy
 CMakeMain --> SPIFFSBuild
 ```
 
-**Diagram sources**
-- [main/idf_component.yml:125-128](file://main/idf_component.yml#L125-L128)
-- [CMakeLists.txt:1-14](file://CMakeLists.txt#L1-L14)
-- [main/CMakeLists.txt:1-120](file://main/CMakeLists.txt#L1-L120)
-- [scripts/build_default_assets.py:1-120](file://scripts/build_default_assets.py#L1-L120)
-- [scripts/spiffs_assets/build.py:1-120](file://scripts/spiffs_assets/build.py#L1-L120)
-
-**Section sources**
-- [main/idf_component.yml:125-128](file://main/idf_component.yml#L125-L128)
-- [CMakeLists.txt:1-14](file://CMakeLists.txt#L1-L14)
-- [main/CMakeLists.txt:1-120](file://main/CMakeLists.txt#L1-L120)
-
+*Source: [idf_component.yml](../../main/idf_component.yml), [CMakeLists.txt](../../CMakeLists.txt), [CMakeLists.txt](../../main/CMakeLists.txt), [build_default_assets.py](../../tools/build_default_assets.py), [build.py](../../tools/spiffs_assets/build.py)*
 ## Development Environment Setup
 - ESP-IDF v5.4+ is required; configure the target to ESP32-S3 and build with idf.py
 - Optional: menuconfig for board and language selection
 - Assets partition can be rebuilt and flashed independently
 
 Key commands and steps are documented in the project’s README.
-
-**Section sources**
-- [README.md:51-82](file://README.md#L51-L82)
 
 ## Coding Standards
 - C++ style follows Google style with clang-format configuration
@@ -257,10 +195,6 @@ Recommended actions:
 - Run clang-format locally before submitting changes
 - Keep lines under the configured column limit
 - Group includes by category and sort them
-
-**Section sources**
-- [.clang-format:1-126](file://.clang-format#L1-L126)
-- [main/application.cc:1-30](file://main/application.cc#L1-L30)
 
 ## Pull Request Process
 Branching and commits:
@@ -279,7 +213,6 @@ Review procedure:
 - Address feedback promptly
 - Squash or rebase as requested
 
-[No sources needed since this section provides general guidance]
 
 ## Testing Requirements
 Unit and integration tests:
@@ -291,11 +224,6 @@ Asset and build verification:
 - Rebuild assets after adding new audio or emoji assets
 - Confirm assets.bin is generated and flashed correctly
 
-**Section sources**
-- [test_firmware/main/CMakeLists.txt:1-5](file://test_firmware/main/CMakeLists.txt#L1-L5)
-- [scripts/build_default_assets.py:750-800](file://scripts/build_default_assets.py#L750-L800)
-- [scripts/spiffs_assets/build.py:325-385](file://scripts/spiffs_assets/build.py#L325-L385)
-
 ## Continuous Integration and Quality Gates
 - CI should enforce:
   - Successful build across targets (ESP32-S3)
@@ -306,7 +234,6 @@ Asset and build verification:
   - PRs require at least one approval
   - All checks must pass before merging
 
-[No sources needed since this section provides general guidance]
 
 ## Code Review Guidelines
 - Focus on correctness, readability, and maintainability
@@ -314,21 +241,18 @@ Asset and build verification:
 - Ensure resource safety (memory, NVS, timers)
 - Confirm minimal impact and clear intent
 
-[No sources needed since this section provides general guidance]
 
 ## Documentation Standards
 - Update README for user-facing changes
 - Add inline comments for complex logic
 - Keep public APIs and module responsibilities clear
 
-[No sources needed since this section provides general guidance]
 
 ## Community Contribution Expectations
 - Be respectful and collaborative
 - Follow the project’s license and contribution policies
 - Engage constructively in discussions and reviews
 
-[No sources needed since this section provides general guidance]
 
 ## Examples and Procedures
 Common contribution scenarios:
@@ -349,23 +273,27 @@ Issue reporting:
 Feature requests:
 - Open an issue describing the feature, rationale, and potential impact
 
-**Section sources**
-- [README.md:139-178](file://README.md#L139-L178)
-
 ## Licensing and Intellectual Property
 - The project is licensed under MIT; see the license notice
 - Contributors retain copyright; by submitting, you agree to license your contributions under the project’s license
-
-**Section sources**
-- [README.md:207-214](file://README.md#L207-L214)
 
 ## Troubleshooting Guide
 - WiFi scan timeout: AP list is capped and ordered by signal strength
 - Slow wake response: Ensure emotion setting occurs after enabling voice processing
 - Servo jitter: Verify calibration values and power stability
 
-**Section sources**
-- [README.md:196-206](file://README.md#L196-L206)
-
 ## Conclusion
 By following these guidelines, contributors can efficiently collaborate, maintain code quality, and deliver reliable enhancements to the RIG-Puppy firmware.
+
+## References
+- [README.md](../../README.md)
+- [CMakeLists.txt](../../CMakeLists.txt)
+- [CMakeLists.txt](../../main/CMakeLists.txt)
+- [idf_component.yml](../../main/idf_component.yml)
+- [.clang-format](../../.clang-format)
+- [.gitignore](../../.gitignore)
+- [build_default_assets.py](../../tools/build_default_assets.py)
+- [build.py](../../tools/spiffs_assets/build.py)
+- [application.cc](../../main/application.cc)
+- [main.cc](../../main/main.cc)
+- [UNRESOLVED: test_firmware/main/CMakeLists.txt — review]

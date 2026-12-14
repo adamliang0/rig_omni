@@ -1,23 +1,6 @@
 # Power Management and Circuitry
 
-<cite>
-**Referenced Files in This Document**
-- [axp2101.cc](file://main/boards/common/axp2101.cc)
-- [axp2101.h](file://main/boards/common/axp2101.h)
-- [sy6970.cc](file://main/boards/common/sy6970.cc)
-- [sy6970.h](file://main/boards/common/sy6970.h)
-- [adc_battery_monitor.cc](file://main/boards/common/adc_battery_monitor.cc)
-- [adc_battery_monitor.h](file://main/boards/common/adc_battery_monitor.h)
-- [power_save_timer.cc](file://main/boards/common/power_save_timer.cc)
-- [power_save_timer.h](file://main/boards/common/power_save_timer.h)
-- [sleep_timer.cc](file://main/boards/common/sleep_timer.cc)
-- [sleep_timer.h](file://main/boards/common/sleep_timer.h)
-- [system_reset.cc](file://main/boards/common/system_reset.cc)
-- [system_reset.h](file://main/boards/common/system_reset.h)
-- [board.cc](file://main/boards/common/board.cc)
-- [board.h](file://main/boards/common/board.h)
-- [config.h](file://main/boards/lulu-esp32s3/config.h)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -72,20 +55,7 @@ PST --> ESP_PM
 SLT --> ESP_PM
 ```
 
-**Diagram sources**
-- [board.cc:1-179](file://main/boards/common/board.cc#L1-L179)
-- [config.h:1-91](file://main/boards/lulu-esp32s3/config.h#L1-L91)
-- [sy6970.cc:1-66](file://main/boards/common/sy6970.cc#L1-L66)
-- [axp2101.cc:1-42](file://main/boards/common/axp2101.cc#L1-L42)
-- [adc_battery_monitor.cc:1-116](file://main/boards/common/adc_battery_monitor.cc#L1-L116)
-- [power_save_timer.cc:1-133](file://main/boards/common/power_save_timer.cc#L1-L133)
-- [sleep_timer.cc:1-134](file://main/boards/common/sleep_timer.cc#L1-L134)
-- [system_reset.cc:1-73](file://main/boards/common/system_reset.cc#L1-L73)
-
-**Section sources**
-- [board.cc:1-179](file://main/boards/common/board.cc#L1-L179)
-- [config.h:1-91](file://main/boards/lulu-esp32s3/config.h#L1-L91)
-
+*Source: [board.cc](../../../main/boards/common/board.cc), [UNRESOLVED: main/boards/lulu-esp32s3/config.h — review], [sy6970.cc](../../../main/boards/common/sy6970.cc), [axp2101.cc](../../../main/boards/common/axp2101.cc), [adc_battery_monitor.cc](../../../main/boards/common/adc_battery_monitor.cc), [power_save_timer.cc](../../../main/boards/common/power_save_timer.cc), [sleep_timer.cc](../../../main/boards/common/sleep_timer.cc), [system_reset.cc](../../../main/boards/common/system_reset.cc)*
 ## Core Components
 - SY6970 USB PD controller: Provides charging status, power-good indication, and battery voltage estimation with a derived percentage.
 - AXP2101 PMIC: Reports charging/discharging direction, charging completion, battery level register, temperature, and supports power-off.
@@ -93,14 +63,6 @@ SLT --> ESP_PM
 - PowerSaveTimer: Periodically checks conditions to enter reduced-performance sleep mode and optionally trigger shutdown.
 - SleepTimer: Manages light and deep sleep transitions with wake-up sources and LVGL port lifecycle.
 - SystemReset: Handles NVS reset and factory reset via GPIO inputs, followed by controlled restart.
-
-**Section sources**
-- [sy6970.cc:1-66](file://main/boards/common/sy6970.cc#L1-L66)
-- [axp2101.cc:1-42](file://main/boards/common/axp2101.cc#L1-L42)
-- [adc_battery_monitor.cc:1-116](file://main/boards/common/adc_battery_monitor.cc#L1-L116)
-- [power_save_timer.cc:1-133](file://main/boards/common/power_save_timer.cc#L1-L133)
-- [sleep_timer.cc:1-134](file://main/boards/common/sleep_timer.cc#L1-L134)
-- [system_reset.cc:1-73](file://main/boards/common/system_reset.cc#L1-L73)
 
 ## Architecture Overview
 The power subsystem integrates hardware monitoring with runtime control loops:
@@ -137,13 +99,7 @@ SLT->>ADC : Status
 end
 ```
 
-**Diagram sources**
-- [power_save_timer.cc:62-104](file://main/boards/common/power_save_timer.cc#L62-L104)
-- [sleep_timer.cc:66-123](file://main/boards/common/sleep_timer.cc#L66-L123)
-- [sy6970.cc:12-26](file://main/boards/common/sy6970.cc#L12-L26)
-- [axp2101.cc:12-27](file://main/boards/common/axp2101.cc#L12-L27)
-- [adc_battery_monitor.cc:68-102](file://main/boards/common/adc_battery_monitor.cc#L68-L102)
-
+*Source: [power_save_timer.cc](../../../main/boards/common/power_save_timer.cc), [sleep_timer.cc](../../../main/boards/common/sleep_timer.cc), [sy6970.cc](../../../main/boards/common/sy6970.cc), [axp2101.cc](../../../main/boards/common/axp2101.cc), [adc_battery_monitor.cc](../../../main/boards/common/adc_battery_monitor.cc)*
 ## Detailed Component Analysis
 
 ### SY6970 USB PD Controller
@@ -175,13 +131,7 @@ ComputePercent --> Done(["Exit"])
 NotCharging --> Done
 ```
 
-**Diagram sources**
-- [sy6970.cc:12-61](file://main/boards/common/sy6970.cc#L12-L61)
-
-**Section sources**
-- [sy6970.cc:1-66](file://main/boards/common/sy6970.cc#L1-L66)
-- [sy6970.h:1-21](file://main/boards/common/sy6970.h#L1-L21)
-
+*Source: [sy6970.cc](../../../main/boards/common/sy6970.cc)*
 ### AXP2101 Power Management IC
 - Functionality:
   - Determines current direction (charge/discharge) from a status byte.
@@ -207,14 +157,7 @@ class Axp2101 {
 }
 ```
 
-**Diagram sources**
-- [axp2101.h:6-18](file://main/boards/common/axp2101.h#L6-L18)
-- [axp2101.cc:12-35](file://main/boards/common/axp2101.cc#L12-L35)
-
-**Section sources**
-- [axp2101.cc:1-42](file://main/boards/common/axp2101.cc#L1-L42)
-- [axp2101.h:1-21](file://main/boards/common/axp2101.h#L1-L21)
-
+*Source: [axp2101.h](../../../main/boards/common/axp2101.h), [axp2101.cc](../../../main/boards/common/axp2101.cc)*
 ### ADC-Based Battery Monitoring
 - Functionality:
   - Initializes ADC with attenuation and channel selection.
@@ -243,13 +186,7 @@ end
 ADC-->>ADC : emit callback if changed
 ```
 
-**Diagram sources**
-- [adc_battery_monitor.cc:44-116](file://main/boards/common/adc_battery_monitor.cc#L44-L116)
-
-**Section sources**
-- [adc_battery_monitor.cc:1-116](file://main/boards/common/adc_battery_monitor.cc#L1-L116)
-- [adc_battery_monitor.h:1-31](file://main/boards/common/adc_battery_monitor.h#L1-L31)
-
+*Source: [adc_battery_monitor.cc](../../../main/boards/common/adc_battery_monitor.cc)*
 ### Power Saving Timers and Sleep Mode
 - PowerSaveTimer:
   - Periodic check to enter reduced CPU frequency and light sleep after a configurable delay.
@@ -286,16 +223,7 @@ PST->>PM : Restore CPU policy
 PST->>AUD : EnableWakeWordDetection(true)
 ```
 
-**Diagram sources**
-- [power_save_timer.cc:62-104](file://main/boards/common/power_save_timer.cc#L62-L104)
-- [power_save_timer.cc:106-132](file://main/boards/common/power_save_timer.cc#L106-L132)
-
-**Section sources**
-- [power_save_timer.cc:1-133](file://main/boards/common/power_save_timer.cc#L1-L133)
-- [power_save_timer.h:1-35](file://main/boards/common/power_save_timer.h#L1-L35)
-- [sleep_timer.cc:1-134](file://main/boards/common/sleep_timer.cc#L1-L134)
-- [sleep_timer.h:1-33](file://main/boards/common/sleep_timer.h#L1-L33)
-
+*Source: [power_save_timer.cc](../../../main/boards/common/power_save_timer.cc), [power_save_timer.cc](../../../main/boards/common/power_save_timer.cc)*
 ### System Reset Mechanisms
 - GPIO-driven reset:
   - Two buttons are configured as inputs with pull-ups; pressing triggers actions.
@@ -315,13 +243,7 @@ NVSReset --> |No| RunApp["Continue normal boot"]
 Countdown --> Restart["esp_restart()"]
 ```
 
-**Diagram sources**
-- [system_reset.cc:26-72](file://main/boards/common/system_reset.cc#L26-L72)
-
-**Section sources**
-- [system_reset.cc:1-73](file://main/boards/common/system_reset.cc#L1-L73)
-- [system_reset.h:1-22](file://main/boards/common/system_reset.h#L1-L22)
-
+*Source: [system_reset.cc](../../../main/boards/common/system_reset.cc)*
 ## Dependency Analysis
 - Board base class defines virtual interfaces for battery and power controls; concrete implementations can integrate SY6970, AXP2101, and ADC monitors.
 - PowerSaveTimer and SleepTimer depend on Application state and ESP-IDF timers and PM APIs.
@@ -341,15 +263,7 @@ SLT --> ESP_PM
 SLT --> LVGL["LVGL Port"]
 ```
 
-**Diagram sources**
-- [board.h:52-93](file://main/boards/common/board.h#L52-L93)
-- [power_save_timer.cc:92-98](file://main/boards/common/power_save_timer.cc#L92-L98)
-- [sleep_timer.cc:93-100](file://main/boards/common/sleep_timer.cc#L93-L100)
-
-**Section sources**
-- [board.h:1-101](file://main/boards/common/board.h#L1-L101)
-- [board.cc:1-179](file://main/boards/common/board.cc#L1-L179)
-
+*Source: [board.h](../../../main/boards/common/board.h), [power_save_timer.cc](../../../main/boards/common/power_save_timer.cc), [sleep_timer.cc](../../../main/boards/common/sleep_timer.cc)*
 ## Performance Considerations
 - CPU frequency scaling:
   - PowerSaveTimer configures min/max CPU frequency and enables light sleep to reduce dynamic power.
@@ -362,7 +276,6 @@ SLT --> LVGL["LVGL Port"]
 - Thermal awareness:
   - Use AXP2101 temperature readings to trigger throttling or extended sleep windows.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 - Charging state flapping:
@@ -379,13 +292,6 @@ SLT --> LVGL["LVGL Port"]
 - Factory reset not erasing OTA metadata:
   - Ensure the correct partition subtype is found and erased.
 
-**Section sources**
-- [adc_battery_monitor.cc:68-102](file://main/boards/common/adc_battery_monitor.cc#L68-L102)
-- [sy6970.cc:46-61](file://main/boards/common/sy6970.cc#L46-L61)
-- [power_save_timer.cc:62-104](file://main/boards/common/power_save_timer.cc#L62-L104)
-- [sleep_timer.cc:95-122](file://main/boards/common/sleep_timer.cc#L95-L122)
-- [system_reset.cc:51-64](file://main/boards/common/system_reset.cc#L51-L64)
-
 ## Conclusion
 The project implements a layered power management strategy combining hardware monitoring (SY6970 and AXP2101), ADC-based estimation, and runtime control via timers and ESP-IDF PM APIs. Together, these components enable efficient power savings, safe sleep transitions, and robust recovery mechanisms. Proper configuration of thresholds, sleep timings, and component gating ensures long battery life and responsive operation.
 
@@ -399,7 +305,6 @@ The project implements a layered power management strategy combining hardware mo
 - Use sleep timers to reduce duty cycle; leverage light sleep to keep minimal responsiveness.
 - Monitor AXP2101 temperature to avoid thermal derating.
 
-[No sources needed since this section provides general guidance]
 
 ### Low-Power Operation Modes Checklist
 - Disable unused peripherals and sensors.
@@ -408,4 +313,19 @@ The project implements a layered power management strategy combining hardware mo
 - Gate audio input and wake word detection during sleep.
 - Apply factory reset only when necessary to recover from persistent issues.
 
-[No sources needed since this section provides general guidance]
+## References
+- [axp2101.cc](../../../main/boards/common/axp2101.cc)
+- [axp2101.h](../../../main/boards/common/axp2101.h)
+- [sy6970.cc](../../../main/boards/common/sy6970.cc)
+- [sy6970.h](../../../main/boards/common/sy6970.h)
+- [adc_battery_monitor.cc](../../../main/boards/common/adc_battery_monitor.cc)
+- [adc_battery_monitor.h](../../../main/boards/common/adc_battery_monitor.h)
+- [power_save_timer.cc](../../../main/boards/common/power_save_timer.cc)
+- [power_save_timer.h](../../../main/boards/common/power_save_timer.h)
+- [sleep_timer.cc](../../../main/boards/common/sleep_timer.cc)
+- [sleep_timer.h](../../../main/boards/common/sleep_timer.h)
+- [system_reset.cc](../../../main/boards/common/system_reset.cc)
+- [system_reset.h](../../../main/boards/common/system_reset.h)
+- [board.cc](../../../main/boards/common/board.cc)
+- [board.h](../../../main/boards/common/board.h)
+- [UNRESOLVED: main/boards/lulu-esp32s3/config.h — review]

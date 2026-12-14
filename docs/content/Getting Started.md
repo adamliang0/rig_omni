@@ -1,22 +1,6 @@
 # Getting Started
 
-<cite>
-**Referenced Files in This Document**
-- [README.md](file://README.md)
-- [CMakeLists.txt](file://CMakeLists.txt)
-- [main/CMakeLists.txt](file://main/CMakeLists.txt)
-- [main/Kconfig.projbuild](file://main/Kconfig.projbuild)
-- [sdkconfig.defaults](file://sdkconfig.defaults)
-- [sdkconfig.defaults.esp32s3](file://sdkconfig.defaults.esp32s3)
-- [partitions/v2/16m.csv](file://partitions/v2/16m.csv)
-- [main/boards/lulu-esp32s3/config.h](file://main/boards/lulu-esp32s3/config.h)
-- [scripts/spiffs_assets/build.py](file://scripts/spiffs_assets/build.py)
-- [test_firmware/sdkconfig.defaults](file://test_firmware/sdkconfig.defaults)
-- [main/idf_component.yml](file://main/idf_component.yml)
-- [test_firmware/main/idf_component.yml](file://test_firmware/main/idf_component.yml)
-- [main/application.cc](file://main/application.cc)
-- [scripts/release.py](file://scripts/release.py)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -55,18 +39,7 @@ D --> D1["spiffs_assets/ (Assets Builder)"]
 D --> D2["release.py (Packaging)"]
 ```
 
-**Diagram sources**
-- [CMakeLists.txt:1-14](file://CMakeLists.txt#L1-L14)
-- [main/CMakeLists.txt:1-800](file://main/CMakeLists.txt#L1-L800)
-- [partitions/v2/16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
-- [scripts/spiffs_assets/build.py:1-200](file://scripts/spiffs_assets/build.py#L1-L200)
-- [scripts/release.py:1-349](file://scripts/release.py#L1-L349)
-
-**Section sources**
-- [README.md:115-137](file://README.md#L115-L137)
-- [CMakeLists.txt:1-14](file://CMakeLists.txt#L1-L14)
-- [main/CMakeLists.txt:1-800](file://main/CMakeLists.txt#L1-L800)
-
+*Source: [CMakeLists.txt](../../CMakeLists.txt), [CMakeLists.txt](../../main/CMakeLists.txt), [16m.csv](../../partitions/16m.csv), [build.py](../../tools/spiffs_assets/build.py), [UNRESOLVED: scripts/release.py — review]*
 ## Core Components
 - ESP-IDF v5.4+: The framework used to build and flash the firmware
 - Board abstraction: Board-specific configuration and drivers under main/boards
@@ -79,13 +52,6 @@ Key configuration files:
 - sdkconfig.defaults.esp32s3: ESP32-S3 specific settings (PSRAM, BLUFI, OTA URL)
 - main/Kconfig.projbuild: Project menuconfig options (board type, language, assets, provisioning)
 - partitions/v2/16m.csv: Partition table for app and assets
-
-**Section sources**
-- [README.md:49-114](file://README.md#L49-L114)
-- [sdkconfig.defaults:1-83](file://sdkconfig.defaults#L1-L83)
-- [sdkconfig.defaults.esp32s3:1-63](file://sdkconfig.defaults.esp32s3#L1-L63)
-- [main/Kconfig.projbuild:1-800](file://main/Kconfig.projbuild#L1-L800)
-- [partitions/v2/16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
 
 ## Architecture Overview
 The build system integrates ESP-IDF’s CMake with project-specific logic. The main component compiles board-specific sources, selects audio processors and wake word implementations based on Kconfig, and embeds language resources. Assets are packaged into a SPIFFS image and flashed to the assets partition.
@@ -116,17 +82,7 @@ BuildPy --> SPIFFS
 MC --> SPIFFS
 ```
 
-**Diagram sources**
-- [CMakeLists.txt:1-14](file://CMakeLists.txt#L1-L14)
-- [main/CMakeLists.txt:1-800](file://main/CMakeLists.txt#L1-L800)
-- [main/Kconfig.projbuild:1-800](file://main/Kconfig.projbuild#L1-L800)
-- [partitions/v2/16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
-- [scripts/spiffs_assets/build.py:1-200](file://scripts/spiffs_assets/build.py#L1-L200)
-
-**Section sources**
-- [main/CMakeLists.txt:816-852](file://main/CMakeLists.txt#L816-L852)
-- [scripts/spiffs_assets/build.py:1-200](file://scripts/spiffs_assets/build.py#L1-L200)
-
+*Source: [CMakeLists.txt](../../CMakeLists.txt), [CMakeLists.txt](../../main/CMakeLists.txt), [Kconfig.projbuild](../../main/Kconfig.projbuild), [16m.csv](../../partitions/16m.csv), [build.py](../../tools/spiffs_assets/build.py)*
 ## Detailed Component Analysis
 
 ### ESP-IDF v5.4+ Installation and Environment Setup
@@ -137,14 +93,8 @@ Verification steps:
 - Confirm idf.py is available and prints version
 - Verify ESP-IDF version meets minimum requirements
 
-**Section sources**
-- [README.md:51-57](file://README.md#L51-L57)
-
 ### Cloning the Repository
 - Clone the repository and navigate into the project directory
-
-**Section sources**
-- [README.md:59-63](file://README.md#L59-L63)
 
 ### Setting the Target and Building
 - Set the target to ESP32-S3
@@ -167,12 +117,7 @@ Tool->>MCU : Write app partitions
 Dev->>IDF : idf.py -p PORT monitor
 ```
 
-**Diagram sources**
-- [README.md:65-82](file://README.md#L65-L82)
-
-**Section sources**
-- [README.md:65-82](file://README.md#L65-L82)
-
+*Source: [README.md](../../README.md)*
 ### Standalone Flashing of Application and Assets Partitions
 - Flash only the application partition
 - Flash only the assets partition using esptool.py to the assets offset
@@ -184,14 +129,7 @@ AppOnly --> AssetsOnly["Flash assets only<br/>esptool.py ... write_flash 0x71000
 AssetsOnly --> End(["Done"])
 ```
 
-**Diagram sources**
-- [README.md:84-92](file://README.md#L84-L92)
-- [partitions/v2/16m.csv:8-8](file://partitions/v2/16m.csv#L8-L8)
-
-**Section sources**
-- [README.md:84-92](file://README.md#L84-L92)
-- [partitions/v2/16m.csv:8-8](file://partitions/v2/16m.csv#L8-L8)
-
+*Source: [README.md](../../README.md), [16m.csv](../../partitions/16m.csv)*
 ### menuconfig Options and Configuration
 Primary options in project menuconfig:
 - Board Type: Select your hardware (e.g., LULU ESP32-S3)
@@ -200,10 +138,6 @@ Primary options in project menuconfig:
 - WiFi Provisioning: Choose provisioning method (Hotspot, Esp Blufi, Acoustic)
 
 These options are defined in the project Kconfig and influence board selection, language resource embedding, and provisioning stack.
-
-**Section sources**
-- [README.md:94-104](file://README.md#L94-L104)
-- [main/Kconfig.projbuild:1-800](file://main/Kconfig.projbuild#L1-L800)
 
 ### Board Type Selection and Board-Specific Configuration
 - Board selection is driven by Kconfig choices and reflected in CMake logic
@@ -226,14 +160,7 @@ class LuluESP32S3Config {
 BoardSelection --> LuluESP32S3Config : "applies when selected"
 ```
 
-**Diagram sources**
-- [main/CMakeLists.txt:86-726](file://main/CMakeLists.txt#L86-L726)
-- [main/boards/lulu-esp32s3/config.h:1-91](file://main/boards/lulu-esp32s3/config.h#L1-L91)
-
-**Section sources**
-- [main/CMakeLists.txt:86-726](file://main/CMakeLists.txt#L86-L726)
-- [main/boards/lulu-esp32s3/config.h:1-91](file://main/boards/lulu-esp32s3/config.h#L1-L91)
-
+*Source: [CMakeLists.txt](../../main/CMakeLists.txt), [UNRESOLVED: main/boards/lulu-esp32s3/config.h — review]*
 ### Language Settings and Assets Configuration
 - Language selection influences which locale assets are embedded and used
 - Assets builder supports building SPIFFS images with emojis, fonts, and wake word models
@@ -246,20 +173,10 @@ C --> D["Build assets.bin (SPIFFS)"]
 D --> E["Flash assets partition"]
 ```
 
-**Diagram sources**
-- [main/CMakeLists.txt:758-791](file://main/CMakeLists.txt#L758-L791)
-- [scripts/spiffs_assets/build.py:1-200](file://scripts/spiffs_assets/build.py#L1-L200)
-
-**Section sources**
-- [main/CMakeLists.txt:758-791](file://main/CMakeLists.txt#L758-L791)
-- [scripts/spiffs_assets/build.py:1-200](file://scripts/spiffs_assets/build.py#L1-L200)
-
+*Source: [CMakeLists.txt](../../main/CMakeLists.txt), [build.py](../../tools/spiffs_assets/build.py)*
 ### Partition Table and Assets Layout
 - The partition table defines offsets for app and assets partitions
 - Assets are stored in a SPIFFS partition and mounted at runtime
-
-**Section sources**
-- [partitions/v2/16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
 
 ### Hardware Requirements and Initial Device Setup
 - MCU: ESP32-S3 (N16R8)
@@ -276,11 +193,6 @@ Initial setup:
 - Flash firmware and monitor logs
 - Use BluFi or another provisioning method to connect to Wi-Fi
 
-**Section sources**
-- [README.md:36-48](file://README.md#L36-L48)
-- [README.md:65-82](file://README.md#L65-L82)
-- [sdkconfig.defaults.esp32s3:34-63](file://sdkconfig.defaults.esp32s3#L34-L63)
-
 ### Development Workflows and Debugging
 Typical workflows:
 - Iterate on application logic and rebuild
@@ -292,19 +204,12 @@ Debugging tips:
 - Use serial monitor to observe boot and runtime logs
 - For camera or audio issues, enable debug modes conditionally
 
-**Section sources**
-- [README.md:179-196](file://README.md#L179-L196)
-
 ### Prerequisites and Recommended Tools
 - ESP-IDF v5.4+ installed and environment sourced
 - Python 3.x for scripts
 - esptool.py for standalone flashing
 - Serial terminal for monitoring logs
 - Board-specific USB-to-serial adapter
-
-**Section sources**
-- [README.md:51-57](file://README.md#L51-L57)
-- [test_firmware/sdkconfig.defaults:1-26](file://test_firmware/sdkconfig.defaults#L1-L26)
 
 ## Dependency Analysis
 External dependencies are declared via the IDF Component Manager manifest. These include display panels, cameras, audio codecs, LVGL, and related components.
@@ -319,23 +224,12 @@ Root --> SR["espressif/esp-sr"]
 Root --> MCP["Model Context Protocol (MCP)"]
 ```
 
-**Diagram sources**
-- [main/idf_component.yml:1-128](file://main/idf_component.yml#L1-L128)
-
-**Section sources**
-- [main/idf_component.yml:1-128](file://main/idf_component.yml#L1-L128)
-- [test_firmware/main/idf_component.yml:1-8](file://test_firmware/main/idf_component.yml#L1-L8)
-
+*Source: [idf_component.yml](../../main/idf_component.yml)*
 ## Performance Considerations
 - PSRAM usage: Ensure PSRAM is enabled for advanced features (e.g., AFE, wake word)
 - Partition sizing: Verify assets partition is large enough for your emoji and audio assets
 - Logging level: Adjust default log level to balance verbosity and performance
 - Cache configuration: Instruction/data cache settings are set for ESP32-S3
-
-**Section sources**
-- [sdkconfig.defaults.esp32s3:1-63](file://sdkconfig.defaults.esp32s3#L1-L63)
-- [sdkconfig.defaults:1-83](file://sdkconfig.defaults#L1-L83)
-- [partitions/v2/16m.csv:8-8](file://partitions/v2/16m.csv#L8-L8)
 
 ## Troubleshooting Guide
 Common issues and resolutions:
@@ -350,10 +244,6 @@ Environment and flashing:
 Logs and filtering:
 - Use monitor with tag filtering to diagnose subsystems (e.g., LULUESP32S3, XGO, BLUFI, AFE)
 
-**Section sources**
-- [README.md:196-206](file://README.md#L196-L206)
-- [README.md:179-196](file://README.md#L179-L196)
-
 ## Conclusion
 You now have the essentials to install ESP-IDF, configure RIG-Puppy for ESP32-S3, build and flash the firmware, and iterate on assets and code. Use menuconfig to tailor the build to your board and needs, and leverage standalone assets flashing for efficient development cycles.
 
@@ -367,18 +257,12 @@ You now have the essentials to install ESP-IDF, configure RIG-Puppy for ESP32-S3
 - Monitor: idf.py -p PORT monitor
 - Flash assets only: esptool.py --chip esp32s3 -p PORT write_flash 0x710000 build/assets.bin
 
-**Section sources**
-- [README.md:65-92](file://README.md#L65-L92)
-
 ### Appendix B: Board-Specific Pins (LULU ESP32-S3)
 - Audio I2S pins and modes
 - Display pins (GC9A01)
 - Camera pins (OV2640)
 - XGO UART pins
 - IMU I2C pins
-
-**Section sources**
-- [main/boards/lulu-esp32s3/config.h:1-91](file://main/boards/lulu-esp32s3/config.h#L1-L91)
 
 ### Appendix C: Application Initialization Flow
 - Board initialization and startup callbacks
@@ -401,5 +285,20 @@ App->>Board : CheckCalibration()
 App->>Net : StartNetwork()
 ```
 
-**Diagram sources**
-- [main/application.cc:62-178](file://main/application.cc#L62-L178)
+*Source: [application.cc](../../main/application.cc)*
+
+## References
+- [README.md](../../README.md)
+- [CMakeLists.txt](../../CMakeLists.txt)
+- [CMakeLists.txt](../../main/CMakeLists.txt)
+- [Kconfig.projbuild](../../main/Kconfig.projbuild)
+- [sdkconfig.defaults](../../sdkconfig.defaults)
+- [sdkconfig.defaults.esp32s3](../../sdkconfig.defaults.esp32s3)
+- [16m.csv](../../partitions/16m.csv)
+- [UNRESOLVED: main/boards/lulu-esp32s3/config.h — review]
+- [build.py](../../tools/spiffs_assets/build.py)
+- [UNRESOLVED: test_firmware/sdkconfig.defaults — review]
+- [idf_component.yml](../../main/idf_component.yml)
+- [UNRESOLVED: test_firmware/main/idf_component.yml — review]
+- [application.cc](../../main/application.cc)
+- [UNRESOLVED: scripts/release.py — review]

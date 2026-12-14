@@ -1,19 +1,6 @@
 # SPIFFS Packing System
 
-<cite>
-**Referenced Files in This Document**
-- [build.py](file://scripts/spiffs_assets/build.py)
-- [spiffs_assets_gen.py](file://scripts/spiffs_assets/spiffs_assets_gen.py)
-- [pack_model.py](file://scripts/spiffs_assets/pack_model.py)
-- [build_all.py](file://scripts/spiffs_assets/build_all.py)
-- [README.md](file://scripts/spiffs_assets/README.md)
-- [emote.json](file://main/boards/lulu-esp32s3/emote.json)
-- [emote_config.json](file://main/boards/lulu-esp32s3/emote_config.json)
-- [layout.json](file://main/boards/lulu-esp32s3/240_240/layout.json)
-- [assets/index.json](file://main/boards/lulu-esp32s3/assets/index.json)
-- [assets.h](file://main/assets.h)
-- [assets.cc](file://main/assets.cc)
-</cite>
+
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -64,22 +51,7 @@ H --> J
 I --> J
 ```
 
-**Diagram sources**
-- [build.py:1-385](file://scripts/spiffs_assets/build.py#L1-L385)
-- [spiffs_assets_gen.py:1-648](file://scripts/spiffs_assets/spiffs_assets_gen.py#L1-L648)
-- [pack_model.py:1-124](file://scripts/spiffs_assets/pack_model.py#L1-L124)
-- [build_all.py:1-149](file://scripts/spiffs_assets/build_all.py#L1-L149)
-- [README.md:1-111](file://scripts/spiffs_assets/README.md#L1-L111)
-- [emote.json:1-30](file://main/boards/lulu-esp32s3/emote.json#L1-L30)
-- [emote_config.json:1-34](file://main/boards/lulu-esp32s3/emote_config.json#L1-L34)
-- [layout.json:1-85](file://main/boards/lulu-esp32s3/240_240/layout.json#L1-L85)
-- [assets/index.json:1-26](file://main/boards/lulu-esp32s3/assets/index.json#L1-L26)
-- [assets.h:1-90](file://main/assets.h#L1-L90)
-- [assets.cc:1-561](file://main/assets.cc#L1-L561)
-
-**Section sources**
-- [README.md:1-111](file://scripts/spiffs_assets/README.md#L1-L111)
-
+*Source: [build.py](../../../../tools/spiffs_assets/build.py), [spiffs_assets_gen.py](../../../../tools/spiffs_assets/spiffs_assets_gen.py), [pack_model.py](../../../../tools/spiffs_assets/pack_model.py), [build_all.py](../../../../tools/spiffs_assets/build_all.py), [UNRESOLVED: scripts/spiffs_assets/README.md — review], [UNRESOLVED: main/boards/lulu-esp32s3/emote.json — review], [UNRESOLVED: main/boards/lulu-esp32s3/emote_config.json — review], [layout.json](../../../../main/boards/puppy/240_240/layout.json), [UNRESOLVED: main/boards/lulu-esp32s3/assets/index.json — review], [assets.h](../../../../main/assets.h), [assets.cc](../../../../main/assets.cc)*
 ## Core Components
 - build.py: Orchestrates asset packaging. Parses arguments, manages build directories, copies assets, generates index.json and config.json, runs model packing, and invokes the final packaging tool.
 - spiffs_assets_gen.py: Copies and converts assets, merges them into a single binary with a memory-mapped header, and optionally merges with the app binary.
@@ -89,14 +61,6 @@ I --> J
 
 Key runtime integration:
 - assets.h/cc: Declares the Assets class and strategies for LVGL and emote modes, including mmap-based access and checksum verification.
-
-**Section sources**
-- [build.py:325-382](file://scripts/spiffs_assets/build.py#L325-L382)
-- [spiffs_assets_gen.py:534-648](file://scripts/spiffs_assets/spiffs_assets_gen.py#L534-L648)
-- [pack_model.py:41-113](file://scripts/spiffs_assets/pack_model.py#L41-L113)
-- [build_all.py:80-143](file://scripts/spiffs_assets/build_all.py#L80-L143)
-- [assets.h:1-90](file://main/assets.h#L1-L90)
-- [assets.cc:121-357](file://main/assets.cc#L121-L357)
 
 ## Architecture Overview
 The packaging pipeline consists of three stages:
@@ -122,11 +86,7 @@ Build->>Build : Copy build/output/assets.bin -> build/assets.bin
 Build-->>Dev : assets.bin generated
 ```
 
-**Diagram sources**
-- [build.py:325-382](file://scripts/spiffs_assets/build.py#L325-L382)
-- [pack_model.py:115-124](file://scripts/spiffs_assets/pack_model.py#L115-L124)
-- [spiffs_assets_gen.py:534-648](file://scripts/spiffs_assets/spiffs_assets_gen.py#L534-L648)
-
+*Source: [build.py](../../../../tools/spiffs_assets/build.py), [pack_model.py](../../../../tools/spiffs_assets/pack_model.py), [spiffs_assets_gen.py](../../../../tools/spiffs_assets/spiffs_assets_gen.py)*
 ## Detailed Component Analysis
 
 ### build.py: Asset Packaging Orchestration
@@ -164,12 +124,7 @@ PackFinal --> CopyOut["Copy build/output/assets.bin -> build/assets.bin"]
 CopyOut --> End([Done])
 ```
 
-**Diagram sources**
-- [build.py:325-382](file://scripts/spiffs_assets/build.py#L325-L382)
-
-**Section sources**
-- [build.py:25-382](file://scripts/spiffs_assets/build.py#L25-L382)
-
+*Source: [build.py](../../../../tools/spiffs_assets/build.py)*
 ### spiffs_assets_gen.py: Final Binary Packaging and Conversion
 Responsibilities:
 - Asset copying: Filters assets by supported formats and copies to a staging target directory.
@@ -201,12 +156,7 @@ CheckSize --> |Yes| Error["Exit with recommendation"]
 CheckSize --> |No| Done([Output assets.bin])
 ```
 
-**Diagram sources**
-- [spiffs_assets_gen.py:534-648](file://scripts/spiffs_assets/spiffs_assets_gen.py#L534-L648)
-
-**Section sources**
-- [spiffs_assets_gen.py:291-491](file://scripts/spiffs_assets/spiffs_assets_gen.py#L291-L491)
-
+*Source: [spiffs_assets_gen.py](../../../../tools/spiffs_assets/spiffs_assets_gen.py)*
 ### pack_model.py: WakeNet Model Packing
 Responsibilities:
 - Walks a model directory tree and reads all model files.
@@ -225,12 +175,7 @@ Data --> Out["Write header + data to srmodels.bin"]
 Out --> End([Done])
 ```
 
-**Diagram sources**
-- [pack_model.py:41-113](file://scripts/spiffs_assets/pack_model.py#L41-L113)
-
-**Section sources**
-- [pack_model.py:1-124](file://scripts/spiffs_assets/pack_model.py#L1-L124)
-
+*Source: [pack_model.py](../../../../tools/spiffs_assets/pack_model.py)*
 ### build_all.py: Automation for Multiple Combinations
 Responsibilities:
 - Iterates over predefined lists of WakeNet models, fonts, and emoji collections.
@@ -249,12 +194,7 @@ Next --> |All done| Report["Print summary and file sizes"]
 Report --> End([Done])
 ```
 
-**Diagram sources**
-- [build_all.py:80-143](file://scripts/spiffs_assets/build_all.py#L80-L143)
-
-**Section sources**
-- [build_all.py:1-149](file://scripts/spiffs_assets/build_all.py#L1-L149)
-
+*Source: [build_all.py](../../../../tools/spiffs_assets/build_all.py)*
 ### Runtime Asset Loader Integration
 The embedded runtime loads assets from the "assets" partition using memory-mapped access and validates integrity via checksums.
 
@@ -291,14 +231,7 @@ Assets --> LvglStrategy : "strategy_"
 Assets --> EmoteStrategy : "strategy_"
 ```
 
-**Diagram sources**
-- [assets.h:23-87](file://main/assets.h#L23-L87)
-- [assets.cc:121-357](file://main/assets.cc#L121-L357)
-
-**Section sources**
-- [assets.h:1-90](file://main/assets.h#L1-L90)
-- [assets.cc:1-561](file://main/assets.cc#L1-L561)
-
+*Source: [assets.h](../../../../main/assets.h), [assets.cc](../../../../main/assets.cc)*
 ## Dependency Analysis
 - build.py depends on:
   - pack_model.py for WakeNet model packing.
@@ -323,16 +256,7 @@ Gen --> Part["esp_partition mmap APIs"]
 Part --> Runtime["assets.cc"]
 ```
 
-**Diagram sources**
-- [build.py:62-73](file://scripts/spiffs_assets/build.py#L62-L73)
-- [spiffs_assets_gen.py:141-174](file://scripts/spiffs_assets/spiffs_assets_gen.py#L141-L174)
-- [assets.cc:130-184](file://main/assets.cc#L130-L184)
-
-**Section sources**
-- [build.py:1-385](file://scripts/spiffs_assets/build.py#L1-L385)
-- [spiffs_assets_gen.py:1-648](file://scripts/spiffs_assets/spiffs_assets_gen.py#L1-L648)
-- [assets.cc:1-561](file://main/assets.cc#L1-L561)
-
+*Source: [build.py](../../../../tools/spiffs_assets/build.py), [spiffs_assets_gen.py](../../../../tools/spiffs_assets/spiffs_assets_gen.py), [assets.cc](../../../../main/assets.cc)*
 ## Performance Considerations
 - Image splitting and compression:
   - Use split_height to reduce memory pressure during decompression; smaller tiles improve streaming and reduce peak RAM usage.
@@ -345,7 +269,6 @@ Part --> Runtime["assets.cc"]
   - Keep asset names within name_length limit to avoid truncation overhead.
   - Minimize redundant assets; leverage board-specific emote_config.json to include only necessary animations/icons.
 
-[No sources needed since this section provides general guidance]
 
 ## Troubleshooting Guide
 Common issues and resolutions:
@@ -361,11 +284,6 @@ Common issues and resolutions:
   - If emote.json references src files not present, build.py logs warnings; ensure all referenced EAFs exist in the emoji collection directory.
 - Runtime mmap checksum mismatch:
   - assets.cc verifies checksum after mmap; mismatches indicate corrupted or mismatched assets.bin; regenerate assets using the latest build.py and spiffs_assets_gen.py.
-
-**Section sources**
-- [build.py:31-37](file://scripts/spiffs_assets/build.py#L31-L37)
-- [spiffs_assets_gen.py:77-99](file://scripts/spiffs_assets/spiffs_assets_gen.py#L77-L99)
-- [assets.cc:169-172](file://main/assets.cc#L169-L172)
 
 ## Conclusion
 The SPIFFS packing system provides a robust, automated pipeline to transform raw assets into a memory-mapped, validated binary suitable for embedded devices. By leveraging board-specific configurations, flexible conversion options, and strict partition validation, it enables efficient storage utilization and reliable runtime asset access. The included automation scripts further streamline multi-variant builds, while the runtime loader ensures secure and fast asset retrieval.
@@ -388,12 +306,6 @@ The SPIFFS packing system provides a robust, automated pipeline to transform raw
   - emote_config.json supports fps, loop, and lack flags per emote.
   - layout.json preserves UI element definitions for runtime rendering.
 
-**Section sources**
-- [spiffs_assets_gen.py:444-458](file://scripts/spiffs_assets/spiffs_assets_gen.py#L444-L458)
-- [emote_config.json:1-34](file://main/boards/lulu-esp32s3/emote_config.json#L1-L34)
-- [layout.json:1-85](file://main/boards/lulu-esp32s3/240_240/layout.json#L1-L85)
-- [assets/index.json:1-26](file://main/boards/lulu-esp32s3/assets/index.json#L1-L26)
-
 ### Practical Examples
 
 - Building assets for a specific board:
@@ -408,7 +320,15 @@ The SPIFFS packing system provides a robust, automated pipeline to transform raw
   - Enable .spng/.sjpg/.sqoi conversions and set split_height to balance memory and storage.
   - Remove unused assets and rely on board-specific configs to include only necessary animations/icons.
 
-**Section sources**
-- [README.md:18-50](file://scripts/spiffs_assets/README.md#L18-L50)
-- [build_all.py:80-143](file://scripts/spiffs_assets/build_all.py#L80-L143)
-- [spiffs_assets_gen.py:565-576](file://scripts/spiffs_assets/spiffs_assets_gen.py#L565-L576)
+## References
+- [build.py](../../../../tools/spiffs_assets/build.py)
+- [spiffs_assets_gen.py](../../../../tools/spiffs_assets/spiffs_assets_gen.py)
+- [pack_model.py](../../../../tools/spiffs_assets/pack_model.py)
+- [build_all.py](../../../../tools/spiffs_assets/build_all.py)
+- [UNRESOLVED: scripts/spiffs_assets/README.md — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/emote.json — review]
+- [UNRESOLVED: main/boards/lulu-esp32s3/emote_config.json — review]
+- [layout.json](../../../../main/boards/puppy/240_240/layout.json)
+- [UNRESOLVED: main/boards/lulu-esp32s3/assets/index.json — review]
+- [assets.h](../../../../main/assets.h)
+- [assets.cc](../../../../main/assets.cc)
