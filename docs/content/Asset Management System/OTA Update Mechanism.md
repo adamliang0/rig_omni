@@ -1,16 +1,5 @@
 # OTA Update Mechanism
 
-<cite>
-**Referenced Files in This Document**
-- [ota.h](file://main/ota.h)
-- [ota.cc](file://main/ota.cc)
-- [assets.h](file://main/assets.h)
-- [assets.cc](file://main/assets.cc)
-- [application.cc](file://main/application.cc)
-- [README.md](file://partitions/v2/README.md)
-- [16m.csv](file://partitions/v2/16m.csv)
-- [32m.csv](file://partitions/v2/32m.csv)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -45,21 +34,8 @@ Assets --> PartAssets["ESP-IDF Partitions<br/>assets"]
 App --> Proto["Protocols<br/>MQTT/WebSocket"]
 ```
 
-**Diagram sources**
-- [application.cc:341-356](file://main/application.cc#L341-L356)
-- [ota.cc:77-245](file://main/ota.cc#L77-L245)
-- [assets.cc:429-560](file://main/assets.cc#L429-L560)
-- [16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
-- [32m.csv:1-10](file://partitions/v2/32m.csv#L1-L10)
+*Source: [application.cc](../../../main/application.cc), [ota.cc](../../../main/ota.cc), [assets.cc](../../../main/assets.cc), [16m.csv](../../../partitions/16m.csv).*
 
-**Section sources**
-- [ota.h:10-56](file://main/ota.h#L10-L56)
-- [ota.cc:77-245](file://main/ota.cc#L77-L245)
-- [assets.h:23-90](file://main/assets.h#L23-L90)
-- [assets.cc:429-560](file://main/assets.cc#L429-L560)
-- [README.md:1-107](file://partitions/v2/README.md#L1-L107)
-- [16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
-- [32m.csv:1-10](file://partitions/v2/32m.csv#L1-L10)
 
 ## Core Components
 - Ota: Handles version checking, HTTP headers, activation handshake, firmware download with sequential writes, validation, and boot partition selection.
@@ -73,12 +49,6 @@ Key responsibilities:
 - Validation via OTA image validation and partition checksum verification.
 - Rollback control and marking current version as valid.
 
-**Section sources**
-- [ota.h:10-56](file://main/ota.h#L10-L56)
-- [ota.cc:267-387](file://main/ota.cc#L267-L387)
-- [assets.h:23-90](file://main/assets.h#L23-L90)
-- [assets.cc:429-560](file://main/assets.cc#L429-L560)
-- [application.cc:341-356](file://main/application.cc#L341-L356)
 
 ## Architecture Overview
 The OTA architecture integrates HTTP-based retrieval, ESP-IDF partition APIs, and partition-specific strategies.
@@ -105,9 +75,7 @@ OTA->>Part : esp_ota_end() + set_boot_partition()
 OTA-->>App : success/failure
 ```
 
-**Diagram sources**
-- [ota.cc:77-245](file://main/ota.cc#L77-L245)
-- [ota.cc:267-387](file://main/ota.cc#L267-L387)
+*Source: [ota.cc](../../../main/ota.cc).*
 
 ## Detailed Component Analysis
 
@@ -129,13 +97,8 @@ Activation --> |No| Done["Done"]
 HMAC --> Done
 ```
 
-**Diagram sources**
-- [ota.cc:77-245](file://main/ota.cc#L77-L245)
-- [ota.cc:458-492](file://main/ota.cc#L458-L492)
+*Source: [ota.cc](../../../main/ota.cc).*
 
-**Section sources**
-- [ota.cc:77-245](file://main/ota.cc#L77-L245)
-- [ota.cc:458-492](file://main/ota.cc#L458-L492)
 
 ### Firmware OTA: Download, Writing, Validation, and Boot Selection
 - Uses sequential writes with a 4KB page buffer and writes when the buffer is full or at the last chunk.
@@ -162,11 +125,8 @@ Validate --> SetBoot["Set boot partition"]
 SetBoot --> UEnd(["Return true"])
 ```
 
-**Diagram sources**
-- [ota.cc:267-387](file://main/ota.cc#L267-L387)
+*Source: [ota.cc](../../../main/ota.cc).*
 
-**Section sources**
-- [ota.cc:267-387](file://main/ota.cc#L267-L387)
 
 ### Assets OTA: Progressive Sector Erasing and Writing
 - Downloads assets to the assets partition with progressive sector erasing and writing.
@@ -191,11 +151,8 @@ Verify --> Reinit["Reinitialize partition"]
 Reinit --> AEnd(["Return success/failure"])
 ```
 
-**Diagram sources**
-- [assets.cc:429-560](file://main/assets.cc#L429-L560)
+*Source: [assets.cc](../../../main/assets.cc).*
 
-**Section sources**
-- [assets.cc:429-560](file://main/assets.cc#L429-L560)
 
 ### Partition Management and Layout
 - Firmware partitions: ota_0 and ota_1 alternate slots for safe updates.
@@ -219,15 +176,8 @@ OTA0 --- OTA1
 OTA1 --- ASSETS
 ```
 
-**Diagram sources**
-- [16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
-- [32m.csv:1-10](file://partitions/v2/32m.csv#L1-L10)
-- [README.md:24-84](file://partitions/v2/README.md#L24-L84)
+*Source: [16m.csv](../../../partitions/16m.csv).*
 
-**Section sources**
-- [README.md:1-107](file://partitions/v2/README.md#L1-L107)
-- [16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
-- [32m.csv:1-10](file://partitions/v2/32m.csv#L1-L10)
 
 ### Validation Procedures
 - Firmware validation:
@@ -249,13 +199,8 @@ ACOK --> |No| ACFail["Mark partition invalid"]
 ACOK --> |Yes| Ready["Assets ready"]
 ```
 
-**Diagram sources**
-- [ota.cc:369-387](file://main/ota.cc#L369-L387)
-- [assets.cc:130-185](file://main/assets.cc#L130-L185)
+*Source: [ota.cc](../../../main/ota.cc), [assets.cc](../../../main/assets.cc).*
 
-**Section sources**
-- [ota.cc:369-387](file://main/ota.cc#L369-L387)
-- [assets.cc:130-185](file://main/assets.cc#L130-L185)
 
 ### Rollback Mechanisms and Error Recovery
 - Firmware rollback:
@@ -277,13 +222,8 @@ AssetsErr --> Retry["Retry download or restore from backup"]
 Retry --> Reinit["Reinitialize partition"]
 ```
 
-**Diagram sources**
-- [ota.cc:247-265](file://main/ota.cc#L247-L265)
-- [assets.cc:429-560](file://main/assets.cc#L429-L560)
+*Source: [ota.cc](../../../main/ota.cc), [assets.cc](../../../main/assets.cc).*
 
-**Section sources**
-- [ota.cc:247-265](file://main/ota.cc#L247-L265)
-- [assets.cc:429-560](file://main/assets.cc#L429-L560)
 
 ### Progress Reporting and Speed Calculation
 - Both firmware and assets OTA compute progress as a percentage and instantaneous speed (bytes per second).
@@ -302,13 +242,8 @@ OTA-->>CB : progress%, speed B/s
 end
 ```
 
-**Diagram sources**
-- [ota.cc:316-328](file://main/ota.cc#L316-L328)
-- [assets.cc:528-540](file://main/assets.cc#L528-L540)
+*Source: [ota.cc](../../../main/ota.cc), [assets.cc](../../../main/assets.cc).*
 
-**Section sources**
-- [ota.cc:316-328](file://main/ota.cc#L316-L328)
-- [assets.cc:528-540](file://main/assets.cc#L528-L540)
 
 ### Security Considerations
 - Activation challenge-response:
@@ -328,15 +263,8 @@ SecStart --> PartProt["Partition SPIFFS + mmap"]
 SecStart --> FWVal["OTA image validation"]
 ```
 
-**Diagram sources**
-- [ota.cc:421-456](file://main/ota.cc#L421-L456)
-- [assets.cc:130-185](file://main/assets.cc#L130-L185)
-- [ota.cc:336-345](file://main/ota.cc#L336-L345)
+*Source: [ota.cc](../../../main/ota.cc), [assets.cc](../../../main/assets.cc).*
 
-**Section sources**
-- [ota.cc:421-456](file://main/ota.cc#L421-L456)
-- [assets.cc:130-185](file://main/assets.cc#L130-L185)
-- [ota.cc:336-345](file://main/ota.cc#L336-L345)
 
 ### Coordination with Asset Loading Systems
 - Application orchestrates:
@@ -359,15 +287,8 @@ App->>OTA : StartUpgrade(callback)
 App->>Proto : Initialize(MQTT/WebSocket)
 ```
 
-**Diagram sources**
-- [application.cc:341-356](file://main/application.cc#L341-L356)
-- [assets.cc:130-185](file://main/assets.cc#L130-L185)
-- [ota.cc:77-245](file://main/ota.cc#L77-L245)
+*Source: [application.cc](../../../main/application.cc), [assets.cc](../../../main/assets.cc), [ota.cc](../../../main/ota.cc).*
 
-**Section sources**
-- [application.cc:341-356](file://main/application.cc#L341-L356)
-- [assets.cc:130-185](file://main/assets.cc#L130-L185)
-- [ota.cc:77-245](file://main/ota.cc#L77-L245)
 
 ## Dependency Analysis
 - Ota depends on:
@@ -390,15 +311,8 @@ App --> Assets
 App --> Proto["Protocols"]
 ```
 
-**Diagram sources**
-- [ota.cc:55-72](file://main/ota.cc#L55-L72)
-- [assets.cc:429-560](file://main/assets.cc#L429-L560)
-- [application.cc:341-356](file://main/application.cc#L341-L356)
+*Source: [ota.cc](../../../main/ota.cc), [assets.cc](../../../main/assets.cc), [application.cc](../../../main/application.cc).*
 
-**Section sources**
-- [ota.cc:55-72](file://main/ota.cc#L55-L72)
-- [assets.cc:429-560](file://main/assets.cc#L429-L560)
-- [application.cc:341-356](file://main/application.cc#L341-L356)
 
 ## Performance Considerations
 - Sequential writes minimize fragmentation and improve reliability.
@@ -423,13 +337,6 @@ Common issues and remedies:
 - Activation errors:
   - Confirm challenge-response payload and HMAC computation; handle timeout responses.
 
-**Section sources**
-- [ota.cc:282-296](file://main/ota.cc#L282-L296)
-- [ota.cc:351-357](file://main/ota.cc#L351-L357)
-- [ota.cc:370-377](file://main/ota.cc#L370-L377)
-- [assets.cc:507-513](file://main/assets.cc#L507-L513)
-- [assets.cc:169-172](file://main/assets.cc#L169-L172)
-- [ota.cc:476-488](file://main/ota.cc#L476-L488)
 
 ## Conclusion
 The OTA system combines robust HTTP-based retrieval, partition-aware flashing, and integrity checks to deliver reliable firmware and asset updates. It supports progressive downloads, real-time progress reporting, and secure activation. Proper rollback controls and error handling ensure system stability, while partition management and memory mapping enable efficient asset loading.
@@ -450,3 +357,22 @@ The OTA system combines robust HTTP-based retrieval, partition-aware flashing, a
 - Employ retries with backoff and circuit-breaker logic for network flakiness.
 
 [No sources needed since this section provides general guidance]
+
+## References
+- [ota.h](../../../main/ota.h)
+- [ota.cc](../../../main/ota.cc)
+- [assets.h](../../../main/assets.h)
+- [assets.cc](../../../main/assets.cc)
+- [application.cc](../../../main/application.cc)
+- [Partition table](../../../partitions/16m.csv)
+- [ota.h:10-56](../../../main/ota.h#L10-L56)
+- [ota.cc:267-387](../../../main/ota.cc#L267-L387)
+- [assets.h:23-90](../../../main/assets.h#L23-L90)
+- [assets.cc:429-560](../../../main/assets.cc#L429-L560)
+- [application.cc:341-356](../../../main/application.cc#L341-L356)
+- [ota.cc:282-296](../../../main/ota.cc#L282-L296)
+- [ota.cc:351-357](../../../main/ota.cc#L351-L357)
+- [ota.cc:370-377](../../../main/ota.cc#L370-L377)
+- [assets.cc:507-513](../../../main/assets.cc#L507-L513)
+- [assets.cc:169-172](../../../main/assets.cc#L169-L172)
+- [ota.cc:476-488](../../../main/ota.cc#L476-L488)

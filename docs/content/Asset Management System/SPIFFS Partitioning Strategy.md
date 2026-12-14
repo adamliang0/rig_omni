@@ -1,24 +1,5 @@
 # SPIFFS Partitioning Strategy
 
-<cite>
-**Referenced Files in This Document**
-- [partitions/v1/4m.csv](file://partitions/v1/4m.csv)
-- [partitions/v1/8m.csv](file://partitions/v1/8m.csv)
-- [partitions/v1/16m.csv](file://partitions/v1/16m.csv)
-- [partitions/v1/32m.csv](file://partitions/v1/32m.csv)
-- [partitions/v2/4m.csv](file://partitions/v2/4m.csv)
-- [partitions/v2/8m.csv](file://partitions/v2/8m.csv)
-- [partitions/v2/16m.csv](file://partitions/v2/16m.csv)
-- [partitions/v2/32m.csv](file://partitions/v2/32m.csv)
-- [assets.cc](file://main/assets.cc)
-- [assets.h](file://main/assets.h)
-- [spiffs_assets_gen.py](file://scripts/spiffs_assets/spiffs_assets_gen.py)
-- [build.py](file://scripts/spiffs_assets/build.py)
-- [pack_model.py](file://scripts/spiffs_assets/pack_model.py)
-- [display.h](file://main/display/display.h)
-- [lvgl_display.h](file://main/display/lvgl_display/lvgl_display.h)
-- [emote_display.h](file://main/display/emote_display.h)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -65,20 +46,8 @@ ASSETS --> LVGL
 ASSETS --> EMOTE
 ```
 
-**Diagram sources**
-- [partitions/v2/4m.csv:1-7](file://partitions/v2/4m.csv#L1-L7)
-- [build.py:325-385](file://scripts/spiffs_assets/build.py#L325-L385)
-- [spiffs_assets_gen.py:534-648](file://scripts/spiffs_assets/spiffs_assets_gen.py#L534-L648)
-- [pack_model.py:41-124](file://scripts/spiffs_assets/pack_model.py#L41-L124)
-- [assets.cc:30-65](file://main/assets.cc#L30-L65)
-- [lvgl_display.h:15-54](file://main/display/lvgl_display/lvgl_display.h#L15-L54)
-- [emote_display.h:14-51](file://main/display/emote_display.h#L14-L51)
+*Source: [16m.csv](../../../partitions/16m.csv), [build.py](../../../tools/spiffs_assets/build.py), [spiffs_assets_gen.py](../../../tools/spiffs_assets/spiffs_assets_gen.py), [pack_model.py](../../../tools/spiffs_assets/pack_model.py), [assets.cc](../../../main/assets.cc), [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h), [emote_display.h](../../../main/display/emote_display.h).*
 
-**Section sources**
-- [partitions/v1/4m.csv:1-8](file://partitions/v1/4m.csv#L1-L8)
-- [partitions/v2/4m.csv:1-7](file://partitions/v2/4m.csv#L1-L7)
-- [build.py:325-385](file://scripts/spiffs_assets/build.py#L325-L385)
-- [spiffs_assets_gen.py:534-648](file://scripts/spiffs_assets/spiffs_assets_gen.py#L534-L648)
 
 ## Core Components
 - Partition labeling and discovery: The runtime locates the assets partition by label and validates availability before mounting.
@@ -87,11 +56,6 @@ ASSETS --> EMOTE
 - Memory-mapped access: LVGL strategy uses esp_partition_mmap to validate and access assets directly from flash.
 - Validation pipeline: Integrity checks include partition size vs. free memory, header parsing, checksum verification, and per-file magic checks.
 
-**Section sources**
-- [assets.cc:44-65](file://main/assets.cc#L44-L65)
-- [assets.h:48-87](file://main/assets.h#L48-L87)
-- [assets.cc:122-185](file://main/assets.cc#L122-L185)
-- [spiffs_assets_gen.py:455-458](file://scripts/spiffs_assets/spiffs_assets_gen.py#L455-L458)
 
 ## Architecture Overview
 The runtime initializes the appropriate strategy depending on compile-time configuration. The LVGL strategy validates the partition via memory mapping and checksum, while the Emote strategy mounts the partition through the Emote subsystem. Both strategies rely on a shared assets index to locate resources.
@@ -119,10 +83,7 @@ ASSETS->>STRAT : Apply(this)
 STRAT-->>APP : Assets ready
 ```
 
-**Diagram sources**
-- [assets.cc:57-65](file://main/assets.cc#L57-L65)
-- [assets.cc:130-185](file://main/assets.cc#L130-L185)
-- [assets.cc:359-385](file://main/assets.cc#L359-L385)
+*Source: [assets.cc](../../../main/assets.cc).*
 
 ## Detailed Component Analysis
 
@@ -140,15 +101,6 @@ Use cases:
 - Development boards with limited flash often use 4 MB or 8 MB configurations.
 - Production devices with rich UIs and animations commonly use 16 MB or 32 MB configurations.
 
-**Section sources**
-- [partitions/v1/4m.csv:1-8](file://partitions/v1/4m.csv#L1-L8)
-- [partitions/v1/8m.csv:1-9](file://partitions/v1/8m.csv#L1-L9)
-- [partitions/v1/16m.csv:1-9](file://partitions/v1/16m.csv#L1-L9)
-- [partitions/v1/32m.csv:1-11](file://partitions/v1/32m.csv#L1-L11)
-- [partitions/v2/4m.csv:1-7](file://partitions/v2/4m.csv#L1-L7)
-- [partitions/v2/8m.csv:1-9](file://partitions/v2/8m.csv#L1-L9)
-- [partitions/v2/16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
-- [partitions/v2/32m.csv:1-10](file://partitions/v2/32m.csv#L1-L10)
 
 ### Asset Storage Format
 The assets binary begins with a header:
@@ -181,13 +133,8 @@ ValidateMagic --> |No| FailMagic["Fail: magic mismatch"]
 ValidateMagic --> |Yes| Ready["Assets ready"]
 ```
 
-**Diagram sources**
-- [assets.cc:155-184](file://main/assets.cc#L155-L184)
-- [spiffs_assets_gen.py:455-458](file://scripts/spiffs_assets/spiffs_assets_gen.py#L455-L458)
+*Source: [assets.cc](../../../main/assets.cc), [spiffs_assets_gen.py](../../../tools/spiffs_assets/spiffs_assets_gen.py).*
 
-**Section sources**
-- [assets.cc:155-184](file://main/assets.cc#L155-L184)
-- [spiffs_assets_gen.py:443-458](file://scripts/spiffs_assets/spiffs_assets_gen.py#L443-L458)
 
 ### Memory-Mapped Access Pattern (LVGL Strategy)
 - The LVGL strategy uses esp_partition_mmap to map the entire assets partition into addressable memory.
@@ -211,11 +158,8 @@ STRAT-->>STRAT : Build assets_ map
 STRAT-->>MEM : On demand : return (ptr+2, size) for asset
 ```
 
-**Diagram sources**
-- [assets.cc:130-185](file://main/assets.cc#L130-L185)
+*Source: [assets.cc](../../../main/assets.cc).*
 
-**Section sources**
-- [assets.cc:130-185](file://main/assets.cc#L130-L185)
 
 ### Strategy Pattern Implementation (LVGL vs Emote)
 - Compile-time selection determines which strategy is active.
@@ -263,16 +207,8 @@ AssetStrategy <|.. LvglStrategy
 AssetStrategy <|.. EmoteStrategy
 ```
 
-**Diagram sources**
-- [assets.h:48-87](file://main/assets.h#L48-L87)
-- [assets.cc:30-65](file://main/assets.cc#L30-L65)
-- [assets.cc:359-424](file://main/assets.cc#L359-L424)
+*Source: [assets.h](../../../main/assets.h), [assets.cc](../../../main/assets.cc).*
 
-**Section sources**
-- [assets.h:48-87](file://main/assets.h#L48-L87)
-- [assets.cc:30-65](file://main/assets.cc#L30-L65)
-- [assets.cc:359-424](file://main/assets.cc#L359-L424)
-- [display.h:6-9](file://main/display/display.h#L6-L9)
 
 ### Build Pipeline and Asset Packaging
 - build.py orchestrates copying and preparing assets (fonts, emojis, icons, layout JSON) and generates index.json.
@@ -290,15 +226,8 @@ B --> G["pack_model.py"]
 G --> C
 ```
 
-**Diagram sources**
-- [build.py:325-385](file://scripts/spiffs_assets/build.py#L325-L385)
-- [spiffs_assets_gen.py:534-648](file://scripts/spiffs_assets/spiffs_assets_gen.py#L534-L648)
-- [pack_model.py:41-124](file://scripts/spiffs_assets/pack_model.py#L41-L124)
+*Source: [build.py](../../../tools/spiffs_assets/build.py), [spiffs_assets_gen.py](../../../tools/spiffs_assets/spiffs_assets_gen.py), [pack_model.py](../../../tools/spiffs_assets/pack_model.py).*
 
-**Section sources**
-- [build.py:325-385](file://scripts/spiffs_assets/build.py#L325-L385)
-- [spiffs_assets_gen.py:534-648](file://scripts/spiffs_assets/spiffs_assets_gen.py#L534-L648)
-- [pack_model.py:41-124](file://scripts/spiffs_assets/pack_model.py#L41-L124)
 
 ### Partition Validation Procedures and Error Handling
 - Partition discovery: Locate partition by label "assets".
@@ -315,9 +244,6 @@ Common failure modes and remedies:
 - Checksum mismatch: Rebuild assets.bin with correct packing.
 - Magic mismatch: Recreate assets.bin or fix asset content.
 
-**Section sources**
-- [assets.cc:130-185](file://main/assets.cc#L130-L185)
-- [assets.cc:359-424](file://main/assets.cc#L359-L424)
 
 ### Relationship Between Partition Size and Available Storage
 - v2 partition tables explicitly define the assets partition size for each flash capacity.
@@ -328,12 +254,6 @@ Practical guidance:
 - Start with the partition size closest to your needs and adjust upward if assets exceed capacity.
 - Keep assets.bin under the partition limit to prevent runtime failures.
 
-**Section sources**
-- [partitions/v2/4m.csv:6-7](file://partitions/v2/4m.csv#L6-L7)
-- [partitions/v2/8m.csv:8-8](file://partitions/v2/8m.csv#L8-L8)
-- [partitions/v2/16m.csv:8-8](file://partitions/v2/16m.csv#L8-L8)
-- [partitions/v2/32m.csv:9-9](file://partitions/v2/32m.csv#L9-L9)
-- [spiffs_assets_gen.py:591-601](file://scripts/spiffs_assets/spiffs_assets_gen.py#L591-L601)
 
 ### Examples: Configuring Partitions for Development and Production
 - Development (4 MB or 8 MB):
@@ -349,13 +269,6 @@ Operational steps:
 - Build assets with build.py and spiffs_assets_gen.py.
 - Flash the firmware and assets partition; initialize assets at startup.
 
-**Section sources**
-- [partitions/v2/4m.csv:1-7](file://partitions/v2/4m.csv#L1-L7)
-- [partitions/v2/8m.csv:1-9](file://partitions/v2/8m.csv#L1-L9)
-- [partitions/v2/16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
-- [partitions/v2/32m.csv:1-10](file://partitions/v2/32m.csv#L1-L10)
-- [build.py:325-385](file://scripts/spiffs_assets/build.py#L325-L385)
-- [spiffs_assets_gen.py:534-648](file://scripts/spiffs_assets/spiffs_assets_gen.py#L534-L648)
 
 ## Dependency Analysis
 - Runtime depends on:
@@ -379,17 +292,8 @@ SPIFFS_GEN --> PIL["Pillow"]
 SPIFFS_GEN --> LVGL_CONV["LVGL conversion scripts"]
 ```
 
-**Diagram sources**
-- [assets.cc:1-17](file://main/assets.cc#L1-L17)
-- [assets.h:8-16](file://main/assets.h#L8-L16)
-- [build.py:16-23](file://scripts/spiffs_assets/build.py#L16-L23)
-- [spiffs_assets_gen.py:16-23](file://scripts/spiffs_assets/spiffs_assets_gen.py#L16-L23)
+*Source: [assets.cc](../../../main/assets.cc), [assets.h](../../../main/assets.h), [build.py](../../../tools/spiffs_assets/build.py), [spiffs_assets_gen.py](../../../tools/spiffs_assets/spiffs_assets_gen.py).*
 
-**Section sources**
-- [assets.cc:1-17](file://main/assets.cc#L1-L17)
-- [assets.h:8-16](file://main/assets.h#L8-L16)
-- [build.py:16-23](file://scripts/spiffs_assets/build.py#L16-L23)
-- [spiffs_assets_gen.py:16-23](file://scripts/spiffs_assets/spiffs_assets_gen.py#L16-L23)
 
 ## Performance Considerations
 - Memory-mapped access avoids copying assets into RAM, reducing RAM usage and speeding up asset retrieval.
@@ -408,9 +312,6 @@ SPIFFS_GEN --> LVGL_CONV["LVGL conversion scripts"]
 - Emote display issues:
   - Ensure Emote handle is initialized and mounted successfully.
 
-**Section sources**
-- [assets.cc:130-185](file://main/assets.cc#L130-L185)
-- [assets.cc:359-424](file://main/assets.cc#L359-L424)
 
 ## Conclusion
 The SPIFFS partitioning strategy cleanly separates asset packaging from runtime consumption. By using a labeled assets partition, a standardized binary format, and a strategy pattern, the system supports both LVGL and Emote display stacks while maintaining robust validation and efficient memory access. Proper partition sizing, build-time checks, and clear labeling are essential for reliable operation across development and production environments.
@@ -424,6 +325,32 @@ The SPIFFS partitioning strategy cleanly separates asset packaging from runtime 
 - Metadata table: N entries of fixed size
 - Asset data: Concatenated, each prefixed with a 2-byte magic
 
-**Section sources**
-- [spiffs_assets_gen.py:455-458](file://scripts/spiffs_assets/spiffs_assets_gen.py#L455-L458)
-- [assets.cc:155-184](file://main/assets.cc#L155-L184)
+
+## References
+- [Current 16 MB partition table](../../../partitions/16m.csv)
+- [assets.cc](../../../main/assets.cc)
+- [assets.h](../../../main/assets.h)
+- [spiffs_assets_gen.py](../../../tools/spiffs_assets/spiffs_assets_gen.py)
+- [build.py](../../../tools/spiffs_assets/build.py)
+- [pack_model.py](../../../tools/spiffs_assets/pack_model.py)
+- [display.h](../../../main/display/display.h)
+- [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h)
+- [emote_display.h](../../../main/display/emote_display.h)
+- [assets.cc:44-65](../../../main/assets.cc#L44-L65)
+- [assets.h:48-87](../../../main/assets.h#L48-L87)
+- [assets.cc:122-185](../../../main/assets.cc#L122-L185)
+- [spiffs_assets_gen.py:455-458](../../../tools/spiffs_assets/spiffs_assets_gen.py#L455-L458)
+- [partitions/v1/4m.csv:1-8](../../../partitions/16m.csv#L1-L8)
+- [partitions/v1/8m.csv:1-9](../../../partitions/16m.csv#L1-L9)
+- [partitions/v1/32m.csv:1-11](../../../partitions/16m.csv#L1-L11)
+- [partitions/v2/4m.csv:1-7](../../../partitions/16m.csv#L1-L7)
+- [partitions/v2/32m.csv:1-10](../../../partitions/16m.csv#L1-L10)
+- [assets.cc:130-185](../../../main/assets.cc#L130-L185)
+- [assets.cc:359-424](../../../main/assets.cc#L359-L424)
+- [partitions/v2/4m.csv:6-7](../../../partitions/16m.csv#L6-L7)
+- [partitions/v2/8m.csv:8-8](../../../partitions/16m.csv#L8-L8)
+- [partitions/v2/32m.csv:9-9](../../../partitions/16m.csv#L9-L9)
+- [spiffs_assets_gen.py:591-601](../../../tools/spiffs_assets/spiffs_assets_gen.py#L591-L601)
+- [build.py:325-385](../../../tools/spiffs_assets/build.py#L325-L385)
+- [spiffs_assets_gen.py:534-648](../../../tools/spiffs_assets/spiffs_assets_gen.py#L534-L648)
+- [assets.cc:155-184](../../../main/assets.cc#L155-L184)

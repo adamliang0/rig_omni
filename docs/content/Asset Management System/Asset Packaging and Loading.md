@@ -1,18 +1,5 @@
 # Asset Packaging and Loading
 
-<cite>
-**Referenced Files in This Document**
-- [assets.cc](file://main/assets.cc)
-- [assets.h](file://main/assets.h)
-- [build.py](file://scripts/spiffs_assets/build.py)
-- [pack_model.py](file://scripts/spiffs_assets/pack_model.py)
-- [spiffs_assets_gen.py](file://scripts/spiffs_assets/spiffs_assets_gen.py)
-- [lvgl_display.h](file://main/display/lvgl_display/lvgl_display.h)
-- [emote_display.h](file://main/display/emote_display.h)
-- [index.json](file://main/boards/lulu-esp32s3/assets/index.json)
-- [emote.json](file://main/boards/lulu-esp32s3/emote.json)
-- [layout.json](file://main/boards/lulu-esp32s3/240_240/layout.json)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -61,17 +48,8 @@ D --> E
 D --> F
 ```
 
-**Diagram sources**
-- [build.py:325-385](file://scripts/spiffs_assets/build.py#L325-L385)
-- [pack_model.py:41-124](file://scripts/spiffs_assets/pack_model.py#L41-L124)
-- [spiffs_assets_gen.py:534-589](file://scripts/spiffs_assets/spiffs_assets_gen.py#L534-L589)
-- [assets.cc:30-65](file://main/assets.cc#L30-L65)
+*Source: [build.py](../../../tools/spiffs_assets/build.py), [pack_model.py](../../../tools/spiffs_assets/pack_model.py), [spiffs_assets_gen.py](../../../tools/spiffs_assets/spiffs_assets_gen.py), [assets.cc](../../../main/assets.cc).*
 
-**Section sources**
-- [build.py:1-385](file://scripts/spiffs_assets/build.py#L1-L385)
-- [pack_model.py:1-124](file://scripts/spiffs_assets/pack_model.py#L1-L124)
-- [spiffs_assets_gen.py:1-648](file://scripts/spiffs_assets/spiffs_assets_gen.py#L1-L648)
-- [assets.cc:1-561](file://main/assets.cc#L1-L561)
 
 ## Core Components
 - Assets manager: Initializes partition, validates integrity, and exposes GetAssetData for runtime access
@@ -90,13 +68,6 @@ Key runtime behaviors:
 - Theme and emoji loading from index.json
 - Emote-specific mounting and asset enumeration
 
-**Section sources**
-- [assets.h:23-90](file://main/assets.h#L23-L90)
-- [assets.cc:30-65](file://main/assets.cc#L30-L65)
-- [assets.cc:130-185](file://main/assets.cc#L130-L185)
-- [assets.cc:198-212](file://main/assets.cc#L198-L212)
-- [assets.cc:359-424](file://main/assets.cc#L359-L424)
-- [assets.cc:426-560](file://main/assets.cc#L426-L560)
 
 ## Architecture Overview
 The asset system follows a layered approach:
@@ -122,12 +93,7 @@ Loader->>EM : Apply() for Emote mount
 EM->>EM : Mount partition + load assets
 ```
 
-**Diagram sources**
-- [spiffs_assets_gen.py:534-589](file://scripts/spiffs_assets/spiffs_assets_gen.py#L534-L589)
-- [assets.cc:57-65](file://main/assets.cc#L57-L65)
-- [assets.cc:130-185](file://main/assets.cc#L130-L185)
-- [assets.cc:214-356](file://main/assets.cc#L214-L356)
-- [assets.cc:359-424](file://main/assets.cc#L359-L424)
+*Source: [spiffs_assets_gen.py](../../../tools/spiffs_assets/spiffs_assets_gen.py), [assets.cc](../../../main/assets.cc).*
 
 ## Detailed Component Analysis
 
@@ -145,10 +111,6 @@ Examples of index.json and related configs:
 - Emote config lists EAF animations with properties (loop, fps)
 - Layout JSON defines UI elements for Emote rendering
 
-**Section sources**
-- [index.json:1-26](file://main/boards/lulu-esp32s3/assets/index.json#L1-L26)
-- [emote.json:1-30](file://main/boards/lulu-esp32s3/emote.json#L1-L30)
-- [layout.json:1-85](file://main/boards/lulu-esp32s3/240_240/layout.json#L1-L85)
 
 ### Packaging Workflow
 The packaging workflow performs:
@@ -166,16 +128,8 @@ Convert --> Pack["Pack assets.bin<br/>metadata table + checksum"]
 Pack --> End(["Done"])
 ```
 
-**Diagram sources**
-- [build.py:352-363](file://scripts/spiffs_assets/build.py#L352-L363)
-- [pack_model.py:41-113](file://scripts/spiffs_assets/pack_model.py#L41-L113)
-- [spiffs_assets_gen.py:534-589](file://scripts/spiffs_assets/spiffs_assets_gen.py#L534-L589)
+*Source: [build.py](../../../tools/spiffs_assets/build.py), [pack_model.py](../../../tools/spiffs_assets/pack_model.py), [spiffs_assets_gen.py](../../../tools/spiffs_assets/spiffs_assets_gen.py).*
 
-**Section sources**
-- [build.py:48-114](file://scripts/spiffs_assets/build.py#L48-L114)
-- [build.py:264-291](file://scripts/spiffs_assets/build.py#L264-L291)
-- [pack_model.py:41-113](file://scripts/spiffs_assets/pack_model.py#L41-L113)
-- [spiffs_assets_gen.py:391-462](file://scripts/spiffs_assets/spiffs_assets_gen.py#L391-L462)
 
 ### Asset Loading Strategies (LVGL and Emote)
 - LVGL Strategy:
@@ -205,16 +159,8 @@ Strat->>Disp : SetTheme(...)
 Strat-->>Assets : success/failure
 ```
 
-**Diagram sources**
-- [assets.cc:30-65](file://main/assets.cc#L30-L65)
-- [assets.cc:130-185](file://main/assets.cc#L130-L185)
-- [assets.cc:214-356](file://main/assets.cc#L214-L356)
-- [assets.cc:359-424](file://main/assets.cc#L359-L424)
+*Source: [assets.cc](../../../main/assets.cc).*
 
-**Section sources**
-- [assets.cc:130-185](file://main/assets.cc#L130-L185)
-- [assets.cc:214-356](file://main/assets.cc#L214-L356)
-- [assets.cc:359-424](file://main/assets.cc#L359-L424)
 
 ### Asset Validation and Integrity
 Validation steps performed at runtime:
@@ -238,12 +184,8 @@ G --> |Yes| H["Build asset map from metadata table"]
 H --> I["Ready for GetAssetData"]
 ```
 
-**Diagram sources**
-- [assets.cc:130-185](file://main/assets.cc#L130-L185)
+*Source: [assets.cc](../../../main/assets.cc).*
 
-**Section sources**
-- [assets.cc:130-185](file://main/assets.cc#L130-L185)
-- [assets.cc:198-212](file://main/assets.cc#L198-L212)
 
 ### Memory Optimization and Lazy Loading
 - Memory-mapped access minimizes RAM usage by streaming assets directly from flash
@@ -251,10 +193,6 @@ H --> I["Ready for GetAssetData"]
 - Display-specific loading (fonts, emojis, themes) is deferred until Apply() is invoked
 - Emote mounting enables lazy asset enumeration and on-demand playback
 
-**Section sources**
-- [assets.cc:130-185](file://main/assets.cc#L130-L185)
-- [assets.cc:198-212](file://main/assets.cc#L198-L212)
-- [assets.cc:359-424](file://main/assets.cc#L359-L424)
 
 ### Partition Storage and Runtime Access Patterns
 - Partition label is used to locate the assets partition
@@ -277,11 +215,8 @@ Assets->>Assets : Reinitialize partition
 Assets->>Map : mmap + validate
 ```
 
-**Diagram sources**
-- [assets.cc:426-560](file://main/assets.cc#L426-L560)
+*Source: [assets.cc](../../../main/assets.cc).*
 
-**Section sources**
-- [assets.cc:426-560](file://main/assets.cc#L426-L560)
 
 ## Dependency Analysis
 - Assets depends on:
@@ -324,11 +259,8 @@ AssetStrategy <|-- LvglStrategy
 AssetStrategy <|-- EmoteStrategy
 ```
 
-**Diagram sources**
-- [assets.h:23-90](file://main/assets.h#L23-L90)
+*Source: [assets.h](../../../main/assets.h).*
 
-**Section sources**
-- [assets.h:23-90](file://main/assets.h#L23-L90)
 
 ## Performance Considerations
 - Prefer memory-mapped access to avoid double buffering of assets
@@ -356,9 +288,6 @@ Common issues and resolutions:
   - Ensure partition size is sufficient for new assets.bin
   - Review erase/write logs for sector errors
 
-**Section sources**
-- [assets.cc:426-560](file://main/assets.cc#L426-L560)
-- [assets.cc:198-212](file://main/assets.cc#L198-L212)
 
 ## Conclusion
 The asset system combines robust packaging with validated, memory-efficient runtime loading. By leveraging index.json for metadata, building a compact assets.bin with integrity checks, and using memory-mapped access, the system supports both LVGL and Emote displays with minimal RAM overhead. Proper validation and partition management ensure reliability across updates and embedded constraints.
@@ -381,20 +310,39 @@ The asset system combines robust packaging with validated, memory-efficient runt
 
 Re-run packaging scripts to rebuild assets.bin and reflash the partition.
 
-**Section sources**
-- [build.py:76-87](file://scripts/spiffs_assets/build.py#L76-L87)
-- [build.py:89-114](file://scripts/spiffs_assets/build.py#L89-L114)
-- [build.py:138-191](file://scripts/spiffs_assets/build.py#L138-L191)
-- [build.py:264-291](file://scripts/spiffs_assets/build.py#L264-L291)
 
 ### Updating Existing Resources
 - Replace the corresponding asset file in the assets directory
 - Re-run packaging scripts to regenerate assets.bin
 - Flash the updated partition and restart the device
 
-**Section sources**
-- [spiffs_assets_gen.py:534-589](file://scripts/spiffs_assets/spiffs_assets_gen.py#L534-L589)
 
 ### Example References
-- LVGL display interface: [lvgl_display.h:15-54](file://main/display/lvgl_display/lvgl_display.h#L15-L54)
-- Emote display interface: [emote_display.h:14-51](file://main/display/emote_display.h#L14-L51)
+- LVGL display interface: [lvgl_display.h:15-54](../../../main/display/lvgl_display/lvgl_display.h#L15-L54)
+- Emote display interface: [emote_display.h:14-51](../../../main/display/emote_display.h#L14-L51)
+
+## References
+- [assets.cc](../../../main/assets.cc)
+- [assets.h](../../../main/assets.h)
+- [build.py](../../../tools/spiffs_assets/build.py)
+- [pack_model.py](../../../tools/spiffs_assets/pack_model.py)
+- [spiffs_assets_gen.py](../../../tools/spiffs_assets/spiffs_assets_gen.py)
+- [lvgl_display.h](../../../main/display/lvgl_display/lvgl_display.h)
+- [emote_display.h](../../../main/display/emote_display.h)
+- [Puppy display configuration](../../../main/boards/puppy/240_240/config.json)
+- [emote.json](../../../main/boards/puppy/240_240/emote.json)
+- [layout.json](../../../main/boards/puppy/240_240/layout.json)
+- [assets.h:23-90](../../../main/assets.h#L23-L90)
+- [assets.cc:30-65](../../../main/assets.cc#L30-L65)
+- [assets.cc:130-185](../../../main/assets.cc#L130-L185)
+- [assets.cc:198-212](../../../main/assets.cc#L198-L212)
+- [assets.cc:359-424](../../../main/assets.cc#L359-L424)
+- [assets.cc:426-560](../../../main/assets.cc#L426-L560)
+- [index.json:1-26](../../../main/boards/puppy/240_240/config.json#L1-L26)
+- [emote.json:1-30](../../../main/boards/puppy/240_240/emote.json#L1-L30)
+- [layout.json:1-85](../../../main/boards/puppy/240_240/layout.json#L1-L85)
+- [build.py:76-87](../../../tools/spiffs_assets/build.py#L76-L87)
+- [build.py:89-114](../../../tools/spiffs_assets/build.py#L89-L114)
+- [build.py:138-191](../../../tools/spiffs_assets/build.py#L138-L191)
+- [build.py:264-291](../../../tools/spiffs_assets/build.py#L264-L291)
+- [spiffs_assets_gen.py:534-589](../../../tools/spiffs_assets/spiffs_assets_gen.py#L534-L589)

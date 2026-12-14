@@ -1,19 +1,5 @@
 # Version Management and Integrity
 
-<cite>
-**Referenced Files in This Document**
-- [index.json](file://main/boards/lulu-esp32s3/assets/index.json)
-- [assets.h](file://main/assets.h)
-- [assets.cc](file://main/assets.cc)
-- [spiffs_assets_gen.py](file://scripts/spiffs_assets/spiffs_assets_gen.py)
-- [build_default_assets.py](file://scripts/build_default_assets.py)
-- [CMakeLists.txt](file://main/CMakeLists.txt)
-- [CMakeLists.txt](file://CMakeLists.txt)
-- [release.py](file://scripts/release.py)
-- [versions.py](file://scripts/versions.py)
-- [config.json](file://main/boards/lulu-esp32s3/config.json)
-- [emote.json](file://main/boards/lulu-esp32s3/emote.json)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -74,29 +60,8 @@ J --> F
 K --> B
 ```
 
-**Diagram sources**
-- [assets.cc](file://main/assets.cc)
-- [assets.h](file://main/assets.h)
-- [spiffs_assets_gen.py](file://scripts/spiffs_assets/spiffs_assets_gen.py)
-- [build_default_assets.py](file://scripts/build_default_assets.py)
-- [CMakeLists.txt](file://main/CMakeLists.txt)
-- [release.py](file://scripts/release.py)
-- [versions.py](file://scripts/versions.py)
-- [index.json](file://main/boards/lulu-esp32s3/assets/index.json)
-- [config.json](file://main/boards/lulu-esp32s3/config.json)
-- [emote.json](file://main/boards/lulu-esp32s3/emote.json)
+*Source: [assets.cc](../../../main/assets.cc), [assets.h](../../../main/assets.h), [spiffs_assets_gen.py](../../../tools/spiffs_assets/spiffs_assets_gen.py), [build_default_assets.py](../../../tools/build_default_assets.py), [CMakeLists.txt](../../../main/CMakeLists.txt), [gen_bin_package.py](../../../tools/gen_bin_package.py), [version.py](../../../tools/version.py), [config.json](../../../main/boards/puppy/240_240/config.json), [emote.json](../../../main/boards/puppy/240_240/emote.json).*
 
-**Section sources**
-- [assets.cc](file://main/assets.cc)
-- [assets.h](file://main/assets.h)
-- [spiffs_assets_gen.py](file://scripts/spiffs_assets/spiffs_assets_gen.py)
-- [build_default_assets.py](file://scripts/build_default_assets.py)
-- [CMakeLists.txt](file://main/CMakeLists.txt)
-- [release.py](file://scripts/release.py)
-- [versions.py](file://scripts/versions.py)
-- [index.json](file://main/boards/lulu-esp32s3/assets/index.json)
-- [config.json](file://main/boards/lulu-esp32s3/config.json)
-- [emote.json](file://main/boards/lulu-esp32s3/emote.json)
 
 ## Core Components
 - Assets Manager: Provides unified interface to load assets, apply strategies, and manage partition lifecycle
@@ -112,11 +77,6 @@ Key responsibilities:
 - Dependency resolution between assets, models, and configuration files
 - Rollback and graceful degradation on integrity failures
 
-**Section sources**
-- [assets.h](file://main/assets.h)
-- [assets.cc](file://main/assets.cc)
-- [spiffs_assets_gen.py](file://scripts/spiffs_assets/spiffs_assets_gen.py)
-- [build_default_assets.py](file://scripts/build_default_assets.py)
 
 ## Architecture Overview
 The asset pipeline integrates build-time generation with runtime validation:
@@ -139,10 +99,7 @@ FW->>IDX : Parse index.json and version
 FW-->>Dev : Loaded UI + models or error
 ```
 
-**Diagram sources**
-- [spiffs_assets_gen.py](file://scripts/spiffs_assets/spiffs_assets_gen.py)
-- [assets.cc](file://main/assets.cc)
-- [index.json](file://main/boards/lulu-esp32s3/assets/index.json)
+*Source: [spiffs_assets_gen.py](../../../tools/spiffs_assets/spiffs_assets_gen.py), [assets.cc](../../../main/assets.cc), [config.json](../../../main/boards/puppy/240_240/config.json).*
 
 ## Detailed Component Analysis
 
@@ -164,13 +121,8 @@ Upgrade --> End
 Continue --> End
 ```
 
-**Diagram sources**
-- [assets.cc](file://main/assets.cc)
-- [index.json](file://main/boards/lulu-esp32s3/assets/index.json)
+*Source: [assets.cc](../../../main/assets.cc), [config.json](../../../main/boards/puppy/240_240/config.json).*
 
-**Section sources**
-- [assets.cc](file://main/assets.cc)
-- [index.json](file://main/boards/lulu-esp32s3/assets/index.json)
 
 ### Checksum Calculation and Verification
 - Build-time checksum: Sum of bytes modulo 0xFFFF produced by asset generators
@@ -187,15 +139,8 @@ D --> |Match| OK["Integrity OK"]
 D --> |Mismatch| ERR["Integrity FAIL"]
 ```
 
-**Diagram sources**
-- [spiffs_assets_gen.py](file://scripts/spiffs_assets/spiffs_assets_gen.py)
-- [build_default_assets.py](file://scripts/build_default_assets.py)
-- [assets.cc](file://main/assets.cc)
+*Source: [spiffs_assets_gen.py](../../../tools/spiffs_assets/spiffs_assets_gen.py), [build_default_assets.py](../../../tools/build_default_assets.py), [assets.cc](../../../main/assets.cc).*
 
-**Section sources**
-- [spiffs_assets_gen.py](file://scripts/spiffs_assets/spiffs_assets_gen.py)
-- [build_default_assets.py](file://scripts/build_default_assets.py)
-- [assets.cc](file://main/assets.cc)
 
 ### Asset Integrity Checking Mechanisms
 - Magic number validation: Each asset record begins with a two-byte marker; runtime loader verifies it before serving data
@@ -216,11 +161,8 @@ Corrupt --> End
 Serve --> End
 ```
 
-**Diagram sources**
-- [assets.cc](file://main/assets.cc)
+*Source: [assets.cc](../../../main/assets.cc).*
 
-**Section sources**
-- [assets.cc](file://main/assets.cc)
 
 ### Dependency Management Between Assets, Models, and Configuration
 - index.json declares:
@@ -244,15 +186,8 @@ CFG["config.json"] --> Build["Build-time decisions"]
 EMJ["emote.json"] --> Emote["Emote playback"]
 ```
 
-**Diagram sources**
-- [index.json](file://main/boards/lulu-esp32s3/assets/index.json)
-- [emote.json](file://main/boards/lulu-esp32s3/emote.json)
-- [config.json](file://main/boards/lulu-esp32s3/config.json)
+*Source: [config.json](../../../main/boards/puppy/240_240/config.json), [emote.json](../../../main/boards/puppy/240_240/emote.json).*
 
-**Section sources**
-- [index.json](file://main/boards/lulu-esp32s3/assets/index.json)
-- [emote.json](file://main/boards/lulu-esp32s3/emote.json)
-- [config.json](file://main/boards/lulu-esp32s3/config.json)
 
 ### Versioning Strategies and Rollback Procedures
 - Version stamping: Project version is defined in the root CMake file and used by release packaging
@@ -265,10 +200,6 @@ Recommended rollback steps:
 - Re-flash assets.bin if checksum mismatch occurs
 - Validate partition size and free pages before applying updates
 
-**Section sources**
-- [CMakeLists.txt](file://CMakeLists.txt)
-- [release.py](file://scripts/release.py)
-- [assets.cc](file://main/assets.cc)
 
 ### Build System Integration for Version Stamping and Release Validation
 - Asset generation targets are integrated into CMake to produce assets.bin with checksums and metadata
@@ -289,17 +220,8 @@ Rel->>Ver : Extract firmware metadata
 Ver-->>Rel : Version info for catalog
 ```
 
-**Diagram sources**
-- [CMakeLists.txt](file://main/CMakeLists.txt)
-- [spiffs_assets_gen.py](file://scripts/spiffs_assets/spiffs_assets_gen.py)
-- [release.py](file://scripts/release.py)
-- [versions.py](file://scripts/versions.py)
+*Source: [CMakeLists.txt](../../../main/CMakeLists.txt), [spiffs_assets_gen.py](../../../tools/spiffs_assets/spiffs_assets_gen.py), [gen_bin_package.py](../../../tools/gen_bin_package.py), [version.py](../../../tools/version.py).*
 
-**Section sources**
-- [CMakeLists.txt](file://main/CMakeLists.txt)
-- [spiffs_assets_gen.py](file://scripts/spiffs_assets/spiffs_assets_gen.py)
-- [release.py](file://scripts/release.py)
-- [versions.py](file://scripts/versions.py)
 
 ## Dependency Analysis
 - Firmware depends on:
@@ -326,19 +248,8 @@ Rel["Release Script"] --> FW
 Ver["Version Script"] --> Rel
 ```
 
-**Diagram sources**
-- [assets.cc](file://main/assets.cc)
-- [spiffs_assets_gen.py](file://scripts/spiffs_assets/spiffs_assets_gen.py)
-- [CMakeLists.txt](file://main/CMakeLists.txt)
-- [release.py](file://scripts/release.py)
-- [versions.py](file://scripts/versions.py)
+*Source: [assets.cc](../../../main/assets.cc), [spiffs_assets_gen.py](../../../tools/spiffs_assets/spiffs_assets_gen.py), [CMakeLists.txt](../../../main/CMakeLists.txt), [gen_bin_package.py](../../../tools/gen_bin_package.py), [version.py](../../../tools/version.py).*
 
-**Section sources**
-- [assets.cc](file://main/assets.cc)
-- [spiffs_assets_gen.py](file://scripts/spiffs_assets/spiffs_assets_gen.py)
-- [CMakeLists.txt](file://main/CMakeLists.txt)
-- [release.py](file://scripts/release.py)
-- [versions.py](file://scripts/versions.py)
 
 ## Performance Considerations
 - Checksum computation time is logged; ensure payload sizes remain reasonable to avoid long initialization delays
@@ -361,12 +272,6 @@ Operational tips:
 - Graceful degradation: on failure, firmware keeps previous state and avoids applying broken assets
 - Use release and version scripts to validate packaged artifacts
 
-**Section sources**
-- [assets.cc](file://main/assets.cc)
-- [spiffs_assets_gen.py](file://scripts/spiffs_assets/spiffs_assets_gen.py)
-- [build_default_assets.py](file://scripts/build_default_assets.py)
-- [release.py](file://scripts/release.py)
-- [versions.py](file://scripts/versions.py)
 
 ## Conclusion
 The asset system enforces integrity through checksums and magic markers, validates compatibility via index.json versioning, and integrates tightly with the build and release pipeline. By following the recommended versioning and rollback procedures, teams can maintain consistency across deployments and handle mismatches gracefully.
@@ -389,3 +294,16 @@ The asset system enforces integrity through checksums and magic markers, validat
   - Use release scripts to package and version artifacts consistently
 
 [No sources needed since this section provides general guidance]
+
+## References
+- [Puppy display configuration](../../../main/boards/puppy/240_240/config.json)
+- [assets.h](../../../main/assets.h)
+- [assets.cc](../../../main/assets.cc)
+- [spiffs_assets_gen.py](../../../tools/spiffs_assets/spiffs_assets_gen.py)
+- [build_default_assets.py](../../../tools/build_default_assets.py)
+- [CMakeLists.txt](../../../main/CMakeLists.txt)
+- [CMakeLists.txt](../../../CMakeLists.txt)
+- [Firmware package generator](../../../tools/gen_bin_package.py)
+- [Version utility](../../../tools/version.py)
+- [config.json](../../../main/boards/puppy/config.json)
+- [emote.json](../../../main/boards/puppy/240_240/emote.json)

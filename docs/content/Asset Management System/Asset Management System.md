@@ -1,21 +1,5 @@
 # Asset Management System
 
-<cite>
-**Referenced Files in This Document**
-- [assets.cc](file://main/assets.cc)
-- [assets.h](file://main/assets.h)
-- [ota.cc](file://main/ota.cc)
-- [ota.h](file://main/ota.h)
-- [application.cc](file://main/application.cc)
-- [application.h](file://main/application.h)
-- [build.py](file://scripts/spiffs_assets/build.py)
-- [spiffs_assets_gen.py](file://scripts/spiffs_assets/spiffs_assets_gen.py)
-- [pack_model.py](file://scripts/spiffs_assets/pack_model.py)
-- [build_default_assets.py](file://scripts/build_default_assets.py)
-- [README.md (v2 partitions)](file://partitions/v2/README.md)
-- [16m.csv](file://partitions/v2/16m.csv)
-- [README.md (SPIFFS assets builder)](file://scripts/spiffs_assets/README.md)
-</cite>
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -71,33 +55,8 @@ G --> E
 H --> I
 ```
 
-**Diagram sources**
-- [assets.cc:1-561](file://main/assets.cc#L1-L561)
-- [assets.h:1-90](file://main/assets.h#L1-L90)
-- [ota.cc:1-493](file://main/ota.cc#L1-L493)
-- [ota.h:1-59](file://main/ota.h#L1-L59)
-- [application.cc:1-1133](file://main/application.cc#L1-L1133)
-- [application.h:1-195](file://main/application.h#L1-L195)
-- [build.py:1-385](file://scripts/spiffs_assets/build.py#L1-L385)
-- [spiffs_assets_gen.py:1-648](file://scripts/spiffs_assets/spiffs_assets_gen.py#L1-L648)
-- [pack_model.py:1-124](file://scripts/spiffs_assets/pack_model.py#L1-L124)
-- [build_default_assets.py:1-935](file://scripts/build_default_assets.py#L1-L935)
-- [README.md (v2 partitions):1-107](file://partitions/v2/README.md#L1-L107)
-- [16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
+*Source: [assets.cc](../../../main/assets.cc), [assets.h](../../../main/assets.h), [ota.cc](../../../main/ota.cc), [ota.h](../../../main/ota.h), [application.cc](../../../main/application.cc), [application.h](../../../main/application.h), [build.py](../../../tools/spiffs_assets/build.py), [spiffs_assets_gen.py](../../../tools/spiffs_assets/spiffs_assets_gen.py), [pack_model.py](../../../tools/spiffs_assets/pack_model.py), [build_default_assets.py](../../../tools/build_default_assets.py), [16m.csv](../../../partitions/16m.csv).*
 
-**Section sources**
-- [assets.cc:1-561](file://main/assets.cc#L1-L561)
-- [assets.h:1-90](file://main/assets.h#L1-L90)
-- [ota.cc:1-493](file://main/ota.cc#L1-L493)
-- [ota.h:1-59](file://main/ota.h#L1-L59)
-- [application.cc:1-1133](file://main/application.cc#L1-L1133)
-- [application.h:1-195](file://main/application.h#L1-L195)
-- [build.py:1-385](file://scripts/spiffs_assets/build.py#L1-L385)
-- [spiffs_assets_gen.py:1-648](file://scripts/spiffs_assets/spiffs_assets_gen.py#L1-L648)
-- [pack_model.py:1-124](file://scripts/spiffs_assets/pack_model.py#L1-L124)
-- [build_default_assets.py:1-935](file://scripts/build_default_assets.py#L1-L935)
-- [README.md (v2 partitions):1-107](file://partitions/v2/README.md#L1-L107)
-- [16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
 
 ## Core Components
 - Assets Manager: Initializes and validates the SPIFFS assets partition, loads resources (fonts, emojis, backgrounds), and supports OTA asset downloads with integrity checks.
@@ -112,13 +71,6 @@ Key responsibilities:
 - Progressive asset downloads with progress reporting
 - Firmware OTA with validation and rollback marking
 
-**Section sources**
-- [assets.cc:30-65](file://main/assets.cc#L30-L65)
-- [assets.h:23-87](file://main/assets.h#L23-L87)
-- [ota.cc:77-245](file://main/ota.cc#L77-L245)
-- [ota.h:10-59](file://main/ota.h#L10-L59)
-- [application.cc:62-178](file://main/application.cc#L62-L178)
-- [application.cc:358-414](file://main/application.cc#L358-L414)
 
 ## Architecture Overview
 The system integrates embedded runtime asset loading with a build pipeline that produces SPIFFS-ready assets. OTA updates can refresh firmware and assets independently.
@@ -144,14 +96,7 @@ Assets->>Assets : Reinitialize partition and apply
 App->>OTA : MarkCurrentVersionValid()
 ```
 
-**Diagram sources**
-- [assets.cc:57-65](file://main/assets.cc#L57-L65)
-- [assets.cc:130-185](file://main/assets.cc#L130-L185)
-- [assets.cc:214-356](file://main/assets.cc#L214-L356)
-- [assets.cc:426-560](file://main/assets.cc#L426-L560)
-- [ota.cc:77-245](file://main/ota.cc#L77-L245)
-- [ota.cc:247-265](file://main/ota.cc#L247-L265)
-- [application.cc:358-414](file://main/application.cc#L358-L414)
+*Source: [assets.cc](../../../main/assets.cc), [ota.cc](../../../main/ota.cc), [application.cc](../../../main/application.cc).*
 
 ## Detailed Component Analysis
 
@@ -207,11 +152,7 @@ AssetStrategy <|-- LvglStrategy
 AssetStrategy <|-- EmoteStrategy
 ```
 
-**Diagram sources**
-- [assets.h:23-87](file://main/assets.h#L23-L87)
-- [assets.cc:30-65](file://main/assets.cc#L30-L65)
-- [assets.cc:130-196](file://main/assets.cc#L130-L196)
-- [assets.cc:359-424](file://main/assets.cc#L359-L424)
+*Source: [assets.h](../../../main/assets.h), [assets.cc](../../../main/assets.cc).*
 
 Key behaviors:
 - Memory-mapped SPIFFS access with checksum validation
@@ -219,12 +160,6 @@ Key behaviors:
 - Theme application from index.json fields (fonts, emoji, skins)
 - OTA asset download with sector-wise erase and write
 
-**Section sources**
-- [assets.cc:57-65](file://main/assets.cc#L57-L65)
-- [assets.cc:130-196](file://main/assets.cc#L130-L196)
-- [assets.cc:214-356](file://main/assets.cc#L214-L356)
-- [assets.cc:426-560](file://main/assets.cc#L426-L560)
-- [assets.h:23-87](file://main/assets.h#L23-L87)
 
 ### OTA Manager
 The OTA Manager:
@@ -251,17 +186,8 @@ OTA-->>App : Success/Failure
 App->>OTA : MarkCurrentVersionValid()
 ```
 
-**Diagram sources**
-- [ota.cc:77-245](file://main/ota.cc#L77-L245)
-- [ota.cc:267-387](file://main/ota.cc#L267-L387)
-- [ota.cc:247-265](file://main/ota.cc#L247-L265)
-- [ota.h:15-32](file://main/ota.h#L15-L32)
+*Source: [ota.cc](../../../main/ota.cc), [ota.h](../../../main/ota.h).*
 
-**Section sources**
-- [ota.cc:77-245](file://main/ota.cc#L77-L245)
-- [ota.cc:267-387](file://main/ota.cc#L267-L387)
-- [ota.cc:247-265](file://main/ota.cc#L247-L265)
-- [ota.h:15-32](file://main/ota.h#L15-L32)
 
 ### Application Orchestration
 The Application coordinates:
@@ -287,15 +213,8 @@ MarkValid --> InitProto["InitializeProtocol()"]
 InitProto --> End([Ready])
 ```
 
-**Diagram sources**
-- [application.cc:62-178](file://main/application.cc#L62-L178)
-- [application.cc:358-414](file://main/application.cc#L358-L414)
-- [application.cc:416-495](file://main/application.cc#L416-L495)
+*Source: [application.cc](../../../main/application.cc).*
 
-**Section sources**
-- [application.cc:62-178](file://main/application.cc#L62-L178)
-- [application.cc:358-414](file://main/application.cc#L358-L414)
-- [application.cc:416-495](file://main/application.cc#L416-L495)
 
 ### Build System and Packaging
 The build system transforms source assets into a SPIFFS-compatible binary:
@@ -315,19 +234,8 @@ Merge --> Header["Generate mmap header"]
 Header --> Out["Output assets.bin"]
 ```
 
-**Diagram sources**
-- [build.py:325-385](file://scripts/spiffs_assets/build.py#L325-L385)
-- [pack_model.py:41-124](file://scripts/spiffs_assets/pack_model.py#L41-L124)
-- [spiffs_assets_gen.py:391-491](file://scripts/spiffs_assets/spiffs_assets_gen.py#L391-L491)
-- [spiffs_assets_gen.py:534-589](file://scripts/spiffs_assets/spiffs_assets_gen.py#L534-L589)
-- [README.md (SPIFFS assets builder):1-111](file://scripts/spiffs_assets/README.md#L1-L111)
+*Source: [build.py](../../../tools/spiffs_assets/build.py), [pack_model.py](../../../tools/spiffs_assets/pack_model.py), [spiffs_assets_gen.py](../../../tools/spiffs_assets/spiffs_assets_gen.py), [build_all.py](../../../tools/spiffs_assets/build_all.py).*
 
-**Section sources**
-- [build.py:1-385](file://scripts/spiffs_assets/build.py#L1-L385)
-- [pack_model.py:1-124](file://scripts/spiffs_assets/pack_model.py#L1-L124)
-- [spiffs_assets_gen.py:391-491](file://scripts/spiffs_assets/spiffs_assets_gen.py#L391-L491)
-- [spiffs_assets_gen.py:534-589](file://scripts/spiffs_assets/spiffs_assets_gen.py#L534-L589)
-- [README.md (SPIFFS assets builder):1-111](file://scripts/spiffs_assets/README.md#L1-L111)
 
 ### Partitioning Strategy
 Version 2 partitions introduce an assets partition for network-loadable content:
@@ -347,13 +255,8 @@ P2 --> E["ota_1"]
 P2 --> F["assets (SPIFFS)"]
 ```
 
-**Diagram sources**
-- [README.md (v2 partitions):1-107](file://partitions/v2/README.md#L1-L107)
-- [16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
+*Source: [16m.csv](../../../partitions/16m.csv).*
 
-**Section sources**
-- [README.md (v2 partitions):1-107](file://partitions/v2/README.md#L1-L107)
-- [16m.csv:1-9](file://partitions/v2/16m.csv#L1-L9)
 
 ## Dependency Analysis
 - Assets Manager depends on:
@@ -375,15 +278,8 @@ OM --> HTTP["HTTP Client"]
 OM --> OTA["OTA Partition APIs"]
 ```
 
-**Diagram sources**
-- [assets.cc:1-561](file://main/assets.cc#L1-L561)
-- [ota.cc:1-493](file://main/ota.cc#L1-L493)
-- [application.cc:1-1133](file://main/application.cc#L1-L1133)
+*Source: [assets.cc](../../../main/assets.cc), [ota.cc](../../../main/ota.cc), [application.cc](../../../main/application.cc).*
 
-**Section sources**
-- [assets.cc:1-561](file://main/assets.cc#L1-L561)
-- [ota.cc:1-493](file://main/ota.cc#L1-L493)
-- [application.cc:1-1133](file://main/application.cc#L1-L1133)
 
 ## Performance Considerations
 - Memory-mapped assets reduce CPU overhead and improve access latency.
@@ -412,11 +308,6 @@ Common issues and resolutions:
 - Rollback not triggered:
   - Call the version validation marker after successful OTA.
 
-**Section sources**
-- [assets.cc:426-560](file://main/assets.cc#L426-L560)
-- [ota.cc:267-387](file://main/ota.cc#L267-L387)
-- [ota.cc:247-265](file://main/ota.cc#L247-L265)
-- [application.cc:358-414](file://main/application.cc#L358-L414)
 
 ## Conclusion
 The asset management system provides a robust, SPIFFS-backed solution for storing and updating UI resources, models, and configuration data. It integrates seamlessly with OTA workflows to enable remote firmware and asset updates with integrity checks and rollback support. The build pipeline simplifies packaging and deployment across different hardware configurations.
@@ -430,31 +321,49 @@ The asset management system provides a robust, SPIFFS-backed solution for storin
 - Update index.json to reference new assets or use the build scripts to generate it.
 - Rebuild assets.bin and flash the assets partition.
 
-**Section sources**
-- [build.py:264-291](file://scripts/spiffs_assets/build.py#L264-L291)
-- [spiffs_assets_gen.py:391-491](file://scripts/spiffs_assets/spiffs_assets_gen.py#L391-L491)
 
 ### Updating Existing Resources
 - Modify source files and rerun the build pipeline.
 - For OTA asset updates, set the download URL and trigger the asset download flow.
 
-**Section sources**
-- [application.cc:358-414](file://main/application.cc#L358-L414)
-- [assets.cc:426-560](file://main/assets.cc#L426-L560)
 
 ### Asset Loading Strategies
 - Lazy loading: defer loading until resources are needed.
 - Caching: keep frequently used assets in memory-mapped regions.
 - Validation: rely on checksums and magic headers to ensure integrity.
 
-**Section sources**
-- [assets.cc:122-196](file://main/assets.cc#L122-L196)
-- [assets.cc:198-212](file://main/assets.cc#L198-L212)
 
 ### Version Management and Rollback
 - Firmware OTA validation occurs during write; successful completion sets the boot partition.
 - Mark current firmware as valid to enable rollback; otherwise, pending verification remains.
 
-**Section sources**
-- [ota.cc:267-387](file://main/ota.cc#L267-L387)
-- [ota.cc:247-265](file://main/ota.cc#L247-L265)
+
+## References
+- [assets.cc](../../../main/assets.cc)
+- [assets.h](../../../main/assets.h)
+- [ota.cc](../../../main/ota.cc)
+- [ota.h](../../../main/ota.h)
+- [application.cc](../../../main/application.cc)
+- [application.h](../../../main/application.h)
+- [build.py](../../../tools/spiffs_assets/build.py)
+- [spiffs_assets_gen.py](../../../tools/spiffs_assets/spiffs_assets_gen.py)
+- [pack_model.py](../../../tools/spiffs_assets/pack_model.py)
+- [build_default_assets.py](../../../tools/build_default_assets.py)
+- [16 MB partition table](../../../partitions/16m.csv)
+- [Asset build orchestration](../../../tools/spiffs_assets/build_all.py)
+- [assets.cc:30-65](../../../main/assets.cc#L30-L65)
+- [assets.h:23-87](../../../main/assets.h#L23-L87)
+- [ota.cc:77-245](../../../main/ota.cc#L77-L245)
+- [ota.h:10-59](../../../main/ota.h#L10-L59)
+- [application.cc:62-178](../../../main/application.cc#L62-L178)
+- [application.cc:358-414](../../../main/application.cc#L358-L414)
+- [assets.cc:57-65](../../../main/assets.cc#L57-L65)
+- [assets.cc:130-196](../../../main/assets.cc#L130-L196)
+- [assets.cc:214-356](../../../main/assets.cc#L214-L356)
+- [assets.cc:426-560](../../../main/assets.cc#L426-L560)
+- [ota.cc:267-387](../../../main/ota.cc#L267-L387)
+- [ota.cc:247-265](../../../main/ota.cc#L247-L265)
+- [build.py:264-291](../../../tools/spiffs_assets/build.py#L264-L291)
+- [spiffs_assets_gen.py:391-491](../../../tools/spiffs_assets/spiffs_assets_gen.py#L391-L491)
+- [assets.cc:122-196](../../../main/assets.cc#L122-L196)
+- [assets.cc:198-212](../../../main/assets.cc#L198-L212)
