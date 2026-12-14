@@ -4,7 +4,7 @@ An Open-Source ESP32-S3 Firmware for Multipurpose Intelligent Robots
 
 ESP32-S3 · Voice AI · Robot Motion · EAF Animation · TARS Console · MCP Tools
 
-📖 [中文文档](README_CN.md)
+[中文文档](README_CN.md)
 
 ---
 
@@ -24,7 +24,7 @@ ESP32-S3 · Voice AI · Robot Motion · EAF Animation · TARS Console · MCP Too
 
 ---
 
-## 📖 Overview
+## Overview
 
 RIG-Omni is open-source ESP32-S3 firmware for four robot forms: **Puppy**, a five-servo robot dog; **Hover**, a two-wheel balancing robot; **ARM**, a robotic arm; and **TARS**, an *Interstellar*-inspired walking robot with a landscape console display.
 
@@ -34,23 +34,23 @@ The robots share voice interaction, networking, sensor drivers, and MCP tools, w
 
 ---
 
-## ✨ Features
+## Features
 
 | Category | Capability |
 | --- | --- |
-| 🧠 Voice AI | Offline wake word, cloud ASR/TTS, VAD, AGC |
-| 🎭 Display | EAF expressions on round displays; a dedicated dual-column TARS console |
-| 🤖 Motion Control | Servo gait, wheel balance, Hover gimbal mode, ARM calibration and teach mode |
-| 📡 Connectivity | BluFi WiFi provisioning, OTA firmware update, HMAC device activation |
-| 🔧 MCP Tools | Voice-callable movement, calibration, status, and TARS personality controls |
-| 📷 Camera | Snapshot tools on camera-equipped hardware |
-| 🎮 Remote Control | BLE control compatible with the robot remote app / mini program |
-| 🖥️ Debug | Real-time hover debug web server for motor tuning |
-| 📦 Build Tools | Per-board versions, regional asset packaging, and TARS voice generation |
+| Voice AI | Offline wake word, cloud ASR/TTS, VAD, AGC |
+| Display | EAF expressions on round displays; a dedicated dual-column TARS console |
+| Motion Control | Servo gait, wheel balance, Hover gimbal mode, ARM calibration and teach mode |
+| Connectivity | BluFi WiFi provisioning, OTA firmware update, HMAC device activation |
+| MCP Tools | Voice-callable movement, calibration, status, and TARS personality controls |
+| Camera | Snapshot tools on camera-equipped hardware |
+| Remote Control | BLE control compatible with the robot remote app / mini program |
+| Debug | Real-time hover debug web server for motor tuning |
+| Build Tools | Per-board versions, regional asset packaging, and TARS voice generation |
 
 ---
 
-## 🔧 Hardware
+## Hardware
 
 | # | Component | Interface | Details |
 | --- | --- | --- | --- |
@@ -77,7 +77,7 @@ The robots share voice interaction, networking, sensor drivers, and MCP tools, w
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -135,7 +135,7 @@ TARS regional builds share the same dedicated English voice prompts. Region sele
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 RIG-Omni/
@@ -171,7 +171,7 @@ RIG-Omni/
 
 ---
 
-## 🤖 Multi-Board Configuration
+## Multi-Board Configuration
 
 RIG-Omni uses Kconfig to select the target robot form at build time:
 
@@ -253,7 +253,7 @@ main/boards/<board>/emoji/
 
 ---
 
-## 🛠️ Development
+## Development
 
 ### Adding a New Board
 
@@ -293,13 +293,13 @@ idf.py monitor
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please feel free to submit issues and pull requests.
 
 ---
 
-## 📜 License
+## License
 
 This project is licensed under the Apache License, Version 2.0.
 
